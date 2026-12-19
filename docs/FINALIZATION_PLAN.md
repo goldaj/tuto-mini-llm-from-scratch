@@ -35,3 +35,5 @@ CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50522823968
 
 ## Étape 3 — environnement
 Étape 2 validée par le propriétaire. Profil CPU Python 3.12.10, versions directes et transitives fixées d'après les logs CI, environnement virtuel vierge et pip check dans la CI, guide PyCharm. Pas de hashes de roues ni de certification CUDA. Nouvelle CI à vérifier avant validation.
+
+Étape 3 : CI 50523518789 en échec sur Ubuntu 26.04 (Python 3.12.10 indisponible). Correction b4799c5e748feea77f9eb36d6f67ac9f978380cb : runners ubuntu-24.04/windows-2025. Attendre la nouvelle CI avant validation.
