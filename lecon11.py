@@ -54,6 +54,8 @@ def main():
             loss.backward()
             opt.step()
         print("Epoch",epoch+1)
+    ck = {k: ck[k] for k in ("format_version", "config", "pairs", "seed")}
+    ck["stage"] = "dialogue"
     ck["weights"]=m.state_dict()
     ck["dialogue_epochs"]=a.epochs
     target = Path(a.output)
