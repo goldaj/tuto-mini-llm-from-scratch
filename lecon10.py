@@ -21,6 +21,7 @@ def main():
     p.add_argument("--output", default="mini_llm.pt")
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--resume")
+    p.add_argument("--token-store", type=Path, help="Nouveau dossier de stockage tokenisé")
     p.add_argument("--audit-overlap", action="store_true")
     p.add_argument("--precision", choices=["fp32", "bf16"], default="fp32")
     p.add_argument("--save-every", type=int, default=20)
@@ -41,7 +42,15 @@ def main():
         check_overlap((train,val,test))
     manifest = [[d["id"] for d in group] for group in (train,val,test)]
     tok = BPE().fit([d["text"] for d in train])
-    tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
+    if a.token_store:
+        from token_store import WindowStore, write_store
+        a.token_store.mkdir(parents=True, exist_ok=False)
+        for name, group in (("train", train), ("validation", val)):
+            write_store(a.token_store / name, (tok.encode(d["text"]) for d in group))
+        tr = WindowStore(a.token_store / "train", a.context)
+        va = WindowStore(a.token_store / "validation", a.context)
+    else:
+        tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
     cfg = dict(vocab=tok.model_vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(device())
     opt = torch.optim.AdamW(m.parameters(), lr=0.001)
