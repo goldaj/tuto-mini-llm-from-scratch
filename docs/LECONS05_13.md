@@ -41,3 +41,6 @@ Les checkpoints sont versionnés et réservés aux fichiers locaux de confiance.
 
 ## Reprendre un entraînement
 Utilise les mêmes paramètres et le même corpus, puis ajoute `--resume mini_llm.pt --steps 200` (nombre total de pas). `--save-every 20` règle la fréquence des sauvegardes. Le checkpoint contient les états de l’optimiseur et des générateurs aléatoires, l’empreinte du corpus et les identifiants des splits. Une reprise bit à bit n’est pas garantie entre versions ou matériels ; elle doit être testée. Les checkpoints d’affinage ne peuvent pas servir à reprendre le préentraînement.
+
+## Précision et contrôle des données
+Le mode par défaut FP32 reste la référence. `--precision bf16` utilise autocast sur GPU CUDA compatible, sans conversion permanente des poids. Comparer débit, mémoire et perte avant adoption. `--audit-overlap` refuse les partitions dont les documents ont une similarité Jaccard élevée ; coût quadratique, réservé aux petits corpus. Le corpus synthétique de démonstration est répétitif et peut être refusé : ne pas le présenter comme corpus scientifique indépendant.
