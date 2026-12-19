@@ -72,3 +72,19 @@ Recette automatisée `recette.py` dans un dossier temporaire, 01–13 : entraîn
 
 ### Correction de recette 9–11
 CI 50546492309 : échec sur les deux OS car le motif générique evaluation*.jsonl de .gitignore excluait le fichier source examples/evaluation_scenarios.jsonl. Motifs des sorties ancrés à la racine ; les scénarios sont maintenant suivis. La CI de la révision corrigée doit couvrir les étapes 9, 10 et 11 avant clôture. Ce n'est pas un défaut de l'algorithme de scoring.
+
+## Bilan technique — 2026-12-19
+Le propriétaire a validé l'étape 3 et autorisé les étapes restantes. Les 11 étapes de développement sont traitées, avec les preuves CPU suivantes (révision et run push) :
+| Étape | Commit | CI | Tests par OS |
+|---|---|---|---:|
+| 4 | a72159eb3dd69bf97248d44055bdd3a7a460e334 | [50546045077](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546045077) | 35/35 |
+| 5 | b4d163840b84339ac2444cb24e5ef6514074bc4f | [50546131083](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546131083) | 38/38 |
+| 6 | a13bda02acb2c2ae79979b3f52bd4b459a835f5e | [50546202590](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546202590) | 39/39 |
+| 7 | b94f95989acd5a426704f49620febeee93b90427 | [50546274878](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546274878) | 41/41 |
+| 8 | bf98acf18b9ec2b78b30e79d867d0991e8c4adbf | [50546347526](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546347526) | 44/44 |
+| 9–11, correction incluse | 38f2ce4cf5f80bd004f6e24454ce445c85305a2f | [50546742733](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546742733) | 48/48 |
+Étapes 9 et 10 ont connu un échec lié au scénario ignoré par Git ; la preuve consolidée corrigée couvre les étapes 9–11. Les deux OS ont exécuté la recette complète 01–13, y compris 100 scénarios/200 réponses non notées sur chacun et test de reprise CPU exacte. Nul test PyTorch n'a été exécuté localement (dépendance absente) ; GitHub Actions fournit la preuve des tests avancés. Le code est sur la branche de PR #4, pas sur main.
+
+**Mesures du run CPU étape 7** (16 tokens max, 3 répétitions, médiane, petit modèle démo) : Ubuntu 4 243 tokens/s sans cache et 4 720 avec cache ; Windows 4 641 et 5 091 respectivement. Mesures non extrapolables aux grands modèles, pas de benchmark CUDA. Le run de recette consolidée mesure aussi les deux variantes.
+
+**Limites ouvertes au-delà de la recette technique** : GPU/BF16 non exécutés ; pas de qualité conversationnelle attestée, notes humaines absentes ; corpus réel à sélectionner et auditer (droits, provenance, similarités à grande échelle, familles de test indépendantes). Mesure locale de mémoire limitée aux allocations Python de l'ingestion, pas une preuve de RSS borné sur une campagne industrielle. Les seuils de qualité proposés sont provisoires. Ne pas annoncer un cerveau Jade prêt pour production. Ne pas fusionner automatiquement.

@@ -84,3 +84,6 @@ Assistant (résumé non verbatim) : CI https://github.com/goldaj/tuto-mini-llm-f
 ## 2026-12-19 — finalisation complète
 Utilisateur (verbatim) : « Ok vas-y, commence maintenant et ne t'arrête pas avant d'avoir terminé les 11 étapes. Pense bien à tester, documenter et push à chaque étape. »
 Étapes 4 à 11 autorisées, chacune avec tests, documentation et commit. Étape 4 : nouveau mode de corpus disque borné (voir FINALIZATION_PLAN.md).
+
+### Preuves de finalisation et passation
+Les huit jalons de développement ont été commités séparément. Les stages 4–8 ont chacun une CI verte Windows/Linux. Le .gitignore excluait le corpus de scénarios des stages 9–11 : correction dédiée, CI consolidée 50546742733 verte sur les deux OS, révision 38f2ce4cf5f80bd004f6e24454ce445c85305a2f, 48 tests/OS et 13 leçons exécutées. L'utilisateur a demandé de ne pas s'arrêter entre les étapes. Voir les liens de preuve dans FINALIZATION_PLAN.md, les guides LEARNING_PATH.md et ACCEPTANCE.md. Les limites GPU et qualité humaine restent ouvertes. Pas de fusion automatique.

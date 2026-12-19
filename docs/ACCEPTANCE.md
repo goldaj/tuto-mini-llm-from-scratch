@@ -8,3 +8,6 @@ python recette.py
 `python recette.py --basic` exécute seulement 01–04 sans PyTorch. La recette complète utilise le même interpréteur, un dossier temporaire neuf et le corpus synthétique fourni ; elle lance successivement les 13 leçons, préentraînement, reprise, mode disque, affinage multitours, 100 scénarios comparant deux checkpoints (4 tokens seulement pour vérifier le pipeline), chat avec reset et sortie, puis benchmark. Elle vérifie les artefacts produits et n'écrit pas de sortie dans le dépôt. La CI crée le venv avant installation et exécute la recette complète sur Windows et Linux.
  
 La recette est technique : le corpus est volontairement minuscule et répétitif ; les sorties ne démontrent ni fluidité ni personnalité. Le protocole de notation complète et le benchmark CUDA restent à exécuter sur corpus approprié et matériel cible. Aucun poids entraîné n'est versionné. Ne pas fusionner automatiquement la PR.
+
+## Preuve de validation
+[CI 50546742733](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50546742733), commit 38f2ce4cf5f80bd004f6e24454ce445c85305a2f. Sur Ubuntu 24.04 et Windows Server 2025 : pip check sans conflit, 48 tests réussis, reprise CPU exacte, benchmark et recette 13 leçons OK avec 100 scénarios et 200 réponses non notées. Le modèle reste un jouet. L'échec antérieur du fichier scénario ignoré est corrigé.

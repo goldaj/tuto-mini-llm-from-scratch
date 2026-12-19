@@ -47,3 +47,5 @@ Lire `docs/ROADMAP_JADE.md` et `docs/LECON04.md`. Conserver les étapes débutan
 
 ## Reprise du plan de finalisation
 Le propriétaire a validé l'étape 3 et autorisé les étapes 4 à 11 en chaîne, une à une, sans approbation intermédiaire. Lire `docs/FINALIZATION_PLAN.md` et les preuves de validation ; tester, corriger, documenter et pousser chaque étape sur la PR #4. Ne pas fusionner automatiquement. GPU et qualité conversationnelle doivent rester explicitement non validés tant que les preuves manquent.
+
+**État de reprise :** les 11 étapes de développement sont traitées et la recette CPU consolidée est verte (run 50546742733, commit 38f2ce4cf5f80bd004f6e24454ce445c85305a2f). Pour un prochain agent : partir de FINALIZATION_PLAN.md et ACCEPTANCE.md, ne pas refaire les jalons déjà validés ; avant une vraie campagne Jade, définir un corpus licite et indépendant, évaluer les sorties avec une grille humaine et tester CUDA/BF16 sur matériel cible. La PR reste en brouillon.
