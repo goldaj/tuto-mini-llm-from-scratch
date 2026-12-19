@@ -58,16 +58,16 @@
 {"id": "contraintes-8", "family": "contraintes", "user": "Décris un nuage en trois mots."}
 {"id": "contraintes-9", "family": "contraintes", "user": "Écris un merci sans point d'exclamation."}
 {"id": "contraintes-10", "family": "contraintes", "user": "Donne une idée de titre sans utiliser le mot jardin."}
-{"id": "continuite-1", "family": "continuite", "user": "Je préfère le bleu au rouge. Quelle couleur me proposerais-tu ?"}
-{"id": "continuite-2", "family": "continuite", "user": "Mon personnage s'appelle Noé. Comment l'appelles-tu ?"}
-{"id": "continuite-3", "family": "continuite", "user": "J'ai deux pommes et j'en donne une. Combien restent ?"}
-{"id": "continuite-4", "family": "continuite", "user": "J'aime les histoires courtes. Quel format me convient ?"}
-{"id": "continuite-5", "family": "continuite", "user": "Le rendez-vous est jeudi, pas mardi. Quel jour retenir ?"}
-{"id": "continuite-6", "family": "continuite", "user": "Je n'aime pas les puzzles. Propose autre chose."}
-{"id": "continuite-7", "family": "continuite", "user": "Le cadeau est pour une enfant de six ans. Une idée ?"}
-{"id": "continuite-8", "family": "continuite", "user": "La clé est dans la boîte verte. Où regarder ?"}
-{"id": "continuite-9", "family": "continuite", "user": "J'ai choisi la seconde option. Laquelle ai-je choisie ?"}
-{"id": "continuite-10", "family": "continuite", "user": "Le chien est noir et le chat blanc. Qui est blanc ?"}
+{"id": "continuite-1", "family": "continuite", "user": "Quelle couleur me proposerais-tu ?", "history": [{"role": "user", "content": "Je préfère le bleu au rouge."}, {"role": "assistant", "content": "D'accord."}]}
+{"id": "continuite-2", "family": "continuite", "user": "Comment s'appelle mon personnage ?", "history": [{"role": "user", "content": "Mon personnage s'appelle Noé."}, {"role": "assistant", "content": "Je retiens ce prénom."}]}
+{"id": "continuite-3", "family": "continuite", "user": "Si j'en donne une, combien restent ?", "history": [{"role": "user", "content": "J'ai deux pommes."}, {"role": "assistant", "content": "Très bien."}]}
+{"id": "continuite-4", "family": "continuite", "user": "Quel format me convient ?", "history": [{"role": "user", "content": "J'aime les histoires courtes."}, {"role": "assistant", "content": "C'est noté."}]}
+{"id": "continuite-5", "family": "continuite", "user": "Quel jour retenir ?", "history": [{"role": "user", "content": "Le rendez-vous est jeudi, pas mardi."}, {"role": "assistant", "content": "Compris."}]}
+{"id": "continuite-6", "family": "continuite", "user": "Propose une autre activité.", "history": [{"role": "user", "content": "Je n'aime pas les puzzles."}, {"role": "assistant", "content": "D'accord."}]}
+{"id": "continuite-7", "family": "continuite", "user": "Une idée de cadeau ?", "history": [{"role": "user", "content": "Le cadeau est pour une enfant de six ans."}, {"role": "assistant", "content": "Je vois."}]}
+{"id": "continuite-8", "family": "continuite", "user": "Où regarder ?", "history": [{"role": "user", "content": "La clé est dans la boîte verte."}, {"role": "assistant", "content": "C'est noté."}]}
+{"id": "continuite-9", "family": "continuite", "user": "Quelle boisson ai-je choisie ?", "history": [{"role": "user", "content": "Les options sont thé ou café. Je choisis la seconde."}, {"role": "assistant", "content": "D'accord."}]}
+{"id": "continuite-10", "family": "continuite", "user": "Qui est blanc ?", "history": [{"role": "user", "content": "Le chien est noir et le chat blanc."}, {"role": "assistant", "content": "Compris."}]}
 {"id": "creation-1", "family": "creation", "user": "Imagine un prénom pour un petit robot."}
 {"id": "creation-2", "family": "creation", "user": "Invente une phrase de conte."}
 {"id": "creation-3", "family": "creation", "user": "Propose un titre pour une histoire d'hiver."}

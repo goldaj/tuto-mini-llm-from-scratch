@@ -1,9 +1,11 @@
 """Evaluation aveugle : diagnostic automatique distinct de la note humaine."""
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 import statistics
 import unicodedata
+from .conversation import messages
 
 CRITERIA=("pertinence","fluidite","coherence","style")
 MIN_SCENARIOS=100
@@ -17,14 +19,44 @@ def normalized(text):
     return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
 def validate_prompts(rows):
-    seen=set()
+    seen, ids = set(), set()
     for row in rows:
-        prompt=row.get("user")
-        if not isinstance(prompt,str) or not prompt.strip() or normalized(prompt) in seen:
-            raise ValueError("Prompt vide ou dupliqué")
-        seen.add(normalized(prompt))
-    if not rows: raise ValueError("Aucun scénario")
+        if not isinstance(row, dict):
+            raise ValueError("Scénario invalide")
+        for field in ("id", "family", "user"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                raise ValueError(f"Champ de scénario invalide : {field}")
+        history = row.get("history", [])
+        if not isinstance(history, list):
+            raise ValueError("Historique invalide")
+        if history:
+            messages({"messages": history})
+        identity = (tuple(normalized(turn["content"]) for turn in history), normalized(row["user"]))
+        if row["id"] in ids or identity in seen:
+            raise ValueError("Scénario ou prompt dupliqué")
+        ids.add(row["id"])
+        seen.add(identity)
+    if not rows:
+        raise ValueError("Aucun scénario")
     return rows
+
+def prompt_ids(tok, row, context):
+    """Le test contrôle tout l'historique fourni, sans troncature silencieuse."""
+    ids = []
+    for user, assistant in zip(row.get("history", [])[::2], row.get("history", [])[1::2]):
+        ids.extend(tok.prompt(user["content"]) + tok.encode(assistant["content"]) + [tok.end_token])
+    ids.extend(tok.prompt(row["user"]))
+    if len(ids) > context:
+        raise ValueError(f"Scénario {row['id']} trop long pour le contexte {context}")
+    return ids
+
+def response_digest(row):
+    """Lier texte et historique à une réponse avant la notation (pas une signature)."""
+    if not isinstance(row, dict) or any(not isinstance(row.get(k),str) for k in ("id", "user", "answer")):
+        raise ValueError("Réponse incomplète")
+    fields = {k: row[k] for k in ("id", "user", "answer")}
+    fields["history"] = row.get("history", [])
+    return hashlib.sha256(json.dumps(fields, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 def diagnostics(answer):
     words=answer.split()
@@ -45,15 +77,18 @@ def score(rows, key, min_scenarios=MIN_SCENARIOS):
         if ident in seen or ident not in keymap: raise ValueError("Identifiant invalide")
         seen.add(ident)
         item=keymap[ident]
+        if item.get("digest") != response_digest(row):
+            raise ValueError("Réponse ou prompt modifié depuis la génération")
         ratings=[row.get(c) for c in CRITERIA]
         if any(type(x) is not int or not 0<=x<=2 for x in ratings):
             raise ValueError("Toutes les notes doivent être des entiers 0–2")
         model=item["checkpoint"]
-        scenario=item.get("scenario",ident.split("-")[0])
+        scenario=item["scenario"]
         if model in by_scenario[scenario]: raise ValueError("Candidat dupliqué")
         by_scenario[scenario].add(model)
         grouped[model].append(ratings)
     models=set(grouped)
+    if len(models) < 2: raise ValueError("Deux candidats distincts requis pour la comparaison")
     if any(v!=models for v in by_scenario.values()): raise ValueError("Plan non apparié")
     summary={}
     for model,ratings in grouped.items():

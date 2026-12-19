@@ -4,6 +4,7 @@ Aucune bibliothèque externe, aucun modèle préentraîné.
 Exécution (Windows) : py lecon01.py
 """
 
+import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 import json
@@ -58,14 +59,23 @@ def generer(debut: str, longueur: int = 160, graine: int = 7) -> str:
 
     return resultat
 
-def main():
+def main(argv=None):
     dossier = Path(__file__).resolve().parent
-    texte = (dossier / "corpus.txt").read_text(encoding="utf-8").lower()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--corpus", type=Path, default=dossier / "corpus.txt")
+    parser.add_argument("--output", type=Path, default=dossier / "modele_bigram.json")
+    parser.add_argument("--prefix", default="le ")
+    parser.add_argument("--length", type=int, default=160)
+    parser.add_argument("--seed", type=int, default=7)
+    args = parser.parse_args(argv)
+    if args.length < 0 or not args.prefix or args.output.resolve() == args.corpus.resolve():
+        parser.error("Amorce, longueur ou sortie invalide")
+    texte = args.corpus.read_text(encoding="utf-8").lower()
     global transitions
     transitions = apprendre(texte)
     # 5. Sauvegarder ce que le modèle a appris (pas le corpus lui-même).
     modele = {lettre: dict(comptes) for lettre, comptes in transitions.items()}
-    (dossier / "modele_bigram.json").write_text(
+    args.output.write_text(
         json.dumps(modele, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
@@ -74,11 +84,11 @@ def main():
     print(f"P('u' après 'q') : {probabilite('q', 'u'):.1%}")
     print(f"P('a' après 'q') : {probabilite('q', 'a'):.1%}")
     print("\n--- Texte généré ---")
-    print(generer("le "))
+    print(generer(args.prefix, args.length, args.seed))
     print("\n--- Test de la limite du modèle ---")
-    print(generer("un chat", 75))
-    print(generer("un rat", 75))
-    print("\nModèle sauvegardé dans modele_bigram.json")
+    print(generer("un chat", 75, args.seed))
+    print(generer("un rat", 75, args.seed))
+    print("\nModèle sauvegardé dans", args.output)
 
 
 if __name__ == "__main__":

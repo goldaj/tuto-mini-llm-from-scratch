@@ -87,3 +87,7 @@ Utilisateur (verbatim) : « Ok vas-y, commence maintenant et ne t'arrête pas av
 
 ### Preuves de finalisation et passation
 Les huit jalons de développement ont été commités séparément. Les stages 4–8 ont chacun une CI verte Windows/Linux. Le .gitignore excluait le corpus de scénarios des stages 9–11 : correction dédiée, CI consolidée 50546742733 verte sur les deux OS, révision 38f2ce4cf5f80bd004f6e24454ce445c85305a2f, 48 tests/OS et 13 leçons exécutées. L'utilisateur a demandé de ne pas s'arrêter entre les étapes. Voir les liens de preuve dans FINALIZATION_PLAN.md, les guides LEARNING_PATH.md et ACCEPTANCE.md. Les limites GPU et qualité humaine restent ouvertes. Pas de fusion automatique.
+
+## 2026-12-19 — audit transversal
+- Utilisateur, verbatim : « Fait un audit de tout le tuto, liste moi ce qui doit être corrigé. Puis corrige directement »
+- Assistant, résumé reconstruit, non verbatim : audit des treize leçons, correction directe des défauts de calcul, données, évaluation, checkpoints, apprentissage et documentation sur la PR #4 ; rapport `AUDIT_TUTORIEL_2026-12-19.md`. Aucun entraînement de qualité ni fusion autorisés.

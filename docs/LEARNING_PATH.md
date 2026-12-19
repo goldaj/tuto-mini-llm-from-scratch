@@ -3,7 +3,7 @@
 Crée l'environnement du [guide d'installation](INSTALLATION.md). Pour une leçon sans arguments : clic droit sur le fichier dans PyCharm, Run. Pour les autres, Run > Edit Configurations > Parameters (les arguments après le nom du fichier) ; Working directory : racine du dépôt. Le terminal PyCharm est une alternative. Leçons 01 à 04 : bibliothèque standard uniquement. PyTorch arrive en 05 ; la leçon 07 est également autonome. Ne passe à la suivante que lorsque tu sais expliquer le résultat. Tu peux reprendre les exercices sans lancer un gros entraînement.
 
 ## Leçon 01 — compter
-Prérequis : variables, dictionnaires et boucles. Lance `python lecon01.py`.
+Prérequis : variables, dictionnaires et boucles. Lance `python lecon01.py` ; teste aussi `--prefix "un chat" --seed 7 --length 75`.
 Sur « abaab », a est suivi de b deux fois, de a une fois : P(b|a)=2/3. Le programme mémorise les comptages, puis tire le prochain caractère.
 Exercice : calcule P(a|b) à la main (réponse : 1), puis compare les amorces « un chat » et « un rat ». Elles partagent la dernière lettre : le modèle ne connaît pas les mots. Lire apprendre(), probabilite(), generer(). Vérifier `python -m unittest discover -s tests -p test_bigram.py -v`.
 
@@ -22,15 +22,15 @@ Exercice : modifie le quatrième vecteur ; les lignes précédentes doivent rest
 
 ## Leçon 05 — entraîner Q, K et V
 Installe le profil CPU du [guide](INSTALLATION.md), puis `python lecon05.py`. Les projections deviennent entraînables. Une entrée de forme (1,5,4) produit Q,K,V de forme (1,5,4) chacune.
-Exercice : compare la perte de reconstruction après 1 et 50 pas, avec la même graine. Elle mesure la reconstruction de vecteurs, pas la génération française.
+Exercice : compare `python lecon05.py --steps 1` et `python lecon05.py --steps 50`, avec la même graine. Elle mesure la reconstruction de vecteurs, pas la génération française.
 
 ## Leçon 06 — assembler le Transformer
 `python lecon06.py`. Embedding + position, attention causale, résidus, normalisation et MLP ; la tête prédit des scores pour les 256 tokens. Avec 3 positions, la sortie a la forme (1,3,256).
-Exercice : change dim et layers ; calcule l'évolution du nombre de paramètres. Un modèle plus gros n'est pas forcément meilleur si les données manquent.
+Exercice : ajoute `--dim 32 --layers 1` ; calcule l'évolution du nombre de paramètres. Un modèle plus gros n'est pas forcément meilleur si les données manquent.
 
 ## Leçon 07 — tokens BPE
 `python lecon07.py`. UTF-8 transforme « é » en deux octets (195,169). Les fusions fréquentes produisent de nouveaux tokens.
-Exercice : encode/décode « Été ! » avec zéro fusion puis après apprentissage ; la chaîne doit être identique. Les fusions doivent être apprises uniquement sur train.
+Exercice : lance `python lecon07.py --merges 0 --text Été` puis avec 64 fusions ; la chaîne doit être identique. Les fusions doivent être apprises uniquement sur train.
 
 ## Leçon 08 — lots et accélération
 `python lecon08.py`. Si x=[1,2,3], y=[2,3,4], chaque position prédit le token suivant. La taille de lot multiplie le nombre de fenêtres.

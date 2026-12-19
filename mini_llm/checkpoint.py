@@ -21,7 +21,10 @@ def load_model(path: str | Path) -> tuple[Model, BPE, dict[str, Any]]:
     ck = torch.load(path, map_location="cpu", weights_only=True)
     if ck.get("format_version") != 3:
         raise ValueError("Version de checkpoint non prise en charge")
+    tok = BPE(ck["pairs"])
+    if ck.get("stage") not in ("pretrain", "dialogue") or ck["config"]["vocab"] != tok.model_vocab:
+        raise ValueError("Checkpoint : tokenizer ou étape incompatible")
     m = Model(**ck["config"])
     m.load_state_dict(ck["weights"])
-    return m, BPE(ck["pairs"]), ck
+    return m, tok, ck
 

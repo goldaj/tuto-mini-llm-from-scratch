@@ -28,17 +28,21 @@ class Model(nn.Module):
         self.blocks = nn.Sequential(*(Block(dim, heads) for _ in range(layers)))
         self.head = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, vocab))
     def forward(self, ids: torch.Tensor) -> torch.Tensor:
+        if ids.ndim != 2 or not ids.numel():
+            raise ValueError("Lot de tokens 2D non vide requis")
         if ids.size(1) > self.context:
             raise ValueError("Contexte trop long")
         x = self.embedding(ids) + self.position(torch.arange(ids.size(1), device=ids.device))
         return self.head(self.blocks(x))
 
     def with_cache(self, ids: torch.Tensor, caches=None):
+        if ids.ndim != 2 or not ids.numel():
+            raise ValueError("Lot de tokens 2D non vide requis")
+        if caches is not None and len(caches) != len(self.blocks):
+            raise ValueError("Nombre de caches invalide")
         offset = 0 if caches is None else caches[0][0].size(2)
         if offset + ids.size(1) > self.context:
             raise ValueError("Cache au-delà du contexte")
-        if caches is not None and len(caches) != len(self.blocks):
-            raise ValueError("Nombre de caches invalide")
         x = self.embedding(ids) + self.position(torch.arange(offset, offset+ids.size(1), device=ids.device))
         updated = []
         for i, block in enumerate(self.blocks):

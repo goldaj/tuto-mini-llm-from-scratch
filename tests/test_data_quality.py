@@ -16,7 +16,7 @@ class QualityTests(unittest.TestCase):
     def test_exact_duplicates_and_family_partitions(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); source=root/"corpus"
-            rows=[doc(i) for i in range(10)]+[doc(10,text="  TEXTE 1 ")]
+            rows=[doc(i) for i in range(10)]+[doc(10,text="  TEXTE 1 ",family="1")]
             source.write_text("\n".join(map(json.dumps,rows)),encoding="utf-8")
             accepted=load(source)
             self.assertEqual(len(accepted),10)
@@ -24,6 +24,13 @@ class QualityTests(unittest.TestCase):
             ingest(source,root/"db")
             sets=[set(i for i,_ in documents(root/"db",p)) for p in ("train","validation","test")]
             self.assertEqual(set.union(*sets),{str(i) for i in range(10)})
+            self.assertEqual(sets,[{d["id"] for d in group} for group in split(accepted)])
+    def test_conflicting_families_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); source=root/"corpus"
+            source.write_text("\n".join(map(json.dumps,[doc(1),doc(2,text=" TEXTE 1 ")])),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"familles"): load(source)
+            with self.assertRaisesRegex(ValueError,"familles"): ingest(source,root/"db")
     def test_duplicate_ids_rejected_even_for_duplicate_text(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);source=root/"corpus";row=json.dumps(doc(1))

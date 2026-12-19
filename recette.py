@@ -3,7 +3,6 @@ import argparse
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,9 +21,7 @@ def run(name, args, work, stdin=None):
 def acceptance(basic=False):
     with tempfile.TemporaryDirectory(prefix="mini-llm-recette-") as directory:
         work=Path(directory)
-        shutil.copy2(ROOT/"lecon01.py",work/"lecon01.py")
-        shutil.copy2(ROOT/"corpus.txt",work/"corpus.txt")
-        run("01",[work/"lecon01.py"],work)
+        run("01",[ROOT/"lecon01.py","--output",work/"modele_bigram.json"],work)
         run("02",[ROOT/"lecon02.py","--epochs","3","--length","10","--output",work/"softmax.json"],work)
         run("03",[ROOT/"lecon03.py","--epochs","3","--length","10","--output",work/"mlp.json"],work)
         run("04",[ROOT/"lecon04.py"],work)
@@ -52,7 +49,11 @@ def acceptance(basic=False):
         key=json.loads((work/"evaluation.jsonl.key.json").read_text(encoding="utf-8"))
         if len(rows)!=200 or set(r["id"] for r in rows)!=set(r["id"] for r in key):
             raise RuntimeError("Évaluation incomplète")
-        if any(r["pertinence"] is not None for r in rows):
+        from mini_llm.evaluation import CRITERIA, response_digest
+        digests={r["id"]:r["digest"] for r in key}
+        if any(response_digest(r)!=digests[r["id"]] for r in rows):
+            raise RuntimeError("Réponse dissociée de la clé")
+        if any(r[c] is not None for r in rows for c in CRITERIA):
             raise RuntimeError("Une note humaine a été inventée")
         print("RECETTE 13 LEÇONS OK (100 scénarios, 200 réponses non notées)",flush=True)
 

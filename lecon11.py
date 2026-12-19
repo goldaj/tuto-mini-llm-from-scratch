@@ -9,9 +9,10 @@ def main():
     p.add_argument("dialogues")
     p.add_argument("--epochs",type=int,default=3)
     p.add_argument("--output",default="jade_mini.pt")
+    p.add_argument("--seed",type=int,default=7)
     a=p.parse_args()
     try:
-        fine_tune(a.checkpoint, a.dialogues, a.epochs, a.output)
+        fine_tune(a.checkpoint, a.dialogues, a.epochs, a.output, a.seed)
     except ValueError as exc:
         p.error(str(exc))
 

@@ -35,8 +35,11 @@ def generate_ids(model: Model, tok: BPE, ids: list[int], max_tokens: int = 64, t
         else:
             x = torch.tensor([ids[-model.context:]], device=target)
             scores = model(x)
-        logits=scores[0,-1]/temperature
+        logits = scores[0,-1].float().clone()
+        if not torch.isfinite(logits).all():
+            raise FloatingPointError("Logits non finis")
         logits[tok.user_token:tok.end_token] = float('-inf')
+        logits = (logits - logits.max()) / max(temperature, torch.finfo(logits.dtype).tiny)
         token=torch.multinomial(logits.softmax(-1),1).item()
         if token == tok.end_token:
             break

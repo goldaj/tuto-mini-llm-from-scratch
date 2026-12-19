@@ -33,6 +33,6 @@ class TrainingReproTests(unittest.TestCase):
                 self.assertEqual([x for x in data if x["event"]=="metrics"][-1]["step"],3)
                 self.assertGreater(data[-1]["tokens_per_second"],0)
                 with self.assertRaisesRegex(ValueError,"incompatible"):
-                    train(TrainingConfig(**(kwargs|dict(batch_size=3)),steps=3,output=resumed,resume=partial))
+                    train(TrainingConfig(**(kwargs|dict(batch_size=3)),steps=3,output=str(root/"bad.pt"),resume=partial))
             finally:
                 torch.set_num_threads(threads)

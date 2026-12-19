@@ -15,9 +15,11 @@ def merge(ids, pair, token):
 class BPE:
     def __init__(self, pairs=()):
         self.pairs = [tuple(p) for p in pairs]
+        seen = set()
         for i, pair in enumerate(self.pairs):
-            if len(pair) != 2 or any(not isinstance(x, int) or not 0 <= x < 256+i for x in pair):
+            if len(pair) != 2 or any(type(x) is not int or not 0 <= x < 256+i for x in pair) or pair in seen:
                 raise ValueError("Fusion BPE invalide")
+            seen.add(pair)
     @property
     def vocab(self):
         return 256 + len(self.pairs)
@@ -60,9 +62,12 @@ class BPE:
         table = [bytes([i]) for i in range(256)]
         for a,b in self.pairs:
             table.append(table[a]+table[b])
-        if any(not isinstance(i, int) or not 0 <= i < len(table) for i in ids):
-            raise ValueError("Token hors vocabulaire")
-        return b"".join(table[i] for i in ids)
+        chunks = []
+        for i in ids:
+            if type(i) is not int or not 0 <= i < len(table):
+                raise ValueError("Token hors vocabulaire")
+            chunks.append(table[i])
+        return b"".join(chunks)
     def decode(self, ids):
         return self.decode_bytes(ids).decode("utf-8", errors="replace")
 

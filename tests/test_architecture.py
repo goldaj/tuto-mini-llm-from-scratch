@@ -31,12 +31,14 @@ class TorchArchitectureTests(unittest.TestCase):
         model = Model(**config)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"model.pt"
-            save_checkpoint(dict(format_version=3, config=config, pairs=tok.pairs,
+            save_checkpoint(dict(format_version=3, stage="pretrain", config=config, pairs=tok.pairs,
                                  weights=model.state_dict()), path)
             restored, _, _ = load_model(path)
             ids = torch.tensor([[1,2]])
             torch.testing.assert_close(model(ids), restored(ids))
             self.assertEqual(list(Path(tmp).iterdir()), [path])
+            save_checkpoint(dict(format_version=3, stage="pretrain", config=config, pairs=[(1,2)], weights=model.state_dict()), path)
+            with self.assertRaisesRegex(ValueError,"tokenizer"): load_model(path)
 
     def test_training_api(self):
         from mini_llm.training import TrainingConfig, train

@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import random
+import unicodedata
 from pathlib import Path
 
 
@@ -17,7 +18,8 @@ def split_corpus(text: str, validation_ratio: float = 0.2, seed: int = 7):
     """Découpe par lignes avant de construire les paires pour limiter la fuite."""
     if not 0 < validation_ratio < 1:
         raise ValueError("Ratio de validation entre 0 et 1 requis")
-    lines = list(dict.fromkeys(" ".join(line.lower().split()) for line in text.splitlines() if len(line.strip()) >= 2))
+    lines = [" ".join(unicodedata.normalize("NFC", line).lower().split()) for line in text.splitlines()]
+    lines = list(dict.fromkeys(line for line in lines if len(line) >= 2))
     if len(lines) < 5:
         raise ValueError("Le corpus doit avoir au moins cinq lignes de deux caractères")
     indices = list(range(len(lines)))
@@ -34,10 +36,20 @@ def pairs(lines: list[str], index: dict[str, int]):
 
 
 def softmax(logits: list[float]) -> list[float]:
+    if not logits or not all(math.isfinite(x) for x in logits):
+        raise ValueError("Logits finis et non vides requis")
     peak = max(logits)
     weights = [math.exp(logit - peak) for logit in logits]
     total = sum(weights)
     return [w / total for w in weights]
+
+
+def negative_log_likelihood(logits, target):
+    """Calcul stable directement depuis les logits, sans écrêter la perte."""
+    if not logits or not all(math.isfinite(x) for x in logits) or not 0 <= target < len(logits):
+        raise ValueError("Logits ou cible invalides")
+    peak = max(logits)
+    return (peak - logits[target]) + math.log(sum(math.exp(x - peak) for x in logits))
 
 
 def cross_entropy(matrix: list[list[float]], examples: list[tuple[int, int]]) -> float:
@@ -45,8 +57,9 @@ def cross_entropy(matrix: list[list[float]], examples: list[tuple[int, int]]) ->
         raise ValueError("No character pairs to evaluate")
     loss = 0.0
     for before, after in examples:
-        probabilities = softmax(matrix[before])
-        loss -= math.log(max(1e-15, probabilities[after]))
+        if not 0 <= before < len(matrix):
+            raise ValueError("Contexte hors vocabulaire")
+        loss += negative_log_likelihood(matrix[before], after)
     return loss / len(examples)
 
 
@@ -60,6 +73,8 @@ def train(examples: list[tuple[int, int]], vocabulary_size: int, epochs: int = 2
               for _ in range(vocabulary_size)]
     counts = [[0] * vocabulary_size for _ in range(vocabulary_size)]
     for a, b in examples:
+        if not 0 <= a < vocabulary_size or not 0 <= b < vocabulary_size:
+            raise ValueError("Index hors vocabulaire")
         counts[a][b] += 1
     totals = [sum(row) for row in counts]
     history = []
@@ -88,7 +103,8 @@ def generate(matrix: list[list[float]], characters: list[str], prefix: str,
     rng = random.Random(seed)
     output = prefix
     for _ in range(length):
-        probabilities = softmax([v / temperature for v in matrix[index[output[-1]]]])
+        row = matrix[index[output[-1]]]
+        probabilities = softmax([(v - max(row)) / temperature for v in row])
         char = rng.choices(characters, weights=probabilities, k=1)[0]
         output += char
     return output

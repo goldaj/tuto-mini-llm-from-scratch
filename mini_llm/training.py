@@ -40,6 +40,10 @@ def train(a: TrainingConfig) -> None:
         raise ValueError("Les paramètres numériques doivent être positifs")
     if not math.isfinite(a.learning_rate) or a.learning_rate <= 0:
         raise ValueError("Taux d'apprentissage positif et fini requis")
+    if Path(a.output).resolve() == Path(a.corpus).resolve() or (a.metrics and Path(a.metrics).resolve() == Path(a.output).resolve()):
+        raise ValueError("Les fichiers d’entrée, de métriques et de sortie doivent être distincts")
+    if Path(a.output).exists() and (not a.resume or Path(a.output).resolve() != Path(a.resume).resolve()):
+        raise ValueError("Checkpoint de sortie existant : choisir un autre nom ou reprendre ce checkpoint")
     target = resolve_device(a.target)
     if a.precision == "bf16" and (target != "cuda" or not torch.cuda.is_bf16_supported()):
         raise ValueError("BF16 nécessite un GPU CUDA compatible")
@@ -125,7 +129,7 @@ def train(a: TrainingConfig) -> None:
             if a.metrics:
                 with a.metrics.open("a", encoding="utf-8") as log:
                     log.write(json.dumps(dict(event="metrics", step=step+1, train_loss=loss.item(),
-                        validation_loss=v.item(), validation_perplexity=math.exp(min(v.item(), 700)),
+                        validation_loss=v.item(), validation_perplexity=math.exp(v.item()) if v.item() <= 700 else None,
                         tokens_seen=(step+1)*a.batch_size*a.context), allow_nan=False)+"\n")
         if (step+1) % a.save_every == 0 or step+1 == a.steps:
             save(step+1)

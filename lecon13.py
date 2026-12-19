@@ -1,6 +1,7 @@
 """Chat local avec historique borné et échantillonnage."""
 import argparse
 import sys
+import unicodedata
 from mini_llm.checkpoint import load_model
 from mini_llm.generation import generate, generate_ids
 from mini_llm.conversation import Conversation
@@ -31,7 +32,10 @@ def main():
             print(exc)
             continue
         output=generate_ids(m,tok,prompt,return_tokens=True)
-        print("Jade mini :",tok.decode(output))
+        # Affichage uniquement : neutraliser les caractères de contrôle du terminal.
+        text = tok.decode(output)
+        display = "".join(c if c in ("\n", "\t") or unicodedata.category(c) != "Cc" else repr(c)[1:-1] for c in text)
+        print("Jade mini :",display)
         session.remember(user,output)
 
 if __name__ == "__main__":

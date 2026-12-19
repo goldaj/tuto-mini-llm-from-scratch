@@ -2,7 +2,6 @@
 from pathlib import Path
 import json
 import hashlib
-import random
 import unicodedata
 
 # Politique pédagogique conservatrice; une déclaration ne prouve pas les droits.
@@ -43,7 +42,7 @@ def check_overlap(groups, threshold=0.8):
                         raise ValueError(f"Documents proches entre partitions : {a}, {b}")
 
 def load(path: str | Path) -> list[dict[str, str]]:
-    docs, seen, ids = [], set(), set()
+    docs, seen, ids = [], {}, set()
     with open(path, encoding="utf-8") as f:
         for line in f:
             d = validate_record(json.loads(line))
@@ -51,16 +50,22 @@ def load(path: str | Path) -> list[dict[str, str]]:
                 raise ValueError("Identifiant de document dupliqué")
             ids.add(d["id"])
             digest = hashlib.sha256(normalized(d["text"]).encode()).hexdigest()
+            if digest in seen and seen[digest] != d["family"]:
+                raise ValueError("Même document dans plusieurs familles : corriger la provenance")
             if digest not in seen:
                 docs.append(d)
-                seen.add(digest)
+                seen[digest] = d["family"]
     return docs
+
+def family_rank(family, seed):
+    return hashlib.sha256(f"{seed}:{family}".encode()).hexdigest()
+
 
 def split(docs: list[dict[str, str]], seed: int = 7) -> tuple[list[dict[str, str]], list[dict[str, str]], list[dict[str, str]]]:
     families = sorted({d["family"] for d in docs})
     if len(families) < 3:
         raise ValueError("Au moins trois familles")
-    random.Random(seed).shuffle(families)
+    families.sort(key=lambda family: (family_rank(family, seed), family))
     n = max(1, len(families)//10)
     val, test = set(families[:n]), set(families[n:2*n])
     return ([d for d in docs if d["family"] not in val|test],

@@ -12,12 +12,14 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from lecon02 import split_corpus
+from lecon02 import split_corpus, softmax, negative_log_likelihood
 
 BOS, EOS = "<BOS>", "<EOS>"
 
 
 def examples_for_lines(lines: list[str], index: dict[str, int], context: int):
+    if not 1 <= context <= 5:
+        raise ValueError("Contexte de 1 à 5 requis")
     examples = []
     attempted = 0
     for line in lines:
@@ -53,7 +55,7 @@ class CharMLP:
                    matrix(context * dim, hidden), [0.0] * hidden,
                    matrix(hidden, len(vocab)), [0.0] * len(vocab))
 
-    def forward(self, sequence: tuple[int, ...]):
+    def _forward_logits(self, sequence: tuple[int, ...]):
         if len(sequence) != self.context or any(not 0 <= token < len(self.vocab) for token in sequence):
             raise ValueError("Invalid context window")
         x = [value for token in sequence for value in self.embedding[token]]
@@ -61,15 +63,16 @@ class CharMLP:
                          for i in range(len(x)))) for j in range(self.hidden)]
         logits = [self.b2[k] + sum(hidden_values[j] * self.w2[j][k]
                   for j in range(self.hidden)) for k in range(len(self.vocab))]
-        peak = max(logits)
-        exp_values = [math.exp(v - peak) for v in logits]
-        total = sum(exp_values)
-        return x, hidden_values, [v / total for v in exp_values]
+        return x, hidden_values, logits
+
+    def forward(self, sequence: tuple[int, ...]):
+        x, hidden_values, logits = self._forward_logits(sequence)
+        return x, hidden_values, softmax(logits)
 
     def loss(self, sequence: tuple[int, ...], target: int) -> float:
         if not 0 <= target < len(self.vocab):
             raise ValueError("Cible hors vocabulaire")
-        return -math.log(max(1e-300, self.forward(sequence)[2][target]))
+        return negative_log_likelihood(self._forward_logits(sequence)[2], target)
 
     def gradients(self, sequence: tuple[int, ...], target: int):
         """Exact chain rule: dL/dlogits = softmax - one_hot(target)."""

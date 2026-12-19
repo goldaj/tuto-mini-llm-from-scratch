@@ -6,7 +6,7 @@ from pathlib import Path
 import random
 import sqlite3
 import struct
-from .corpus import normalized, validate_record
+from .corpus import normalized, validate_record, family_rank
 from .tokenizer import BPE
 
 MAX_LINE = 1024 * 1024
@@ -38,10 +38,13 @@ def ingest(source, db, seed=7, max_line=MAX_LINE):
                 con.execute("INSERT INTO ids VALUES (?)", (d["id"],))
             except sqlite3.IntegrityError as exc:
                 raise ValueError("Identifiant dupliqué") from exc
+            existing = con.execute("SELECT family FROM docs WHERE digest=?", (digest,)).fetchone()
+            if existing and existing[0] != d["family"]:
+                raise ValueError("Même document dans plusieurs familles : corriger la provenance")
             con.execute("INSERT OR IGNORE INTO docs VALUES (?,?,?,?,?,?)",
                         (d["id"], d["family"], digest, d["text"], d["license"], d["source"]))
             if con.execute("SELECT id FROM docs WHERE id=?", (d["id"],)).fetchone():
-                rank = hashlib.sha256(f"{seed}:{d['family']}".encode()).hexdigest()
+                rank = family_rank(d["family"], seed)
                 con.execute("INSERT OR IGNORE INTO families VALUES (?,?,NULL)", (d["family"], rank))
         count = con.execute("SELECT count(*) FROM families").fetchone()[0]
         if count < 3:

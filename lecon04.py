@@ -3,6 +3,8 @@ import math
 
 
 def softmax(scores):
+    if not scores or not all(math.isfinite(s) for s in scores):
+        raise ValueError("Scores finis et non vides requis")
     maximum = max(scores)
     weights = [math.exp(s - maximum) for s in scores]
     total = sum(weights)
