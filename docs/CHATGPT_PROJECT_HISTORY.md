@@ -44,3 +44,7 @@ Assistant (résumé non verbatim) : progression des dépôts GitHub immédiateme
 - Implémentation sur `feat/lesson03-context-embeddings-20261029` : `lecon03.py` (MLP d'embeddings, contexte causal 3, tanh, descente de gradient), 5 tests scientifiques et fonctionnels, CI étendue, documentation pédagogique.
 - Validation **non encore certifiée** : les tests sont présents mais l'exécution de la suite complète et les métriques réelles de la leçon 03 doivent être contrôlées via GitHub Actions ou Python/PyCharm. Aucun nombre de performance n'a été établi comme résultat de cette intervention. Corpus jouet très court, aucun résultat généralisable.
 - Codex doit reprendre l'analyse de robustesse multi-seeds et la leçon 04 sans transformer les résultats jouets en revendications de performance d'un LLM. Aucun modèle préentraîné et aucun corpus personnel ajouté.
+
+## 2026-12-19 — Nouvelle cible pédagogique (18:41 Europe/Paris)
+Utilisateur (résumé non verbatim) : poursuivre le tutoriel depuis son niveau débutant jusqu'à un modèle autonome capable de répondre dans le style de Jade, sans viser ses capacités d'analyse.
+Assistant (résumé non verbatim) : branche `chatgpt/lesson04-jade-roadmap` depuis main, leçon 04 attention causale, cinq tests, documentation et parcours en 14 leçons. Tests non exécutés lors de cette intervention ; aucune fusion automatique. Aucun corpus privé publié.
