@@ -66,3 +66,6 @@ Run 50520952911 : Linux succès complet ; Windows échec uniquement au chat (Uni
 
 ## Cache KV
 Implémentation par couche, génération incrémentale, reconstruction après saturation du contexte absolu, test de parité des logits. Documentation ajoutée. Pas de benchmark ni de validation CI de cette révision.
+
+## Stockage tokenisé
+Ajout de token_store.py, tests de frontières et option --token-store pour les lots sur disque. Préparation BPE toujours en mémoire ; exécution CI non confirmée.
