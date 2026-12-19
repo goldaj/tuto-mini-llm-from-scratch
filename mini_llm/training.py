@@ -3,6 +3,8 @@ from dataclasses import dataclass
 import random
 from pathlib import Path
 import hashlib
+import json
+import math
 import torch
 from mini_llm.model import Model
 from mini_llm.checkpoint import save_checkpoint
@@ -25,12 +27,17 @@ class TrainingConfig:
     audit_overlap: bool = False
     precision: str = "fp32"
     save_every: int = 20
+    batch_size: int = 4
+    learning_rate: float = 0.001
+    metrics: Path | None = None
 
 def train(a: TrainingConfig) -> None:
     if a.precision not in ("fp32", "bf16"):
         raise ValueError("Précision invalide")
-    if min(a.steps, a.context, a.dim, a.layers, a.heads, a.save_every) <= 0 or a.dim % a.heads:
+    if min(a.steps, a.context, a.dim, a.layers, a.heads, a.save_every, a.batch_size) <= 0 or a.dim % a.heads:
         raise ValueError("Les paramètres numériques doivent être positifs")
+    if not math.isfinite(a.learning_rate) or a.learning_rate <= 0:
+        raise ValueError("Taux d'apprentissage positif et fini requis")
     if a.precision == "bf16" and (device() != "cuda" or not torch.cuda.is_bf16_supported()):
         raise ValueError("BF16 nécessite un GPU CUDA compatible")
     torch.manual_seed(a.seed)
@@ -54,13 +61,15 @@ def train(a: TrainingConfig) -> None:
         tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
     cfg = dict(vocab=tok.model_vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(device())
-    opt = torch.optim.AdamW(m.parameters(), lr=0.001)
+    opt = torch.optim.AdamW(m.parameters(), lr=a.learning_rate)
     start = 0
     if a.resume:
         ck = torch.load(a.resume, map_location="cpu", weights_only=True)
         if (ck.get("stage") != "pretrain" or ck.get("format_version") != 3
                 or ck.get("config") != cfg or ck.get("fingerprint") != fingerprint
                 or ck.get("precision", "fp32") != a.precision
+                or ck.get("batch_size", 4) != a.batch_size
+                or ck.get("learning_rate", 0.001) != a.learning_rate
                 or ck.get("seed") != a.seed or ck.get("manifest") != manifest
                 or ck.get("pairs") != tok.pairs or ck.get("device") != device()):
             raise ValueError("Checkpoint incompatible avec cette expérience")
@@ -77,17 +86,23 @@ def train(a: TrainingConfig) -> None:
     def save(step):
         save_checkpoint(dict(format_version=3, stage="pretrain", config=cfg,
                         pairs=tok.pairs, weights=m.state_dict(), seed=a.seed,
-                        steps=step, optimizer=opt.state_dict(), fingerprint=fingerprint,
+                        steps=step, batch_size=a.batch_size, learning_rate=a.learning_rate, optimizer=opt.state_dict(), fingerprint=fingerprint,
                         manifest=manifest, device=device(), precision=a.precision, python_rng=rng.getstate(),
                         torch_rng=torch.get_rng_state(),
                         cuda_rng=torch.cuda.get_rng_state_all() if device()=="cuda" else []),
                    a.output)
 
+    if a.metrics:
+        with a.metrics.open("x", encoding="utf-8") as log:
+            log.write(json.dumps(dict(event="config", model=cfg, seed=a.seed,
+                batch_size=a.batch_size, learning_rate=a.learning_rate, fingerprint=fingerprint,
+                manifest=manifest, precision=a.precision, device=device(), start=start))+"\n")
+
     for step in range(start, a.steps):
         m.train()
         opt.zero_grad()
         with torch.autocast(device_type=device(), dtype=torch.bfloat16, enabled=a.precision=="bf16"):
-            loss = loss_for(m,*batch(tr,a.context,4,rng,device()))
+            loss = loss_for(m,*batch(tr,a.context,a.batch_size,rng,device()))
         if not torch.isfinite(loss):
             raise FloatingPointError("Perte non finie : entraînement interrompu")
         loss.backward()
@@ -96,7 +111,14 @@ def train(a: TrainingConfig) -> None:
         if step % 20 == 0 or step == a.steps-1:
             m.eval()
             with torch.no_grad():
-                v = loss_for(m,*batch(va,a.context,4,random.Random(42),device()))
+                v = loss_for(m,*batch(va,a.context,a.batch_size,random.Random(42),device()))
+            if not torch.isfinite(v):
+                raise FloatingPointError("Validation non finie")
             print(step, "train", loss.item(), "validation", v.item())
+            if a.metrics:
+                with a.metrics.open("a", encoding="utf-8") as log:
+                    log.write(json.dumps(dict(event="metrics", step=step+1, train_loss=loss.item(),
+                        validation_loss=v.item(), validation_perplexity=math.exp(min(v.item(), 700)),
+                        tokens_seen=(step+1)*a.batch_size*a.context), allow_nan=False)+"\n")
         if (step+1) % a.save_every == 0 or step+1 == a.steps:
             save(step+1)

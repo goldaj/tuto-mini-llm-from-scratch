@@ -51,3 +51,6 @@ Mesure locale sur documents synthétiques de 400 caractères (tracemalloc, alloc
 
 ## Étape 5 — qualité des données
 Politique de licences déclarées conservatrice et provenance obligatoire, validation commune RAM/disque, déduplication Unicode et refus des identifiants dupliqués, rapport par split/licence, compteur de doublons disque. Guide DATA_POLICY.md : contrôle humain des droits et audit des similarités à grande échelle restent indispensables. Tests locaux : 38 découverts, 32 réussis, 6 ignorés (PyTorch absent). Audit CLI démo exécuté sans le contrôle de proximité exhaustif.
+
+## Étape 6 — entraînement
+Paramètres lot/taux d'apprentissage validés et associés au checkpoint; journal JSONL de configuration/métriques, perplexité de validation, nombre de tokens, contrôle des pertes finies, guide TRAINING.md. Test de reprise CPU exacte à 3 pas contre 1+2, rejet d'une configuration de reprise différente. Local : 39 tests découverts, 32 réussis, 7 ignorés faute de PyTorch ; preuve de reprise à lire dans CI.

@@ -18,6 +18,9 @@ def main():
     p.add_argument("--audit-overlap", action="store_true")
     p.add_argument("--precision", choices=["fp32", "bf16"], default="fp32")
     p.add_argument("--save-every", type=int, default=20)
+    p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--learning-rate", type=float, default=0.001)
+    p.add_argument("--metrics", type=Path, help="Nouveau journal JSONL de configuration et métriques")
     a = p.parse_args()
     try:
         train(TrainingConfig(**vars(a)))
