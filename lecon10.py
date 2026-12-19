@@ -3,6 +3,7 @@ import argparse
 import random
 from pathlib import Path
 import os
+import hashlib
 import torch
 from lecon06 import Model
 from lecon07 import BPE
@@ -19,18 +20,52 @@ def main():
     p.add_argument("--heads", type=int, default=4)
     p.add_argument("--output", default="mini_llm.pt")
     p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--resume")
+    p.add_argument("--save-every", type=int, default=20)
     a = p.parse_args()
-    if min(a.steps, a.context, a.dim, a.layers, a.heads) <= 0 or a.dim % a.heads:
+    if min(a.steps, a.context, a.dim, a.layers, a.heads, a.save_every) <= 0 or a.dim % a.heads:
         p.error("Les paramètres numériques doivent être positifs")
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
-    train,val,_ = split(load(a.corpus), a.seed)
+    fingerprint = hashlib.sha256(Path(a.corpus).read_bytes()).hexdigest()
+    train,val,test = split(load(a.corpus), a.seed)
+    manifest = [[d["id"] for d in group] for group in (train,val,test)]
     tok = BPE().fit([d["text"] for d in train])
     tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
     cfg = dict(vocab=tok.model_vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(device())
     opt = torch.optim.AdamW(m.parameters(), lr=0.001)
-    for step in range(a.steps):
+    start = 0
+    if a.resume:
+        ck = torch.load(a.resume, map_location="cpu", weights_only=True)
+        if (ck.get("stage") != "pretrain" or ck.get("format_version") != 3
+                or ck.get("config") != cfg or ck.get("fingerprint") != fingerprint
+                or ck.get("seed") != a.seed or ck.get("manifest") != manifest
+                or ck.get("pairs") != tok.pairs or ck.get("device") != device()):
+            p.error("Checkpoint incompatible avec cette expérience")
+        m.load_state_dict(ck["weights"])
+        opt.load_state_dict(ck["optimizer"])
+        rng.setstate(ck["python_rng"])
+        torch.set_rng_state(ck["torch_rng"])
+        if device() == "cuda":
+            torch.cuda.set_rng_state_all(ck["cuda_rng"])
+        start = ck["steps"]
+    if start >= a.steps:
+        p.error("--steps doit dépasser le nombre de pas déjà effectués")
+
+    def save(step):
+        target = Path(a.output)
+        temporary = target.with_suffix(target.suffix + ".tmp")
+        torch.save(dict(format_version=3, stage="pretrain", config=cfg,
+                        pairs=tok.pairs, weights=m.state_dict(), seed=a.seed,
+                        steps=step, optimizer=opt.state_dict(), fingerprint=fingerprint,
+                        manifest=manifest, device=device(), python_rng=rng.getstate(),
+                        torch_rng=torch.get_rng_state(),
+                        cuda_rng=torch.cuda.get_rng_state_all() if device()=="cuda" else []),
+                   temporary)
+        os.replace(temporary, target)
+
+    for step in range(start, a.steps):
         m.train()
         opt.zero_grad()
         loss = loss_for(m,*batch(tr,a.context,4,rng,device()))
@@ -42,11 +77,8 @@ def main():
             with torch.no_grad():
                 v = loss_for(m,*batch(va,a.context,4,random.Random(42),device()))
             print(step, "train", loss.item(), "validation", v.item())
-    target = Path(a.output)
-    temporary = target.with_suffix(target.suffix + ".tmp")
-    torch.save(dict(format_version=3, config=cfg, pairs=tok.pairs,
-                    weights=m.state_dict(), seed=a.seed, steps=a.steps), temporary)
-    os.replace(temporary, target)
+        if (step+1) % a.save_every == 0 or step+1 == a.steps:
+            save(step+1)
 
 if __name__ == "__main__":
     main()
