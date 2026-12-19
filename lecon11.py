@@ -1,0 +1,48 @@
+"""Affinage supervisé : la perte porte uniquement sur la réponse."""
+import argparse
+import json
+import torch
+from torch.nn import functional as F
+from lecon06 import Model
+from lecon07 import BPE
+
+def load_model(path):
+    ck = torch.load(path, map_location="cpu", weights_only=True)
+    m = Model(**ck["config"])
+    m.load_state_dict(ck["weights"])
+    return m, BPE(ck["pairs"]), ck
+
+def example(tok, user, answer, context):
+    prefix = tok.encode("Utilisateur: "+user+"\nAssistant: ")
+    response = tok.encode(answer+"\n")
+    ids = prefix+response
+    if len(ids) > context+1 or not prefix or not response:
+        raise ValueError("Dialogue trop long ou vide")
+    labels = [-100]*(len(prefix)-1)+response
+    return torch.tensor([ids[:-1]]), torch.tensor([labels])
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("checkpoint")
+    p.add_argument("dialogues")
+    p.add_argument("--epochs",type=int,default=3)
+    p.add_argument("--output",default="jade_mini.pt")
+    a=p.parse_args()
+    m,tok,ck=load_model(a.checkpoint)
+    opt=torch.optim.AdamW(m.parameters(),lr=0.0001)
+    with open(a.dialogues,encoding="utf-8") as f:
+        rows=[json.loads(line) for line in f]
+    for epoch in range(a.epochs):
+        for row in rows:
+            x,y=example(tok,row["user"],row["assistant"],m.context)
+            opt.zero_grad()
+            logits=m(x)
+            loss=F.cross_entropy(logits.flatten(0,1),y.flatten())
+            loss.backward()
+            opt.step()
+        print("Epoch",epoch+1)
+    ck["weights"]=m.state_dict()
+    torch.save(ck,a.output)
+
+if __name__ == "__main__":
+    main()
