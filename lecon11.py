@@ -1,21 +1,13 @@
 """Affinage supervisé : la perte porte uniquement sur la réponse."""
 import argparse
 import json
-from pathlib import Path
-import os
 import random
 import torch
 from torch.nn import functional as F
 from lecon06 import Model
 from lecon07 import BPE
 
-def load_model(path):
-    ck = torch.load(path, map_location="cpu", weights_only=True)
-    if ck.get("format_version") != 3:
-        raise ValueError("Version de checkpoint non prise en charge")
-    m = Model(**ck["config"])
-    m.load_state_dict(ck["weights"])
-    return m, BPE(ck["pairs"]), ck
+from mini_llm.checkpoint import load_model, save_checkpoint
 
 def example(tok, user, answer, context):
     prefix = tok.prompt(user)
@@ -58,10 +50,7 @@ def main():
     ck["stage"] = "dialogue"
     ck["weights"]=m.state_dict()
     ck["dialogue_epochs"]=a.epochs
-    target = Path(a.output)
-    temporary = target.with_suffix(target.suffix + ".tmp")
-    torch.save(ck, temporary)
-    os.replace(temporary, target)
+    save_checkpoint(ck, a.output)
 
 if __name__ == "__main__":
     main()
