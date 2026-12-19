@@ -38,3 +38,6 @@ Scripts de référence et exemples pédagogiques ; pas de résultats d'entraîne
 
 ## Bonnes pratiques après audit
 Les checkpoints sont versionnés et réservés aux fichiers locaux de confiance. La sauvegarde du préentraînement est atomique ; elle ne permet pas encore une reprise exacte de l’optimiseur. Le chat conserve des identifiants de tokens plutôt que de décoder puis réencoder une fenêtre UTF-8 potentiellement tronquée. L’évaluation fixe une graine par scénario. Le BPE et le chargement du corpus restent des implémentations en mémoire destinées à l’apprentissage, pas à un corpus industriel.
+
+## Reprendre un entraînement
+Utilise les mêmes paramètres et le même corpus, puis ajoute `--resume mini_llm.pt --steps 200` (nombre total de pas). `--save-every 20` règle la fréquence des sauvegardes. Le checkpoint contient les états de l’optimiseur et des générateurs aléatoires, l’empreinte du corpus et les identifiants des splits. Une reprise bit à bit n’est pas garantie entre versions ou matériels ; elle doit être testée. Les checkpoints d’affinage ne peuvent pas servir à reprendre le préentraînement.
