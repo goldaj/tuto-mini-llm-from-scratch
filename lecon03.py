@@ -67,10 +67,14 @@ class CharMLP:
         return x, hidden_values, [v / total for v in exp_values]
 
     def loss(self, sequence: tuple[int, ...], target: int) -> float:
+        if not 0 <= target < len(self.vocab):
+            raise ValueError("Cible hors vocabulaire")
         return -math.log(max(1e-300, self.forward(sequence)[2][target]))
 
     def gradients(self, sequence: tuple[int, ...], target: int):
         """Exact chain rule: dL/dlogits = softmax - one_hot(target)."""
+        if not 0 <= target < len(self.vocab):
+            raise ValueError("Cible hors vocabulaire")
         x, h, prob = self.forward(sequence)
         delta_out = prob.copy()
         delta_out[target] -= 1.0
@@ -138,11 +142,11 @@ def generate(model: CharMLP, length: int, seed: int) -> str:
     if not 0 <= length <= 10000:
         raise ValueError("Invalid generation length")
     rnd = random.Random(seed)
-    context = [0] * model.context  # BOS index 0, reserved by experiment()
+    context = [model.vocab.index(BOS)] * model.context  # BOS index 0, reserved by experiment()
     output = []
     for _ in range(length):
         probabilities = model.forward(tuple(context))[2]
-        probabilities[0] = 0.0  # Never generate BOS (context-only marker).
+        probabilities[model.vocab.index(BOS)] = 0.0  # Never generate BOS (context-only marker).
         selected = rnd.choices(range(len(model.vocab)), weights=probabilities, k=1)[0]
         if model.vocab[selected] == EOS:
             break
