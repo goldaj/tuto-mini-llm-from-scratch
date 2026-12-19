@@ -23,3 +23,6 @@ Leçon détaillée : [docs/LECON02.md](docs/LECON02.md). Les sorties de modèles
 
 ## Prochaines leçons
 Après les trois premières leçons, prochaine étape : attention causale puis Transformer minimal, avec tests anti-fuite et campagnes multi-seed. Leçon 03 est un MLP à contexte fixe, pas de l'attention.
+
+## Leçon 04 et objectif conversationnel
+Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](docs/LECON04.md). [Parcours complet vers un mini cerveau conversationnel](docs/ROADMAP_JADE.md). L'attention de cette leçon est démonstrative, non entraînée.
