@@ -15,10 +15,15 @@ def merge(ids, pair, token):
 class BPE:
     def __init__(self, pairs=()):
         self.pairs = [tuple(p) for p in pairs]
+        for i, pair in enumerate(self.pairs):
+            if len(pair) != 2 or any(not isinstance(x, int) or not 0 <= x < 256+i for x in pair):
+                raise ValueError("Fusion BPE invalide")
     @property
     def vocab(self):
         return 256 + len(self.pairs)
     def fit(self, texts, merges=64):
+        if merges < 0:
+            raise ValueError("Nombre de fusions négatif")
         self.pairs = []
         docs = [list(t.encode("utf-8")) for t in texts]
         for _ in range(merges):
