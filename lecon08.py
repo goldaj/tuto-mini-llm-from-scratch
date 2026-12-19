@@ -6,12 +6,15 @@ def device():
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 def batch(docs, context, size, rng, target):
+    if context <= 0 or size <= 0:
+        raise ValueError("Contexte et lot positifs requis")
     eligible = [d for d in docs if len(d) >= context+1]
     if not eligible:
         raise ValueError("Aucun document assez long pour le contexte")
+    weights = [len(d)-context for d in eligible]
     rows = []
     for _ in range(size):
-        d = rng.choice(eligible)
+        d = rng.choices(eligible, weights=weights, k=1)[0]
         i = rng.randrange(len(d)-context)
         rows.append(d[i:i+context+1])
     t = torch.tensor(rows, device=target)
