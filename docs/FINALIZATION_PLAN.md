@@ -66,3 +66,6 @@ Affinage multi-tours compatible avec le format historique, supervision exclusive
 
 ## Étape 10 — pédagogie
 Guide LEARNING_PATH.md : 13 leçons ordonnées, exemples concrets et exercices avec résultats attendus, instructions PyCharm; README et anciennes indications sur checkpoint/stockage mis à jour. Test de couverture des 13 leçons/exercices et présence des scripts. Local 48 tests découverts, 39 réussis et 9 ignorés faute de PyTorch ; recette de bout en bout prévue à l'étape 11.
+
+## Étape 11 — recette
+Recette automatisée `recette.py` dans un dossier temporaire, 01–13 : entraînement et reprise, stockage disque, dialogue, évaluation aveugle 100 scénarios / 200 réponses non notées, chat reset/quit, benchmark. La recette vérifie les fichiers générés, n'écrit pas de modèles dans le dépôt. Exécution locale --basic réussie ; 48 tests découverts, 39 réussis et 9 ignorés faute de PyTorch. CI avancée sur installation vierge CPU doit fournir la preuve complète. Guide ACCEPTANCE.md. Les critères scientifiques de qualité réelle et GPU restent ouverts.

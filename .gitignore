@@ -13,3 +13,8 @@ evaluation*.key.json
 /cache_tokens/
 /ci_tokens/
 
+/modele_bigram.json
+/modele_context_mlp.json
+/run01.jsonl
+/run02.jsonl
+/bench.jsonl

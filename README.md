@@ -35,3 +35,6 @@ Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](doc
 
 ## Leçons 05–13
 [Guide pratique complet](docs/LECONS05_13.md) : attention entraînable, Transformer, BPE, corpus, préentraînement, personnalité, évaluation et chat local. PyTorch dès la leçon 05. Exemples synthétiques dans `examples/`. Aucun résultat de qualité conversationnelle certifié.
+
+## Recette
+`python recette.py --basic` pour 01–04 ; `python recette.py` après installation CPU pour les 13 leçons. [Guide de recette](docs/ACCEPTANCE.md).

@@ -41,3 +41,4 @@ jobs:
       - run: python lecon12.py examples/prompts_demo.jsonl mini_llm.pt jade_mini.pt
       - run: printf 'Bonjour\n/reset\nSalut\n/quit\n' | python lecon13.py jade_mini.pt
       - run: python benchmark_inference.py jade_mini.pt --tokens 16 --repeats 3 --device cpu
+      - run: python recette.py
