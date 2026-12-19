@@ -4,3 +4,6 @@ modele_softmax.json
 *.pt
 evaluation*.jsonl
 evaluation*.key.json
+
+/cache_tokens/
+/ci_tokens/
