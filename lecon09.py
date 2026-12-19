@@ -4,12 +4,15 @@ import hashlib
 import random
 
 def load(path):
-    docs, seen = [], set()
+    docs, seen, ids = [], set(), set()
     with open(path, encoding="utf-8") as f:
         for line in f:
             d = json.loads(line)
             if not all(isinstance(d.get(k), str) and d[k].strip() for k in ("id","text","license","source","family")):
                 raise ValueError("Métadonnées manquantes")
+            if d["id"] in ids:
+                raise ValueError("Identifiant de document dupliqué")
+            ids.add(d["id"])
             digest = hashlib.sha256(" ".join(d["text"].split()).casefold().encode()).hexdigest()
             if digest not in seen:
                 docs.append(d)
