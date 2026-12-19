@@ -60,3 +60,6 @@ Ajout de la reprise du préentraînement avec états RNG/optimiseur, empreinte e
 
 ## Audit complémentaire des bases
 Leçons 02–03 : séparation sans doublons normalisés, ratio borné, gradient global exact, validation des cibles et BOS explicite. Empreinte du corpus calculée par blocs. Tests non confirmés.
+
+## Validation CI
+Run 50520952911 : Linux succès complet ; Windows échec uniquement au chat (UnicodeEncodeError cp1252). Correction : mode UTF-8 CI et gestion des caractères non représentables dans stdout. Version directe PyTorch fixée à 2.6.0 pour reproductibilité ; dépendances transitives non verrouillées. Nouvelle CI à vérifier.
