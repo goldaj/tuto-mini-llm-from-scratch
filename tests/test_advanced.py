@@ -31,3 +31,14 @@ class TestModel(unittest.TestCase):
         self.assertEqual(x.shape,y.shape)
         self.assertEqual(y[0,-2:].tolist(),[66,BPE().end_token])
         self.assertTrue((y[0,:-2]==-100).all())
+
+    def test_cache_matches_full(self):
+        from lecon06 import Model
+        m=Model(256,context=8).eval()
+        ids=torch.tensor([[1,2,3,4]])
+        with torch.no_grad():
+            full=m(ids)
+            _,cache=m.with_cache(ids[:,:2])
+            for i in range(2,4):
+                out,cache=m.with_cache(ids[:,i:i+1],cache)
+                torch.testing.assert_close(out[:,0],full[:,i],atol=1e-5,rtol=1e-5)
