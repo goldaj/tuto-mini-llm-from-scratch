@@ -29,5 +29,5 @@ class TestModel(unittest.TestCase):
         from lecon11 import example
         x,y=example(BPE(),"A","B",128)
         self.assertEqual(x.shape,y.shape)
-        self.assertEqual(y[0,-2:].tolist(),[66,10])
+        self.assertEqual(y[0,-2:].tolist(),[66,BPE().end_token])
         self.assertTrue((y[0,:-2]==-100).all())
