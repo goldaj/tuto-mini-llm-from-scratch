@@ -1,2 +1,6 @@
 __pycache__/\n*.py[cod]\n.venv/\n.env\n.env.*\n
 modele_softmax.json
+
+*.pt
+evaluation*.jsonl
+evaluation*.key.json
