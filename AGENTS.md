@@ -44,3 +44,6 @@ Les règles scientifiques locales priment ; signaler tout accès indisponible au
 
 ## Objectif conversationnel (2026-12-19)
 Lire `docs/ROADMAP_JADE.md` et `docs/LECON04.md`. Conserver les étapes débutant PyCharm et les poids initialisés de zéro. Leçon 04 : attention causale démonstrative, sans entraînement ; tests dans `tests/test_lecon04.py`. Ne pas promettre une qualité conversationnelle avant évaluation. Ne pas publier de dialogues privés.
+
+## Reprise du plan de finalisation
+Lire `docs/FINALIZATION_PLAN.md` puis `docs/INSTALLATION.md` et le journal historique. Étapes 1 et 2 validées par le propriétaire ; étape 3 en cours. Vérifier les logs CI de la révision réellement testée, corriger les échecs et documenter les preuves. Ne pas passer à l'étape suivante sans accord explicite. Tous les changements doivent être commités sur la branche de la PR #4 ; ne pas fusionner automatiquement.
