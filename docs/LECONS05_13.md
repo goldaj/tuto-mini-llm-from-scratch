@@ -53,3 +53,6 @@ Les clés et valeurs des tokens passés sont conservées par couche. Le premier 
 
 ## Mesurer le débit
 `python benchmark_inference.py jade_mini.pt --tokens 32 --repeats 5` compare le débit médian avec et sans cache, après échauffement, avec graines identiques. `--device cuda` synchronise le GPU avant et après mesure. Une fin de réponse précoce peut réduire le nombre de tokens : le débit mesure les tokens effectivement produits. Ne pas déduire une accélération sans exécution réelle.
+
+## Architecture réutilisable
+À partir de la leçon 05, les scripts importent les composants dans `mini_llm/`. Lire `attention.py`, `model.py` et `tokenizer.py` avec les leçons correspondantes : le code n'a pas disparu, il est séparé de la démonstration. `checkpoint.py` centralise les sauvegardes atomiques et `generation.py` ne dépend d'aucune interface. Les imports historiques restent disponibles.
