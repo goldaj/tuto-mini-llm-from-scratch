@@ -51,3 +51,6 @@ Assistant (résumé non verbatim) : branche `chatgpt/lesson04-jade-roadmap` depu
 
 ## 2026-12-19 — suite des leçons
 Utilisateur (résumé non verbatim) : avancer jusqu'à la leçon 13 et rechercher un résultat satisfaisant. Assistant : scripts 05–13, guide pratique, corpus jouet, dialogues et tests ajoutés à la PR #4. PyTorch introduit dès 05. Exécution et qualité restent à valider.
+
+## Audit complémentaire — 2026-12-19
+Utilisateur : poursuivre sans validation intermédiaire. Assistant : multi-head SDPA, contrôles de configuration, tokens de rôle et de fin, échantillonnage pondéré, sauvegarde atomique et corrections du chat. Tests et CI non vérifiés.
