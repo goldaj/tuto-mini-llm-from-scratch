@@ -1,6 +1,8 @@
 """Préentraînement depuis zéro, checkpoints et validation."""
 import argparse
 import random
+from pathlib import Path
+import os
 import torch
 from lecon06 import Model
 from lecon07 import BPE
@@ -17,6 +19,8 @@ def main():
     p.add_argument("--output", default="mini_llm.pt")
     p.add_argument("--seed", type=int, default=7)
     a = p.parse_args()
+    if min(a.steps, a.context, a.dim, a.layers) <= 0:
+        p.error("Les paramètres numériques doivent être positifs")
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
     train,val,_ = split(load(a.corpus), a.seed)
@@ -37,7 +41,11 @@ def main():
             with torch.no_grad():
                 v = loss_for(m,*batch(va,a.context,4,random.Random(42),device()))
             print(step, "train", loss.item(), "validation", v.item())
-    torch.save(dict(config=cfg,pairs=tok.pairs,weights=m.state_dict()),a.output)
+    target = Path(a.output)
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    torch.save(dict(format_version=1, config=cfg, pairs=tok.pairs,
+                    weights=m.state_dict(), seed=a.seed, steps=a.steps), temporary)
+    os.replace(temporary, target)
 
 if __name__ == "__main__":
     main()
