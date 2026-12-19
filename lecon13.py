@@ -1,6 +1,7 @@
 """Chat local avec historique borné et échantillonnage."""
 import argparse
 import math
+import sys
 import torch
 from lecon11 import load_model
 
@@ -33,6 +34,9 @@ def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8, return_tokens=
     return output if return_tokens else tok.decode(output)
 
 def main():
+    # Les sorties d’un modèle sur octets peuvent contenir tout Unicode.
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')
     p=argparse.ArgumentParser()
     p.add_argument("checkpoint")
     a=p.parse_args()
