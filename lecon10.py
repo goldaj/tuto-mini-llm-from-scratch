@@ -21,6 +21,7 @@ def main():
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--learning-rate", type=float, default=0.001)
     p.add_argument("--metrics", type=Path, help="Nouveau journal JSONL de configuration et métriques")
+    p.add_argument("--target", choices=["auto","cpu","cuda"], default="auto")
     a = p.parse_args()
     try:
         train(TrainingConfig(**vars(a)))

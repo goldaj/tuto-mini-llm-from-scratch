@@ -8,6 +8,13 @@ from torch.nn import functional as F
 def device() -> str:
     return "cuda" if torch.cuda.is_available() else "cpu"
 
+def resolve_device(target: str = "auto") -> str:
+    if target not in ("auto", "cpu", "cuda"):
+        raise ValueError("Périphérique invalide")
+    if target == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA indisponible")
+    return device() if target == "auto" else target
+
 def batch(docs: list[list[int]] | WindowStore | DiskWindowStore, context: int, size: int, rng: random.Random, target: str) -> tuple[torch.Tensor, torch.Tensor]:
     if context <= 0 or size <= 0:
         raise ValueError("Contexte et lot positifs requis")

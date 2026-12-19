@@ -54,3 +54,6 @@ Politique de licences déclarées conservatrice et provenance obligatoire, valid
 
 ## Étape 6 — entraînement
 Paramètres lot/taux d'apprentissage validés et associés au checkpoint; journal JSONL de configuration/métriques, perplexité de validation, nombre de tokens, contrôle des pertes finies, guide TRAINING.md. Test de reprise CPU exacte à 3 pas contre 1+2, rejet d'une configuration de reprise différente. Local : 39 tests découverts, 32 réussis, 7 ignorés faute de PyTorch ; preuve de reprise à lire dans CI.
+
+## Étape 7 — performances
+Sélection CPU/CUDA explicite avec refus de CUDA indisponible, BF16 conditionné au support GPU, débit entraînement et pic d'allocation CUDA, benchmark JSON cache/non-cache avec échauffement et répétitions; exécution CPU ajoutée à CI. Guide PERFORMANCE.md. Local sans PyTorch : 41 tests découverts, 32 réussis, 9 ignorés. Mesures CPU à récupérer dans CI, GPU/BF16 à exécuter sur matériel compatible (pas de revendication d'accélération).

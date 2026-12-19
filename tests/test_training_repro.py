@@ -30,7 +30,8 @@ class TrainingReproTests(unittest.TestCase):
                     torch.testing.assert_close(a["weights"][name], b["weights"][name], rtol=0, atol=0)
                 data=[json.loads(line) for line in metrics.read_text().splitlines()]
                 self.assertEqual(data[0]["event"],"config")
-                self.assertEqual(data[-1]["step"],3)
+                self.assertEqual([x for x in data if x["event"]=="metrics"][-1]["step"],3)
+                self.assertGreater(data[-1]["tokens_per_second"],0)
                 with self.assertRaisesRegex(ValueError,"incompatible"):
                     train(TrainingConfig(**(kwargs|dict(batch_size=3)),steps=3,output=resumed,resume=partial))
             finally:
