@@ -27,7 +27,11 @@ def main():
         p.error("Les paramètres numériques doivent être positifs")
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
-    fingerprint = hashlib.sha256(Path(a.corpus).read_bytes()).hexdigest()
+    with open(a.corpus, "rb") as source:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+        fingerprint = digest.hexdigest()
     train,val,test = split(load(a.corpus), a.seed)
     manifest = [[d["id"] for d in group] for group in (train,val,test)]
     tok = BPE().fit([d["text"] for d in train])
