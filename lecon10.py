@@ -8,7 +8,7 @@ import torch
 from lecon06 import Model
 from lecon07 import BPE
 from lecon08 import batch, device, loss_for
-from lecon09 import load, split
+from lecon09 import load, split, check_overlap
 
 def main():
     p = argparse.ArgumentParser()
@@ -21,10 +21,14 @@ def main():
     p.add_argument("--output", default="mini_llm.pt")
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--resume")
+    p.add_argument("--audit-overlap", action="store_true")
+    p.add_argument("--precision", choices=["fp32", "bf16"], default="fp32")
     p.add_argument("--save-every", type=int, default=20)
     a = p.parse_args()
     if min(a.steps, a.context, a.dim, a.layers, a.heads, a.save_every) <= 0 or a.dim % a.heads:
         p.error("Les paramètres numériques doivent être positifs")
+    if a.precision == "bf16" and (device() != "cuda" or not torch.cuda.is_bf16_supported()):
+        p.error("BF16 nécessite un GPU CUDA compatible")
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
     with open(a.corpus, "rb") as source:
@@ -33,6 +37,8 @@ def main():
             digest.update(chunk)
         fingerprint = digest.hexdigest()
     train,val,test = split(load(a.corpus), a.seed)
+    if a.audit_overlap:
+        check_overlap((train,val,test))
     manifest = [[d["id"] for d in group] for group in (train,val,test)]
     tok = BPE().fit([d["text"] for d in train])
     tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
@@ -44,6 +50,7 @@ def main():
         ck = torch.load(a.resume, map_location="cpu", weights_only=True)
         if (ck.get("stage") != "pretrain" or ck.get("format_version") != 3
                 or ck.get("config") != cfg or ck.get("fingerprint") != fingerprint
+                or ck.get("precision", "fp32") != a.precision
                 or ck.get("seed") != a.seed or ck.get("manifest") != manifest
                 or ck.get("pairs") != tok.pairs or ck.get("device") != device()):
             p.error("Checkpoint incompatible avec cette expérience")
@@ -63,7 +70,7 @@ def main():
         torch.save(dict(format_version=3, stage="pretrain", config=cfg,
                         pairs=tok.pairs, weights=m.state_dict(), seed=a.seed,
                         steps=step, optimizer=opt.state_dict(), fingerprint=fingerprint,
-                        manifest=manifest, device=device(), python_rng=rng.getstate(),
+                        manifest=manifest, device=device(), precision=a.precision, python_rng=rng.getstate(),
                         torch_rng=torch.get_rng_state(),
                         cuda_rng=torch.cuda.get_rng_state_all() if device()=="cuda" else []),
                    temporary)
@@ -72,9 +79,12 @@ def main():
     for step in range(start, a.steps):
         m.train()
         opt.zero_grad()
-        loss = loss_for(m,*batch(tr,a.context,4,rng,device()))
+        with torch.autocast(device_type=device(), dtype=torch.bfloat16, enabled=a.precision=="bf16"):
+            loss = loss_for(m,*batch(tr,a.context,4,rng,device()))
+        if not torch.isfinite(loss):
+            raise FloatingPointError("Perte non finie : entraînement interrompu")
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(m.parameters(),1.)
+        torch.nn.utils.clip_grad_norm_(m.parameters(),1., error_if_nonfinite=True)
         opt.step()
         if step % 20 == 0 or step == a.steps-1:
             m.eval()
