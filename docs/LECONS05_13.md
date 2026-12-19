@@ -1,0 +1,37 @@
+# Leçons 05 à 13 — parcours pratique
+
+Dans PyCharm, utilise un environnement Python 3.10+ compatible avec PyTorch. Dans le terminal du projet : `python -m pip install -r requirements-advanced.txt`. PyTorch arrive dès la leçon 05 pour éviter de cacher le mécanisme sous des centaines de lignes de dérivées. Aucun poids préentraîné.
+
+## 05 — Attention entraînable
+Lance lecon05.py. Une projection linéaire transforme chaque vecteur en trois vecteurs Q, K, V. Le gradient automatique calcule les dérivées de la perte ; AdamW ajuste les paramètres. L'exercice reconstruit des vecteurs, pas du texte. Change le nombre d'itérations et observe la perte. Les positions seront introduites en 06.
+
+## 06 — Transformer
+Lance lecon06.py. Un embedding associe un vecteur à chaque token ; un second encode sa position. Chaque bloc ajoute le résultat de l'attention puis d'un réseau dense à son entrée. La normalisation stabilise les activations. La tête produit un score par token. Modifie dim et layers et compare le nombre de paramètres. Attention à une seule tête pour commencer.
+
+## 07 — BPE
+Lance lecon07.py. UTF-8 transforme le texte en octets. BPE fusionne les paires fréquentes en nouveaux tokens. Vérifie que décoder encoder un texte accentué restitue le texte. Le vocabulaire est appris uniquement sur le train.
+
+## 08 — Lots et GPU
+Lance lecon08.py. Une fenêtre de tokens est décalée d'un cran pour construire la cible. Un lot regroupe plusieurs fenêtres. La perte d'entropie croisée pénalise les prédictions incorrectes. Observe le périphérique détecté. Le CPU fonctionne aussi.
+
+## 09 — Corpus
+Lance `python lecon09.py examples/corpus_demo.jsonl`. Chaque ligne est un document JSON avec provenance, licence et famille. Les doublons exacts normalisés sont retirés et les familles séparées. La licence déclarée doit être vérifiée humainement ; ce script ne détecte pas les paraphrases ni tous les doublons. Ne pas utiliser les données de test pour entraîner.
+
+## 10 — Préentraînement
+`python lecon10.py examples/corpus_demo.jsonl --context 128 --steps 100`
+Le réseau apprend à prédire le prochain token à partir de poids aléatoires. La validation utilise un lot fixe échantillonné, pas l'intégralité du corpus. Compare les pertes, augmente les étapes et observe le surapprentissage. Le checkpoint contient architecture, tokenizer et poids, pas l'état de l'optimiseur.
+
+## 11 — Personnalité
+`python lecon11.py mini_llm.pt examples/dialogues_demo.jsonl`
+Les tokens du prompt ne contribuent pas directement à la perte ; seuls ceux de la réponse sont des cibles. Le modèle apprend des exemples de formulation. Les dialogues doivent tenir dans le contexte ; le programme refuse les exemples trop longs. Un petit corpus ne suffit pas pour acquérir le français.
+
+## 12 — Évaluation
+`python lecon12.py examples/prompts_demo.jsonl mini_llm.pt jade_mini.pt`
+Noter chaque réponse de 0 à 2 sur pertinence, fluidité, cohérence et style avant d'ouvrir la clé. Le fichier de démonstration vérifie le processus, pas la qualité. Préparer au moins 100 scénarios indépendants pour une véritable campagne. L'échantillonnage reste stochastique.
+
+## 13 — Chat
+`python lecon13.py jade_mini.pt`
+Écris une question. /reset efface le contexte, /quit quitte. La fenêtre glissante oublie les anciens tokens. Le retour à la ligne termine la réponse. Le modèle n'a ni mémoire persistante ni accès Internet. Les sorties du modèle jouet seront probablement incohérentes : c'est normal avec ce corpus minuscule.
+
+## État
+Scripts de référence et exemples pédagogiques ; pas de résultats d'entraînement certifiés. Vérifier les tests, puis augmenter corpus et capacité avant toute revendication de qualité Jade.
