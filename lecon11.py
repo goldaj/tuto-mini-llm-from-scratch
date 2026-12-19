@@ -11,15 +11,15 @@ from lecon07 import BPE
 
 def load_model(path):
     ck = torch.load(path, map_location="cpu", weights_only=True)
-    if ck.get("format_version") != 2:
+    if ck.get("format_version") != 3:
         raise ValueError("Version de checkpoint non prise en charge")
     m = Model(**ck["config"])
     m.load_state_dict(ck["weights"])
     return m, BPE(ck["pairs"]), ck
 
 def example(tok, user, answer, context):
-    prefix = tok.encode("Utilisateur: "+user+"\nAssistant: ")
-    response = tok.encode(answer+"\n")
+    prefix = tok.prompt(user)
+    response = tok.encode(answer)+[tok.end_token]
     ids = prefix+response
     if len(ids) > context+1 or not prefix or not response:
         raise ValueError("Dialogue trop long ou vide")
