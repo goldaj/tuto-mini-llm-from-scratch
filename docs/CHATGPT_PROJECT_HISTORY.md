@@ -63,3 +63,6 @@ Leçons 02–03 : séparation sans doublons normalisés, ratio borné, gradient 
 
 ## Validation CI
 Run 50520952911 : Linux succès complet ; Windows échec uniquement au chat (UnicodeEncodeError cp1252). Correction : mode UTF-8 CI et gestion des caractères non représentables dans stdout. Version directe PyTorch fixée à 2.6.0 pour reproductibilité ; dépendances transitives non verrouillées. Nouvelle CI à vérifier.
+
+## Cache KV
+Implémentation par couche, génération incrémentale, reconstruction après saturation du contexte absolu, test de parité des logits. Documentation ajoutée. Pas de benchmark ni de validation CI de cette révision.
