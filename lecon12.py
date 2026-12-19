@@ -2,6 +2,7 @@
 import argparse
 import json
 import random
+import torch
 from lecon11 import load_model
 from lecon13 import generate
 
@@ -22,6 +23,7 @@ def main():
             rng.shuffle(candidates)
             for j,(idx,(m,tok)) in enumerate(candidates):
                 label=f"{i}-{j}"
+                torch.manual_seed(7+i)
                 result=generate(m,tok,"Utilisateur: "+row["user"]+"\nAssistant: ",64)
                 f.write(json.dumps(dict(id=label,user=row["user"],answer=result,pertinence=None,fluidite=None,coherence=None,style=None),ensure_ascii=False)+"\n")
                 key.append(dict(id=label,checkpoint=a.checkpoints[idx]))
