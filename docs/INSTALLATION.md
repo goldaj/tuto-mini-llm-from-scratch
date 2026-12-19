@@ -17,3 +17,6 @@ Créer un environnement virtuel séparé. Choisir la roue CUDA compatible avec l
 
 ## Diagnostic
 Si PyCharm ne trouve pas torch, vérifier l'interpréteur du projet et de la configuration Run. Si pip check signale un conflit, recréer .venv plutôt que modifier au hasard les versions. Pour les leçons 01–04, aucune installation pip n'est nécessaire.
+
+## Environnement CI
+Les runners sont fixés à Ubuntu 24.04 et Windows Server 2025, plutôt qu'aux alias latest. La campagne 50523518789 a échoué sur Ubuntu 26.04 car Python 3.12.10 n'était pas disponible via setup-python. Le changement de runner doit être validé par une nouvelle CI.
