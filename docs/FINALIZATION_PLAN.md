@@ -60,3 +60,6 @@ Sélection CPU/CUDA explicite avec refus de CUDA indisponible, BF16 conditionné
 
 ## Étape 8 — conversation
 Affinage multi-tours compatible avec le format historique, supervision exclusive des réponses et tokens de fin, validation des rôles et longueurs, exemples originaux, session bornée par tours complets avec reset. Guide CONVERSATION.md. Tests du masque, historique et rejets ; local 44 découverts, 35 réussis, 9 ignorés faute de PyTorch. Qualité du style non démontrée par les démos.
+
+## Étape 9 — évaluation
+100 scénarios originaux en 10 familles; génération aveugle appariée, graines et limites de génération, diagnostics automatiques distincts de la note humaine; score CLI exige notes complètes et seuil provisoire de 1,5/2 par critère sur 100 scénarios. Guide EVALUATION.md et limites d'indépendance. Local 47 tests découverts, 38 réussis, 9 ignorés (PyTorch absent). La qualité Jade n'est pas validée : aucune note humaine ni comparaison scientifique avec corpus réel.
