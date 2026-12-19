@@ -50,3 +50,6 @@ Les clés et valeurs des tokens passés sont conservées par couche. Le premier 
 
 ## Stockage des tokens sur disque
 `--token-store cache_tokens` crée un nouveau dossier et stocke les tokens uint32 sur disque. Le lot lit uniquement les fenêtres nécessaires, sans franchir les frontières des documents. L'index des documents reste en RAM. Pour reprendre avec cette option, utiliser un nouveau dossier ; le tokenizer et le corpus sont encore chargés en mémoire pendant la préparation. Ce mode réduit la RAM des tokens, mais ne constitue pas encore une chaîne intégralement streaming. Les dossiers de cache ne doivent pas être versionnés.
+
+## Mesurer le débit
+`python benchmark_inference.py jade_mini.pt --tokens 32 --repeats 5` compare le débit médian avec et sans cache, après échauffement, avec graines identiques. `--device cuda` synchronise le GPU avant et après mesure. Une fin de réponse précoce peut réduire le nombre de tokens : le débit mesure les tokens effectivement produits. Ne pas déduire une accélération sans exécution réelle.
