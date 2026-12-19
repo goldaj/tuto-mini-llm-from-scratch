@@ -8,6 +8,12 @@ def device():
 def batch(docs, context, size, rng, target):
     if context <= 0 or size <= 0:
         raise ValueError("Contexte et lot positifs requis")
+    from token_store import WindowStore
+    if isinstance(docs, WindowStore):
+        if docs.context != context:
+            raise ValueError("Contexte incompatible avec le magasin")
+        t = torch.tensor(docs.sample(size, rng), device=target)
+        return t[:, :-1], t[:, 1:]
     eligible = [d for d in docs if len(d) >= context+1]
     if not eligible:
         raise ValueError("Aucun document assez long pour le contexte")
