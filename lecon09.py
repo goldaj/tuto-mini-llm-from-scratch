@@ -2,6 +2,26 @@
 import json
 import hashlib
 import random
+import unicodedata
+
+def normalized(text: str) -> str:
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+def shingles(text: str) -> set:
+    words = normalized(text).split()
+    return {tuple(words[i:i+5]) for i in range(len(words)-4)}
+
+def check_overlap(groups, threshold=0.8):
+    """Contrôle exact de Jaccard pour petits corpus, coût quadratique."""
+    if not 0 < threshold <= 1:
+        raise ValueError("Seuil invalide")
+    prepared = [[(d["id"], shingles(d["text"])) for d in group] for group in groups]
+    for i, group in enumerate(prepared):
+        for other in prepared[i+1:]:
+            for a, x in group:
+                for b, y in other:
+                    if x and y and len(x & y) / len(x | y) >= threshold:
+                        raise ValueError(f"Documents proches entre partitions : {a}, {b}")
 
 def load(path):
     docs, seen, ids = [], set(), set()
@@ -13,7 +33,7 @@ def load(path):
             if d["id"] in ids:
                 raise ValueError("Identifiant de document dupliqué")
             ids.add(d["id"])
-            digest = hashlib.sha256(" ".join(d["text"].split()).casefold().encode()).hexdigest()
+            digest = hashlib.sha256(normalized(d["text"]).encode()).hexdigest()
             if digest not in seen:
                 docs.append(d)
                 seen.add(digest)
