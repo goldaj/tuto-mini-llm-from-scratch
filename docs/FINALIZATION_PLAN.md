@@ -34,6 +34,13 @@ Suite étape 2 : extraction batching, corpus, token_store, training et dialogue 
 CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50522823968 (révision 79ac7df3432be075598be1cc125465da51d30497) : 32 tests réussis sur chaque OS, chaîne smoke complète réussie. Étape proposée à validation du propriétaire pour le périmètre de modularisation réalisé ; typage exhaustif non vérifié, aucune preuve GPU. Ne pas commencer étape 3 sans accord.
 
 ## Étape 3 — environnement
-Étape 2 validée par le propriétaire. Profil CPU Python 3.12.10, versions directes et transitives fixées d'après les logs CI, environnement virtuel vierge et pip check dans la CI, guide PyCharm. Pas de hashes de roues ni de certification CUDA. Nouvelle CI à vérifier avant validation.
+Étape 2 validée par le propriétaire. Profil CPU Python 3.12.10, versions directes et transitives fixées d'après les logs CI, environnement virtuel vierge et pip check dans la CI, guide PyCharm. Pas de hashes de roues ni de certification CUDA. Nouvelle CI vérifiée ci-dessous.
 
-Étape 3 : CI 50523518789 en échec sur Ubuntu 26.04 (Python 3.12.10 indisponible). Correction b4799c5e748feea77f9eb36d6f67ac9f978380cb : runners ubuntu-24.04/windows-2025. Attendre la nouvelle CI avant validation.
+Étape 3 : CI 50523518789 en échec sur Ubuntu 26.04 (Python 3.12.10 indisponible). Correction b4799c5e748feea77f9eb36d6f67ac9f978380cb : runners ubuntu-24.04/windows-2025. La nouvelle CI a été vérifiée ci-dessous.
+
+### Preuve de validation étape 3
+CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50525193924 (révision 7cc3cf8f55c7b271a4a2275ad258e87ac4aa81d1) : succès sur Ubuntu 24.04 et Windows Server 2025, Python 3.12.10, installation neuve des dix paquets verrouillés, pip check sans conflit, compilation des 13 leçons, 32/32 tests sur chaque OS, préentraînement, reprise, stockage disque, affinage, évaluation et chat réussis.
+Limites : versions verrouillées, pas de hashes des roues, version pip et image système non immuables, GPU non testé. Le test du chat est un smoke test, pas une preuve de qualité conversationnelle. Statut : étape 3 techniquement validée, soumise au propriétaire. Ne pas commencer l'étape 4 sans son accord explicite.
+
+### Reprise suivante (après accord)
+Étape 4 — corpus massifs. Examiner `mini_llm/corpus.py`, `mini_llm/tokenizer.py`, `mini_llm/token_store.py`, `mini_llm/training.py` et `lecon10.py` ; établir une référence mesurée de mémoire, puis traiter l'ingestion, la tokenisation et l'entraînement à mémoire bornée, sans modifier inutilement les premières leçons. Prévoir des tests de parité avec le petit corpus et des mesures sur corpus synthétique. Aucun travail d'étape 4 commencé.
