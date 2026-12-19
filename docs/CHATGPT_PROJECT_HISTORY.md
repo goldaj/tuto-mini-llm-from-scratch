@@ -72,3 +72,6 @@ Ajout de token_store.py, tests de frontières et option --token-store pour les l
 
 ## Régression leçon 01
 CI 50521674386 : deux tests historiques lisaient directement transitions avant son initialisation différée. Correction des tests pour utiliser obtenir_transitions(). Ajout du smoke stockage disque et désactivation du fail-fast entre OS. Nouvelle CI à vérifier.
+
+## Étape 3 — environnement reproductible
+Étape 2 validée par le propriétaire. Profil CPU verrouillé, Python 3.12.10, venv vierge, pip check, guide PyCharm. CI 50523518789 : échec de setup-python sur Ubuntu 26.04 ; runners fixés à Ubuntu 24.04 et Windows 2025. Vérifier la CI du commit b4799c5e748feea77f9eb36d6f67ac9f978380cb ou d'une révision ultérieure. Le propriétaire demande de pousser et documenter toutes les modifications. Ne pas passer à l'étape 4 sans validation explicite.
