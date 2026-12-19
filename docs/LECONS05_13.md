@@ -6,7 +6,7 @@ Dans PyCharm, utilise un environnement Python 3.10+ compatible avec PyTorch. Dan
 Lance lecon05.py. Une projection linéaire transforme chaque vecteur en trois vecteurs Q, K, V. Le gradient automatique calcule les dérivées de la perte ; AdamW ajuste les paramètres. L'exercice reconstruit des vecteurs, pas du texte. Change le nombre d'itérations et observe la perte. Les positions seront introduites en 06.
 
 ## 06 — Transformer
-Lance lecon06.py. Un embedding associe un vecteur à chaque token ; un second encode sa position. Chaque bloc ajoute le résultat de l'attention puis d'un réseau dense à son entrée. La normalisation stabilise les activations. La tête produit un score par token. Modifie dim et layers et compare le nombre de paramètres. Attention à une seule tête pour commencer.
+Lance lecon06.py. Un embedding associe un vecteur à chaque token ; un second encode sa position. Chaque bloc ajoute le résultat de l'attention puis d'un réseau dense à son entrée. La normalisation stabilise les activations. La tête produit un score par token. Modifie dim et layers et compare le nombre de paramètres. Leçon 05 : une tête par défaut ; leçon 06 : quatre têtes par défaut. Chaque tête traite un sous-espace des vecteurs.
 
 ## 07 — BPE
 Lance lecon07.py. UTF-8 transforme le texte en octets. BPE fusionne les paires fréquentes en nouveaux tokens. Vérifie que décoder encoder un texte accentué restitue le texte. Le vocabulaire est appris uniquement sur le train.
@@ -23,7 +23,7 @@ Le réseau apprend à prédire le prochain token à partir de poids aléatoires.
 
 ## 11 — Personnalité
 `python lecon11.py mini_llm.pt examples/dialogues_demo.jsonl`
-Les tokens du prompt ne contribuent pas directement à la perte ; seuls ceux de la réponse sont des cibles. Le modèle apprend des exemples de formulation. Les dialogues doivent tenir dans le contexte ; le programme refuse les exemples trop longs. Un petit corpus ne suffit pas pour acquérir le français.
+Les tokens du prompt ne contribuent pas directement à la perte ; seuls ceux de la réponse sont des cibles. Le modèle apprend des exemples de formulation. Les tokens réservés utilisateur, assistant et fin sont distincts du BPE et partagés avec le chat et l'évaluation. Les anciens checkpoints doivent être régénérés (format 3). Les dialogues doivent tenir dans le contexte ; le programme refuse les exemples trop longs. Un petit corpus ne suffit pas pour acquérir le français.
 
 ## 12 — Évaluation
 `python lecon12.py examples/prompts_demo.jsonl mini_llm.pt jade_mini.pt`
@@ -31,7 +31,7 @@ Noter chaque réponse de 0 à 2 sur pertinence, fluidité, cohérence et style a
 
 ## 13 — Chat
 `python lecon13.py jade_mini.pt`
-Écris une question. /reset efface le contexte, /quit quitte. La fenêtre glissante oublie les anciens tokens. Le retour à la ligne termine la réponse. Le modèle n'a ni mémoire persistante ni accès Internet. Les sorties du modèle jouet seront probablement incohérentes : c'est normal avec ce corpus minuscule.
+Écris une question. /reset efface le contexte, /quit quitte. La fenêtre glissante oublie les anciens tokens. Un token de fin dédié termine la réponse ; les retours à la ligne restent possibles. Le modèle n'a ni mémoire persistante ni accès Internet. Les sorties du modèle jouet seront probablement incohérentes : c'est normal avec ce corpus minuscule.
 
 ## État
 Scripts de référence et exemples pédagogiques ; pas de résultats d'entraînement certifiés. Vérifier les tests, puis augmenter corpus et capacité avant toute revendication de qualité Jade.
