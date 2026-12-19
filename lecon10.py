@@ -7,8 +7,8 @@ import torch
 from mini_llm.model import Model
 from mini_llm.checkpoint import save_checkpoint
 from mini_llm.tokenizer import BPE
-from lecon08 import batch, device, loss_for
-from lecon09 import load, split, check_overlap
+from mini_llm.batching import batch, device, loss_for
+from mini_llm.corpus import load, split, check_overlap
 
 def main():
     p = argparse.ArgumentParser()
@@ -43,7 +43,7 @@ def main():
     manifest = [[d["id"] for d in group] for group in (train,val,test)]
     tok = BPE().fit([d["text"] for d in train])
     if a.token_store:
-        from token_store import WindowStore, write_store
+        from mini_llm.token_store import WindowStore, write_store
         a.token_store.mkdir(parents=True, exist_ok=False)
         for name, group in (("train", train), ("validation", val)):
             write_store(a.token_store / name, (tok.encode(d["text"]) for d in group))
