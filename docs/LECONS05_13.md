@@ -1,6 +1,6 @@
 # Leçons 05 à 13 — parcours pratique
 
-Dans PyCharm, utilise un environnement Python 3.10+ compatible avec PyTorch. Dans le terminal du projet : `python -m pip install -r requirements-advanced.txt`. PyTorch arrive dès la leçon 05 pour éviter de cacher le mécanisme sous des centaines de lignes de dérivées. Aucun poids préentraîné.
+Dans PyCharm, utilise un environnement Python 3.10+ compatible avec PyTorch. Dans le terminal du projet : `python -m pip install -r requirements-cpu.lock.txt`. PyTorch arrive dès la leçon 05 pour éviter de cacher le mécanisme sous des centaines de lignes de dérivées. Aucun poids préentraîné.
 
 ## 05 — Attention entraînable
 Lance lecon05.py. Une projection linéaire transforme chaque vecteur en trois vecteurs Q, K, V. Le gradient automatique calcule les dérivées de la perte ; AdamW ajuste les paramètres. L'exercice reconstruit des vecteurs, pas du texte. Change le nombre d'itérations et observe la perte. Les positions seront introduites en 06.
@@ -56,3 +56,5 @@ Les clés et valeurs des tokens passés sont conservées par couche. Le premier 
 
 ## Architecture réutilisable
 À partir de la leçon 05, les scripts importent les composants dans `mini_llm/`. Lire `attention.py`, `model.py` et `tokenizer.py` avec les leçons correspondantes : le code n'a pas disparu, il est séparé de la démonstration. `checkpoint.py` centralise les sauvegardes atomiques et `generation.py` ne dépend d'aucune interface. Les imports historiques restent disponibles.
+
+Voir [Installation reproductible](INSTALLATION.md) pour le profil CPU de référence et le profil GPU séparé.
