@@ -48,3 +48,6 @@ Assistant (résumé non verbatim) : progression des dépôts GitHub immédiateme
 ## 2026-12-19 — Nouvelle cible pédagogique (18:41 Europe/Paris)
 Utilisateur (résumé non verbatim) : poursuivre le tutoriel depuis son niveau débutant jusqu'à un modèle autonome capable de répondre dans le style de Jade, sans viser ses capacités d'analyse.
 Assistant (résumé non verbatim) : branche `chatgpt/lesson04-jade-roadmap` depuis main, leçon 04 attention causale, cinq tests, documentation et parcours en 14 leçons. Tests non exécutés lors de cette intervention ; aucune fusion automatique. Aucun corpus privé publié.
+
+## 2026-12-19 — suite des leçons
+Utilisateur (résumé non verbatim) : avancer jusqu'à la leçon 13 et rechercher un résultat satisfaisant. Assistant : scripts 05–13, guide pratique, corpus jouet, dialogues et tests ajoutés à la PR #4. PyTorch introduit dès 05. Exécution et qualité restent à valider.
