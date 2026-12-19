@@ -40,19 +40,17 @@ def train(a: TrainingConfig) -> None:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(chunk)
         fingerprint = digest.hexdigest()
-    train,val,test = split(load(a.corpus), a.seed)
-    if a.audit_overlap:
-        check_overlap((train,val,test))
-    manifest = [[d["id"] for d in group] for group in (train,val,test)]
-    tok = BPE().fit([d["text"] for d in train])
     if a.token_store:
-        from mini_llm.token_store import WindowStore, write_store
-        a.token_store.mkdir(parents=True, exist_ok=False)
-        for name, group in (("train", train), ("validation", val)):
-            write_store(a.token_store / name, (tok.encode(d["text"]) for d in group))
-        tr = WindowStore(a.token_store / "train", a.context)
-        va = WindowStore(a.token_store / "validation", a.context)
+        if a.audit_overlap:
+            raise ValueError("Audit de similarité exhaustif réservé au mode mémoire")
+        from mini_llm.disk_corpus import prepare
+        tok, tr, va, manifest = prepare(a.corpus, a.token_store, a.context, a.seed)
     else:
+        train,val,test = split(load(a.corpus), a.seed)
+        if a.audit_overlap:
+            check_overlap((train,val,test))
+        manifest = [[d["id"] for d in group] for group in (train,val,test)]
+        tok = BPE().fit([d["text"] for d in train])
         tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
     cfg = dict(vocab=tok.model_vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(device())

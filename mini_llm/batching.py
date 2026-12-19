@@ -1,16 +1,17 @@
 """Lots, périphérique et boucle d'entraînement réutilisable."""
 import random
 from .token_store import WindowStore
+from .disk_corpus import DiskWindowStore
 import torch
 from torch.nn import functional as F
 
 def device() -> str:
     return "cuda" if torch.cuda.is_available() else "cpu"
 
-def batch(docs: list[list[int]] | WindowStore, context: int, size: int, rng: random.Random, target: str) -> tuple[torch.Tensor, torch.Tensor]:
+def batch(docs: list[list[int]] | WindowStore | DiskWindowStore, context: int, size: int, rng: random.Random, target: str) -> tuple[torch.Tensor, torch.Tensor]:
     if context <= 0 or size <= 0:
         raise ValueError("Contexte et lot positifs requis")
-    if isinstance(docs, WindowStore):
+    if isinstance(docs, (WindowStore, DiskWindowStore)):
         if docs.context != context:
             raise ValueError("Contexte incompatible avec le magasin")
         t = torch.tensor(docs.sample(size, rng), device=target)

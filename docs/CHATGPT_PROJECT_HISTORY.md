@@ -80,3 +80,7 @@ CI 50521674386 : deux tests historiques lisaient directement transitions avant s
 Utilisateur (verbatim) : « reprends et continue » ; demande précédente de pousser proprement et documenter pour le prochain agent.
 Assistant (résumé non verbatim) : CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50525193924 (révision 7cc3cf8f55c7b271a4a2275ad258e87ac4aa81d1) : succès sur Ubuntu 24.04 et Windows Server 2025, Python 3.12.10, installation neuve des dix paquets verrouillés, pip check sans conflit, compilation des 13 leçons, 32/32 tests sur chaque OS, préentraînement, reprise, stockage disque, affinage, évaluation et chat réussis.
 Étape 3 soumise à validation du propriétaire ; prochaine étape corpus massifs, uniquement après accord. Voir FINALIZATION_PLAN.md pour les limites et la reprise.
+
+## 2026-12-19 — finalisation complète
+Utilisateur (verbatim) : « Ok vas-y, commence maintenant et ne t'arrête pas avant d'avoir terminé les 11 étapes. Pense bien à tester, documenter et push à chaque étape. »
+Étapes 4 à 11 autorisées, chacune avec tests, documentation et commit. Étape 4 : nouveau mode de corpus disque borné (voir FINALIZATION_PLAN.md).
