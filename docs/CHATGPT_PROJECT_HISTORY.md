@@ -75,3 +75,8 @@ CI 50521674386 : deux tests historiques lisaient directement transitions avant s
 
 ## Étape 3 — environnement reproductible
 Étape 2 validée par le propriétaire. Profil CPU verrouillé, Python 3.12.10, venv vierge, pip check, guide PyCharm. CI 50523518789 : échec de setup-python sur Ubuntu 26.04 ; runners fixés à Ubuntu 24.04 et Windows 2025. Vérifier la CI du commit b4799c5e748feea77f9eb36d6f67ac9f978380cb ou d'une révision ultérieure. Le propriétaire demande de pousser et documenter toutes les modifications. Ne pas passer à l'étape 4 sans validation explicite.
+
+## Étape 3 — validation technique (2026-12-19)
+Utilisateur (verbatim) : « reprends et continue » ; demande précédente de pousser proprement et documenter pour le prochain agent.
+Assistant (résumé non verbatim) : CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50525193924 (révision 7cc3cf8f55c7b271a4a2275ad258e87ac4aa81d1) : succès sur Ubuntu 24.04 et Windows Server 2025, Python 3.12.10, installation neuve des dix paquets verrouillés, pip check sans conflit, compilation des 13 leçons, 32/32 tests sur chaque OS, préentraînement, reprise, stockage disque, affinage, évaluation et chat réussis.
+Étape 3 soumise à validation du propriétaire ; prochaine étape corpus massifs, uniquement après accord. Voir FINALIZATION_PLAN.md pour les limites et la reprise.
