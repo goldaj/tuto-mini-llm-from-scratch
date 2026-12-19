@@ -1,22 +1,7 @@
-"""Affinage supervisé : la perte porte uniquement sur la réponse."""
+"""Leçon 11 : apprentissage supervisé de la personnalité."""
 import argparse
-import json
-import random
-import torch
-from torch.nn import functional as F
-from lecon06 import Model
-from lecon07 import BPE
-
-from mini_llm.checkpoint import load_model, save_checkpoint
-
-def example(tok, user, answer, context):
-    prefix = tok.prompt(user)
-    response = tok.encode(answer)+[tok.end_token]
-    ids = prefix+response
-    if len(ids) > context+1 or not prefix or not response:
-        raise ValueError("Dialogue trop long ou vide")
-    labels = [-100]*(len(prefix)-1)+response
-    return torch.tensor([ids[:-1]]), torch.tensor([labels])
+from mini_llm.checkpoint import load_model
+from mini_llm.dialogue import example, fine_tune
 
 def main():
     p = argparse.ArgumentParser()
@@ -25,32 +10,10 @@ def main():
     p.add_argument("--epochs",type=int,default=3)
     p.add_argument("--output",default="jade_mini.pt")
     a=p.parse_args()
-    m,tok,ck=load_model(a.checkpoint)
-    if a.epochs <= 0:
-        p.error("Nombre d’époques positif requis")
-    torch.manual_seed(7)
-    m.train()
-    opt=torch.optim.AdamW(m.parameters(),lr=0.0001)
-    with open(a.dialogues,encoding="utf-8") as f:
-        rows=[json.loads(line) for line in f]
-    if not rows:
-        p.error("Corpus de dialogues vide")
-    rng = random.Random(7)
-    for epoch in range(a.epochs):
-        rng.shuffle(rows)
-        for row in rows:
-            x,y=example(tok,row["user"],row["assistant"],m.context)
-            opt.zero_grad()
-            logits=m(x)
-            loss=F.cross_entropy(logits.flatten(0,1),y.flatten())
-            loss.backward()
-            opt.step()
-        print("Epoch",epoch+1)
-    ck = {k: ck[k] for k in ("format_version", "config", "pairs", "seed")}
-    ck["stage"] = "dialogue"
-    ck["weights"]=m.state_dict()
-    ck["dialogue_epochs"]=a.epochs
-    save_checkpoint(ck, a.output)
+    try:
+        fine_tune(a.checkpoint, a.dialogues, a.epochs, a.output)
+    except ValueError as exc:
+        p.error(str(exc))
 
 if __name__ == "__main__":
     main()
