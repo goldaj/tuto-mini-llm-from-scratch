@@ -69,3 +69,6 @@ Guide LEARNING_PATH.md : 13 leçons ordonnées, exemples concrets et exercices a
 
 ## Étape 11 — recette
 Recette automatisée `recette.py` dans un dossier temporaire, 01–13 : entraînement et reprise, stockage disque, dialogue, évaluation aveugle 100 scénarios / 200 réponses non notées, chat reset/quit, benchmark. La recette vérifie les fichiers générés, n'écrit pas de modèles dans le dépôt. Exécution locale --basic réussie ; 48 tests découverts, 39 réussis et 9 ignorés faute de PyTorch. CI avancée sur installation vierge CPU doit fournir la preuve complète. Guide ACCEPTANCE.md. Les critères scientifiques de qualité réelle et GPU restent ouverts.
+
+### Correction de recette 9–11
+CI 50546492309 : échec sur les deux OS car le motif générique evaluation*.jsonl de .gitignore excluait le fichier source examples/evaluation_scenarios.jsonl. Motifs des sorties ancrés à la racine ; les scénarios sont maintenant suivis. La CI de la révision corrigée doit couvrir les étapes 9, 10 et 11 avant clôture. Ce n'est pas un défaut de l'algorithme de scoring.
