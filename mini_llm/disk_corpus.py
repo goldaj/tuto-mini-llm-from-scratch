@@ -6,7 +6,7 @@ from pathlib import Path
 import random
 import sqlite3
 import struct
-from .corpus import normalized
+from .corpus import normalized, validate_record
 from .tokenizer import BPE
 
 MAX_LINE = 1024 * 1024
@@ -32,10 +32,7 @@ def ingest(source, db, seed=7, max_line=MAX_LINE):
         while raw := stream.readline(max_line + 1):
             if len(raw) > max_line:
                 raise ValueError("Ligne JSONL trop longue")
-            d = json.loads(raw.decode("utf-8"))
-            if not isinstance(d, dict) or not all(isinstance(d.get(k), str) and d[k].strip()
-                            for k in ("id", "family", "text", "license", "source")):
-                raise ValueError("Métadonnées manquantes")
+            d = validate_record(json.loads(raw.decode("utf-8")))
             digest = hashlib.sha256(normalized(d["text"]).encode()).hexdigest()
             try:
                 con.execute("INSERT INTO ids VALUES (?)", (d["id"],))
@@ -94,6 +91,14 @@ def prepare(source, directory, context, seed=7, sample_bytes=BPE_BYTES):
             for ident, _ in documents(db, part):
                 digest.update(json.dumps(ident, ensure_ascii=False).encode() + b"\n")
         manifest[part] = digest.hexdigest()
+    with closing(connect(db)) as con:
+        counts = {}
+        for part in ("train", "validation", "test"):
+            counts[part] = dict(con.execute("SELECT license,count(*) FROM docs JOIN families USING(family) "
+                                           "WHERE part=? GROUP BY license", (part,)).fetchall())
+        dropped = con.execute("SELECT (SELECT count(*) FROM ids)-(SELECT count(*) FROM docs)").fetchone()[0]
+    (directory / "quality.json").write_text(json.dumps({"licenses_by_split": counts,
+        "duplicates_removed": dropped, "rights_verified": False}, indent=2), encoding="utf-8")
     (directory / "manifest.json").write_text(json.dumps({"splits": manifest, "pairs": tok.pairs,
         "context": context, "seed": seed, "sample_bytes": sample_bytes}), encoding="utf-8")
     return tok, DiskWindowStore(directory/"train", context), DiskWindowStore(directory/"validation", context), manifest

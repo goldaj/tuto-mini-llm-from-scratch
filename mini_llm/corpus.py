@@ -5,6 +5,24 @@ import hashlib
 import random
 import unicodedata
 
+# Politique pédagogique conservatrice; une déclaration ne prouve pas les droits.
+ALLOWED_LICENSES = frozenset({"CC0-1.0", "CC-BY-4.0", "PDM-1.0"})
+REQUIRED_FIELDS = ("id", "text", "license", "source", "family")
+
+def validate_record(d):
+    if not isinstance(d, dict) or not all(isinstance(d.get(k), str) and d[k].strip()
+                                           for k in REQUIRED_FIELDS):
+        raise ValueError("Métadonnées manquantes")
+    if d["license"] not in ALLOWED_LICENSES:
+        raise ValueError(f"Licence non autorisée par la politique : {d['license']}")
+    return d
+
+def summary(groups):
+    from collections import Counter
+    return {part: {"documents": len(ds), "families": len({d["family"] for d in ds}),
+                   "licenses": dict(Counter(d["license"] for d in ds))}
+            for part, ds in zip(("train", "validation", "test"), groups)}
+
 def normalized(text: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
 
@@ -28,9 +46,7 @@ def load(path: str | Path) -> list[dict[str, str]]:
     docs, seen, ids = [], set(), set()
     with open(path, encoding="utf-8") as f:
         for line in f:
-            d = json.loads(line)
-            if not all(isinstance(d.get(k), str) and d[k].strip() for k in ("id","text","license","source","family")):
-                raise ValueError("Métadonnées manquantes")
+            d = validate_record(json.loads(line))
             if d["id"] in ids:
                 raise ValueError("Identifiant de document dupliqué")
             ids.add(d["id"])
