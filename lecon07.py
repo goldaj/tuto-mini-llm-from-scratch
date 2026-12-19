@@ -21,6 +21,20 @@ class BPE:
     @property
     def vocab(self):
         return 256 + len(self.pairs)
+    @property
+    def user_token(self):
+        return self.vocab
+    @property
+    def assistant_token(self):
+        return self.vocab + 1
+    @property
+    def end_token(self):
+        return self.vocab + 2
+    @property
+    def model_vocab(self):
+        return self.vocab + 3
+    def prompt(self, user: str):
+        return [self.user_token] + self.encode(user) + [self.assistant_token]
     def fit(self, texts, merges=64):
         if merges < 0:
             raise ValueError("Nombre de fusions négatif")
