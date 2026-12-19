@@ -16,17 +16,18 @@ def main():
     p.add_argument("--context", type=int, default=32)
     p.add_argument("--dim", type=int, default=64)
     p.add_argument("--layers", type=int, default=2)
+    p.add_argument("--heads", type=int, default=4)
     p.add_argument("--output", default="mini_llm.pt")
     p.add_argument("--seed", type=int, default=7)
     a = p.parse_args()
-    if min(a.steps, a.context, a.dim, a.layers) <= 0:
+    if min(a.steps, a.context, a.dim, a.layers, a.heads) <= 0 or a.dim % a.heads:
         p.error("Les paramètres numériques doivent être positifs")
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
     train,val,_ = split(load(a.corpus), a.seed)
     tok = BPE().fit([d["text"] for d in train])
     tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
-    cfg = dict(vocab=tok.vocab, context=a.context, dim=a.dim, layers=a.layers)
+    cfg = dict(vocab=tok.vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(device())
     opt = torch.optim.AdamW(m.parameters(), lr=0.001)
     for step in range(a.steps):
@@ -43,7 +44,7 @@ def main():
             print(step, "train", loss.item(), "validation", v.item())
     target = Path(a.output)
     temporary = target.with_suffix(target.suffix + ".tmp")
-    torch.save(dict(format_version=1, config=cfg, pairs=tok.pairs,
+    torch.save(dict(format_version=2, config=cfg, pairs=tok.pairs,
                     weights=m.state_dict(), seed=a.seed, steps=a.steps), temporary)
     os.replace(temporary, target)
 
