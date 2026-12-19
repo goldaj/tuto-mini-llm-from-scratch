@@ -24,3 +24,6 @@ Résultat : 28 tests réussis sur chacun des deux OS. Préentraînement, reprise
 La régression de la leçon 01 et l'erreur Unicode Windows ne sont plus reproduites dans cette campagne.
 Limites : corpus jouet, CPU, pas de benchmark exécuté, pas de preuve de qualité conversationnelle ni de reprise bit à bit. Les tests ne couvrent pas tous les cas possibles.
 Statut : étape 1 proposée à validation du propriétaire. Ne pas fusionner automatiquement.
+
+## Étape 2 — architecture
+Étape 1 validée par le propriétaire. Extraction du package mini_llm (attention, modèle, tokenizer, checkpoint, génération), conservation des points d'entrée et imports historiques, sauvegarde commune et tests d'architecture. Typage partiel ; modules de données et entraînement encore dans les leçons. CI de la refactorisation à vérifier avant clôture.
