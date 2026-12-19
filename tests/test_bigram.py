@@ -17,14 +17,14 @@ class BigramTests(unittest.TestCase):
 
     def test_unseen_character_does_not_change_training_counts(self):
         scope = self.load()
-        transitions = scope["transitions"]
+        transitions = scope["obtenir_transitions"]()
         before = len(transitions)
         self.assertEqual(scope["probabilite"]("\0", "a"), 0.0)
         self.assertEqual(len(transitions), before)
 
     def test_probability_mass_and_reproducible_sampling(self):
         scope = self.load()
-        counts = scope["transitions"]["q"]
+        counts = scope["obtenir_transitions"]()["q"]
         self.assertAlmostEqual(sum(scope["probabilite"]("q", char) for char in counts), 1.0)
         self.assertEqual(scope["generer"]("le ", longueur=20, graine=3),
                          scope["generer"]("le ", longueur=20, graine=3))
