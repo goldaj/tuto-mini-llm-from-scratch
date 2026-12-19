@@ -1,0 +1,26 @@
+# Plan de finalisation — validation par le propriétaire
+
+Une étape à la fois. Ne pas commencer la suivante sans accord explicite. Conserver les preuves, distinguer code écrit et résultats exécutés.
+
+| Étape | Critère de sortie |
+|---|---|
+| 1 Stabilisation | CI complète verte sur Windows/Linux, régressions corrigées |
+| 2 Architecture | Modules réutilisables, responsabilités, types, tests |
+| 3 Environnement | Installation reproductible, verrouillage des dépendances |
+| 4 Corpus massifs | Préparation et entraînement à mémoire bornée |
+| 5 Qualité des données | Licences, provenance, déduplication et partitions |
+| 6 Entraînement | Configurations, métriques, checkpoints et reprise |
+| 7 Performance | Mesures CPU/GPU, cache et précision mixte |
+| 8 Conversation | Dialogues multitours, personnalité et cohérence |
+| 9 Évaluation | Scénarios indépendants, seuils et comparaisons |
+| 10 Pédagogie | Treize leçons progressives, exercices et explications |
+| 11 Recette | Installation vierge jusqu'au chat local |
+
+## Étape 1 — preuve de stabilisation
+
+Révision de référence : 30e84e5f028d65634c3f29e57f74e15f79f5271c.
+CI : https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50522124927
+Résultat : 28 tests réussis sur chacun des deux OS. Préentraînement, reprise, stockage disque, affinage, évaluation et chat réussis. Test de parité du cache réussi.
+La régression de la leçon 01 et l'erreur Unicode Windows ne sont plus reproduites dans cette campagne.
+Limites : corpus jouet, CPU, pas de benchmark exécuté, pas de preuve de qualité conversationnelle ni de reprise bit à bit. Les tests ne couvrent pas tous les cas possibles.
+Statut : étape 1 proposée à validation du propriétaire. Ne pas fusionner automatiquement.
