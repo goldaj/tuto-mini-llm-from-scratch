@@ -37,3 +37,11 @@ class TorchArchitectureTests(unittest.TestCase):
             ids = torch.tensor([[1,2]])
             torch.testing.assert_close(model(ids), restored(ids))
             self.assertEqual(list(Path(tmp).iterdir()), [path])
+
+    def test_training_api(self):
+        from mini_llm.training import TrainingConfig, train
+        from mini_llm.dialogue import fine_tune
+        self.assertTrue(callable(train))
+        self.assertTrue(callable(fine_tune))
+        with self.assertRaises(ValueError):
+            train(TrainingConfig("unused", steps=0))
