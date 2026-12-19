@@ -26,3 +26,6 @@ Après les trois premières leçons, prochaine étape : attention causale puis T
 
 ## Leçon 04 et objectif conversationnel
 Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](docs/LECON04.md). [Parcours complet vers un mini cerveau conversationnel](docs/ROADMAP_JADE.md). L'attention de cette leçon est démonstrative, non entraînée.
+
+## Leçons 05–13
+[Guide pratique complet](docs/LECONS05_13.md) : attention entraînable, Transformer, BPE, corpus, préentraînement, personnalité, évaluation et chat local. PyTorch dès la leçon 05. Exemples synthétiques dans `examples/`. Aucun résultat de qualité conversationnelle certifié.
