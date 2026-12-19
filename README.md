@@ -5,6 +5,9 @@ Projet pédagogique Python/PyCharm pour construire progressivement un modèle de
 ## Installation
 [Guide PyCharm et environnement reproductible](docs/INSTALLATION.md). Profil CPU : Python 3.12.10 et `python -m pip install -r requirements-cpu.lock.txt`.
 
+## Parcours complet
+[Les 13 leçons, exercices et résultats attendus](docs/LEARNING_PATH.md). Commencer ici, puis ouvrir les scripts dans PyCharm.
+
 ## Exécuter dans PyCharm
 
 - **Leçon 1 :** ouvrir `lecon01.py` puis cliquer Run (bigramme par comptage).
@@ -24,8 +27,8 @@ Le modèle de la leçon 2 est une couche linéaire one-hot vers softmax : **pas 
 
 Leçon détaillée : [docs/LECON02.md](docs/LECON02.md). Les sorties de modèles générées sont personnelles et non destinées au dépôt.
 
-## Prochaines leçons
-Après les trois premières leçons, prochaine étape : attention causale puis Transformer minimal, avec tests anti-fuite et campagnes multi-seed. Leçon 03 est un MLP à contexte fixe, pas de l'attention.
+## Progression
+Les leçons 04–13 sont présentes. Leçon 03 est un MLP à contexte fixe, pas de l'attention.
 
 ## Leçon 04 et objectif conversationnel
 Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](docs/LECON04.md). [Parcours complet vers un mini cerveau conversationnel](docs/ROADMAP_JADE.md). L'attention de cette leçon est démonstrative, non entraînée.

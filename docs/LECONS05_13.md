@@ -1,6 +1,6 @@
 # Leçons 05 à 13 — parcours pratique
 
-Dans PyCharm, utilise un environnement Python 3.10+ compatible avec PyTorch. Dans le terminal du projet : `python -m pip install -r requirements-cpu.lock.txt`. PyTorch arrive dès la leçon 05 pour éviter de cacher le mécanisme sous des centaines de lignes de dérivées. Aucun poids préentraîné.
+Dans PyCharm, utilise un environnement Python 3.12.10 (profil CPU de référence). Dans le terminal du projet : `python -m pip install -r requirements-cpu.lock.txt`. PyTorch arrive dès la leçon 05 pour éviter de cacher le mécanisme sous des centaines de lignes de dérivées. Aucun poids préentraîné.
 
 ## 05 — Attention entraînable
 Lance lecon05.py. Une projection linéaire transforme chaque vecteur en trois vecteurs Q, K, V. Le gradient automatique calcule les dérivées de la perte ; AdamW ajuste les paramètres. L'exercice reconstruit des vecteurs, pas du texte. Change le nombre d'itérations et observe la perte. Les positions seront introduites en 06.
@@ -19,7 +19,7 @@ Lance `python lecon09.py examples/corpus_demo.jsonl`. Chaque ligne est un docume
 
 ## 10 — Préentraînement
 `python lecon10.py examples/corpus_demo.jsonl --context 128 --steps 100`
-Le réseau apprend à prédire le prochain token à partir de poids aléatoires. La validation utilise un lot fixe échantillonné, pas l'intégralité du corpus. Compare les pertes, augmente les étapes et observe le surapprentissage. Le checkpoint contient architecture, tokenizer et poids, pas l'état de l'optimiseur.
+Le réseau apprend à prédire le prochain token à partir de poids aléatoires. La validation utilise un lot fixe échantillonné, pas l'intégralité du corpus. Compare les pertes, augmente les étapes et observe le surapprentissage. Le checkpoint contient architecture, tokenizer, poids, état de l'optimiseur et RNG.
 
 ## 11 — Personnalité
 `python lecon11.py mini_llm.pt examples/dialogues_demo.jsonl`
@@ -37,7 +37,7 @@ Noter chaque réponse de 0 à 2 sur pertinence, fluidité, cohérence et style a
 Scripts de référence et exemples pédagogiques ; pas de résultats d'entraînement certifiés. Vérifier les tests, puis augmenter corpus et capacité avant toute revendication de qualité Jade.
 
 ## Bonnes pratiques après audit
-Les checkpoints sont versionnés et réservés aux fichiers locaux de confiance. La sauvegarde du préentraînement est atomique ; elle ne permet pas encore une reprise exacte de l’optimiseur. Le chat conserve des identifiants de tokens plutôt que de décoder puis réencoder une fenêtre UTF-8 potentiellement tronquée. L’évaluation fixe une graine par scénario. Le BPE et le chargement du corpus restent des implémentations en mémoire destinées à l’apprentissage, pas à un corpus industriel.
+Les checkpoints sont versionnés et réservés aux fichiers locaux de confiance. La sauvegarde du préentraînement est atomique ; elle conserve l'état de l’optimiseur et les graines. Le chat conserve des identifiants de tokens plutôt que de décoder puis réencoder une fenêtre UTF-8 potentiellement tronquée. L’évaluation fixe une graine par scénario. Le mode mémoire est pédagogique ; le mode disque borne le chargement et l'apprentissage BPE par échantillon.
 
 ## Reprendre un entraînement
 Utilise les mêmes paramètres et le même corpus, puis ajoute `--resume mini_llm.pt --steps 200` (nombre total de pas). `--save-every 20` règle la fréquence des sauvegardes. Le checkpoint contient les états de l’optimiseur et des générateurs aléatoires, l’empreinte du corpus et les identifiants des splits. Une reprise bit à bit n’est pas garantie entre versions ou matériels ; elle doit être testée. Les checkpoints d’affinage ne peuvent pas servir à reprendre le préentraînement.
@@ -50,6 +50,7 @@ Les clés et valeurs des tokens passés sont conservées par couche. Le premier 
 
 ## Stockage des tokens sur disque
 `--token-store cache_tokens` crée un nouveau dossier et stocke les tokens uint32 sur disque. Le lot lit uniquement les fenêtres nécessaires, sans franchir les frontières des documents. L'index des documents reste en RAM. Pour reprendre avec cette option, utiliser un nouveau dossier ; le tokenizer et le corpus sont encore chargés en mémoire pendant la préparation. Ce mode réduit la RAM des tokens, mais ne constitue pas encore une chaîne intégralement streaming. Les dossiers de cache ne doivent pas être versionnés.
+Depuis l'étape 4, le mode disque emploie SQLite pour le corpus et les fenêtres, plutôt que l'index en RAM décrit précédemment. Voir FINALIZATION_PLAN.md.
 
 ## Mesurer le débit
 `python benchmark_inference.py jade_mini.pt --tokens 32 --repeats 5` compare le débit médian avec et sans cache, après échauffement, avec graines identiques. `--device cuda` synchronise le GPU avant et après mesure. Une fin de réponse précoce peut réduire le nombre de tokens : le débit mesure les tokens effectivement produits. Ne pas déduire une accélération sans exécution réelle.
@@ -58,3 +59,5 @@ Les clés et valeurs des tokens passés sont conservées par couche. Le premier 
 À partir de la leçon 05, les scripts importent les composants dans `mini_llm/`. Lire `attention.py`, `model.py` et `tokenizer.py` avec les leçons correspondantes : le code n'a pas disparu, il est séparé de la démonstration. `checkpoint.py` centralise les sauvegardes atomiques et `generation.py` ne dépend d'aucune interface. Les imports historiques restent disponibles.
 
 Voir [Installation reproductible](INSTALLATION.md) pour le profil CPU de référence et le profil GPU séparé.
+
+Parcours guidé : [LEARNING_PATH.md](LEARNING_PATH.md). Voir [TRAINING.md](TRAINING.md) pour les métriques et [CONVERSATION.md](CONVERSATION.md) pour les dialogues multitours.

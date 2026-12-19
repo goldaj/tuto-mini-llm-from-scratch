@@ -63,3 +63,6 @@ Affinage multi-tours compatible avec le format historique, supervision exclusive
 
 ## Étape 9 — évaluation
 100 scénarios originaux en 10 familles; génération aveugle appariée, graines et limites de génération, diagnostics automatiques distincts de la note humaine; score CLI exige notes complètes et seuil provisoire de 1,5/2 par critère sur 100 scénarios. Guide EVALUATION.md et limites d'indépendance. Local 47 tests découverts, 38 réussis, 9 ignorés (PyTorch absent). La qualité Jade n'est pas validée : aucune note humaine ni comparaison scientifique avec corpus réel.
+
+## Étape 10 — pédagogie
+Guide LEARNING_PATH.md : 13 leçons ordonnées, exemples concrets et exercices avec résultats attendus, instructions PyCharm; README et anciennes indications sur checkpoint/stockage mis à jour. Test de couverture des 13 leçons/exercices et présence des scripts. Local 48 tests découverts, 39 réussis et 9 ignorés faute de PyTorch ; recette de bout en bout prévue à l'étape 11.
