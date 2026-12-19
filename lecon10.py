@@ -27,7 +27,7 @@ def main():
     train,val,_ = split(load(a.corpus), a.seed)
     tok = BPE().fit([d["text"] for d in train])
     tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
-    cfg = dict(vocab=tok.vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
+    cfg = dict(vocab=tok.model_vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(device())
     opt = torch.optim.AdamW(m.parameters(), lr=0.001)
     for step in range(a.steps):
@@ -44,7 +44,7 @@ def main():
             print(step, "train", loss.item(), "validation", v.item())
     target = Path(a.output)
     temporary = target.with_suffix(target.suffix + ".tmp")
-    torch.save(dict(format_version=2, config=cfg, pairs=tok.pairs,
+    torch.save(dict(format_version=3, config=cfg, pairs=tok.pairs,
                     weights=m.state_dict(), seed=a.seed, steps=a.steps), temporary)
     os.replace(temporary, target)
 
