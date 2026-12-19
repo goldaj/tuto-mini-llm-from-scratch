@@ -54,3 +54,6 @@ Utilisateur (résumé non verbatim) : avancer jusqu'à la leçon 13 et recherche
 
 ## Audit complémentaire — 2026-12-19
 Utilisateur : poursuivre sans validation intermédiaire. Assistant : multi-head SDPA, contrôles de configuration, tokens de rôle et de fin, échantillonnage pondéré, sauvegarde atomique et corrections du chat. Tests et CI non vérifiés.
+
+## Suite audit — 2026-12-19
+Ajout de la reprise du préentraînement avec états RNG/optimiseur, empreinte et manifeste du corpus ; distinction des checkpoints d’affinage, historique des tokens générés sans réencodage, CI Windows/Linux avec reprise et chat. Exécution non confirmée.
