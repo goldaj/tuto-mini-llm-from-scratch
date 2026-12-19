@@ -41,3 +41,6 @@ Lorsque le référentiel privé du propriétaire est accessible via un accès au
 
 Utiliser research-protocol, benchmarking et statistical-analysis pour les futures campagnes autorisées ; conserver les séparations de corpus, témoins et objectifs pédagogiques.
 Les règles scientifiques locales priment ; signaler tout accès indisponible au référentiel privé. Cette intégration documentaire n'autorise aucune nouvelle expérience.
+
+## Objectif conversationnel (2026-12-19)
+Lire `docs/ROADMAP_JADE.md` et `docs/LECON04.md`. Conserver les étapes débutant PyCharm et les poids initialisés de zéro. Leçon 04 : attention causale démonstrative, sans entraînement ; tests dans `tests/test_lecon04.py`. Ne pas promettre une qualité conversationnelle avant évaluation. Ne pas publier de dialogues privés.
