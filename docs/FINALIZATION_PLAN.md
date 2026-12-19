@@ -29,3 +29,6 @@ Statut : étape 1 proposée à validation du propriétaire. Ne pas fusionner aut
 Étape 1 validée par le propriétaire. Extraction du package mini_llm (attention, modèle, tokenizer, checkpoint, génération), conservation des points d'entrée et imports historiques, sauvegarde commune et tests d'architecture. Typage partiel ; modules de données et entraînement encore dans les leçons. CI de la refactorisation à vérifier avant clôture.
 
 Suite étape 2 : extraction batching, corpus, token_store, training et dialogue ; TrainingConfig typée, CLI séparées, tests d'API et compilation de toutes les leçons. Les leçons 01–04 restent autonomes par choix pédagogique. Les annotations publiques ont été renforcées mais aucun contrôle statique exhaustif n'est revendiqué. CI à vérifier avant validation.
+
+### Preuve de validation étape 2
+CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50522823968 (révision 79ac7df3432be075598be1cc125465da51d30497) : 32 tests réussis sur chaque OS, chaîne smoke complète réussie. Étape proposée à validation du propriétaire pour le périmètre de modularisation réalisé ; typage exhaustif non vérifié, aucune preuve GPU. Ne pas commencer étape 3 sans accord.
