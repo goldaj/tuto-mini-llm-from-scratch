@@ -8,6 +8,8 @@ from lecon07 import BPE
 
 def load_model(path):
     ck = torch.load(path, map_location="cpu", weights_only=True)
+    if ck.get("format_version") != 1:
+        raise ValueError("Version de checkpoint non prise en charge")
     m = Model(**ck["config"])
     m.load_state_dict(ck["weights"])
     return m, BPE(ck["pairs"]), ck
@@ -29,6 +31,10 @@ def main():
     p.add_argument("--output",default="jade_mini.pt")
     a=p.parse_args()
     m,tok,ck=load_model(a.checkpoint)
+    if a.epochs <= 0:
+        p.error("Nombre d’époques positif requis")
+    torch.manual_seed(7)
+    m.train()
     opt=torch.optim.AdamW(m.parameters(),lr=0.0001)
     with open(a.dialogues,encoding="utf-8") as f:
         rows=[json.loads(line) for line in f]
@@ -42,6 +48,7 @@ def main():
             opt.step()
         print("Epoch",epoch+1)
     ck["weights"]=m.state_dict()
+    ck["dialogue_epochs"]=a.epochs
     torch.save(ck,a.output)
 
 if __name__ == "__main__":
