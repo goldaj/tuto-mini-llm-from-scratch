@@ -14,7 +14,7 @@ def generate(model,tok,prompt,max_tokens=64,temperature=0.8):
     return generate_ids(model, tok, ids, max_tokens, temperature)
 
 @torch.no_grad()
-def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8, return_tokens=False):
+def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8, return_tokens=False, use_cache=True):
     if not math.isfinite(temperature) or temperature <= 0 or max_tokens <= 0:
         raise ValueError("Paramètres de génération invalides")
     model.eval()
@@ -22,9 +22,21 @@ def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8, return_tokens=
     if not ids:
         raise ValueError("Prompt vide")
     output=[]
+    caches = None
+    target = next(model.parameters()).device
     for _ in range(max_tokens):
-        x=torch.tensor([ids[-model.context:]], device=next(model.parameters()).device)
-        logits=model(x)[0,-1]/temperature
+        if use_cache:
+            # Positions absolues apprises : reconstruire après glissement.
+            if caches is None or len(ids) > model.context:
+                x = torch.tensor([ids[-model.context:]], device=target)
+                scores, caches = model.with_cache(x)
+            else:
+                x = torch.tensor([[ids[-1]]], device=target)
+                scores, caches = model.with_cache(x, caches)
+        else:
+            x = torch.tensor([ids[-model.context:]], device=target)
+            scores = model(x)
+        logits=scores[0,-1]/temperature
         logits[tok.user_token:tok.end_token] = float('-inf')
         token=torch.multinomial(logits.softmax(-1),1).item()
         if token == tok.end_token:
