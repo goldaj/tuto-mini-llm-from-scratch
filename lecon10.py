@@ -2,11 +2,11 @@
 import argparse
 import random
 from pathlib import Path
-import os
 import hashlib
 import torch
-from lecon06 import Model
-from lecon07 import BPE
+from mini_llm.model import Model
+from mini_llm.checkpoint import save_checkpoint
+from mini_llm.tokenizer import BPE
 from lecon08 import batch, device, loss_for
 from lecon09 import load, split, check_overlap
 
@@ -74,16 +74,13 @@ def main():
         p.error("--steps doit dépasser le nombre de pas déjà effectués")
 
     def save(step):
-        target = Path(a.output)
-        temporary = target.with_suffix(target.suffix + ".tmp")
-        torch.save(dict(format_version=3, stage="pretrain", config=cfg,
+        save_checkpoint(dict(format_version=3, stage="pretrain", config=cfg,
                         pairs=tok.pairs, weights=m.state_dict(), seed=a.seed,
                         steps=step, optimizer=opt.state_dict(), fingerprint=fingerprint,
                         manifest=manifest, device=device(), precision=a.precision, python_rng=rng.getstate(),
                         torch_rng=torch.get_rng_state(),
                         cuda_rng=torch.cuda.get_rng_state_all() if device()=="cuda" else []),
-                   temporary)
-        os.replace(temporary, target)
+                   a.output)
 
     for step in range(start, a.steps):
         m.train()
