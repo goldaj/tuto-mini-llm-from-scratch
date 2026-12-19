@@ -7,3 +7,5 @@ evaluation*.key.json
 
 /cache_tokens/
 /ci_tokens/
+
+/.venv/
