@@ -1,6 +1,9 @@
 """Affinage supervisé : la perte porte uniquement sur la réponse."""
 import argparse
 import json
+from pathlib import Path
+import os
+import random
 import torch
 from torch.nn import functional as F
 from lecon06 import Model
@@ -8,7 +11,7 @@ from lecon07 import BPE
 
 def load_model(path):
     ck = torch.load(path, map_location="cpu", weights_only=True)
-    if ck.get("format_version") != 1:
+    if ck.get("format_version") != 2:
         raise ValueError("Version de checkpoint non prise en charge")
     m = Model(**ck["config"])
     m.load_state_dict(ck["weights"])
@@ -38,7 +41,11 @@ def main():
     opt=torch.optim.AdamW(m.parameters(),lr=0.0001)
     with open(a.dialogues,encoding="utf-8") as f:
         rows=[json.loads(line) for line in f]
+    if not rows:
+        p.error("Corpus de dialogues vide")
+    rng = random.Random(7)
     for epoch in range(a.epochs):
+        rng.shuffle(rows)
         for row in rows:
             x,y=example(tok,row["user"],row["assistant"],m.context)
             opt.zero_grad()
@@ -49,7 +56,10 @@ def main():
         print("Epoch",epoch+1)
     ck["weights"]=m.state_dict()
     ck["dialogue_epochs"]=a.epochs
-    torch.save(ck,a.output)
+    target = Path(a.output)
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    torch.save(ck, temporary)
+    os.replace(temporary, target)
 
 if __name__ == "__main__":
     main()
