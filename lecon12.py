@@ -3,8 +3,8 @@ import argparse
 import json
 import random
 import torch
-from lecon11 import load_model
-from lecon13 import generate_ids
+from mini_llm.checkpoint import load_model
+from mini_llm.generation import generate_ids
 
 def main():
     p=argparse.ArgumentParser()
