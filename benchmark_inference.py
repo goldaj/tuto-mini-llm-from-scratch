@@ -3,8 +3,8 @@ import argparse
 import statistics
 import time
 import torch
-from lecon11 import load_model
-from lecon13 import generate_ids
+from mini_llm.checkpoint import load_model
+from mini_llm.generation import generate_ids
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
