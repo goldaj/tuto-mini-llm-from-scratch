@@ -37,11 +37,15 @@ class BPE:
         for i, pair in enumerate(self.pairs):
             ids = merge(ids, pair, 256+i)
         return ids
-    def decode(self, ids):
+    def decode_bytes(self, ids):
         table = [bytes([i]) for i in range(256)]
         for a,b in self.pairs:
             table.append(table[a]+table[b])
-        return b"".join(table[i] for i in ids).decode("utf-8", errors="replace")
+        if any(not isinstance(i, int) or not 0 <= i < len(table) for i in ids):
+            raise ValueError("Token hors vocabulaire")
+        return b"".join(table[i] for i in ids)
+    def decode(self, ids):
+        return self.decode_bytes(ids).decode("utf-8", errors="replace")
 
 if __name__ == "__main__":
     t = BPE().fit(["Bonjour Jade ! Bonjour à toi !"])
