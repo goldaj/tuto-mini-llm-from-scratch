@@ -47,3 +47,6 @@ Le mode par défaut FP32 reste la référence. `--precision bf16` utilise autoca
 
 ## Cache KV (leçon 13)
 Les clés et valeurs des tokens passés sont conservées par couche. Le premier appel traite le prompt ; les suivants ne traitent qu'un token. Le test compare les logits au calcul complet. Avec les positions absolues apprises, un glissement de fenêtre impose de reconstruire le cache ; cette version ne promet donc pas un gain après saturation du contexte. `use_cache=False` fournit une référence pour mesurer le débit. Les concaténations allouent encore de nouveaux tenseurs ; un cache préalloué est une optimisation ultérieure.
+
+## Stockage des tokens sur disque
+`--token-store cache_tokens` crée un nouveau dossier et stocke les tokens uint32 sur disque. Le lot lit uniquement les fenêtres nécessaires, sans franchir les frontières des documents. L'index des documents reste en RAM. Pour reprendre avec cette option, utiliser un nouveau dossier ; le tokenizer et le corpus sont encore chargés en mémoire pendant la préparation. Ce mode réduit la RAM des tokens, mais ne constitue pas encore une chaîne intégralement streaming. Les dossiers de cache ne doivent pas être versionnés.
