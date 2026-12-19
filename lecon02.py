@@ -15,12 +15,14 @@ from pathlib import Path
 
 def split_corpus(text: str, validation_ratio: float = 0.2, seed: int = 7):
     """Découpe par lignes avant de construire les paires pour limiter la fuite."""
-    lines = [line.rstrip("\r") for line in text.lower().splitlines() if len(line.strip()) >= 2]
+    if not 0 < validation_ratio < 1:
+        raise ValueError("Ratio de validation entre 0 et 1 requis")
+    lines = list(dict.fromkeys(" ".join(line.lower().split()) for line in text.splitlines() if len(line.strip()) >= 2))
     if len(lines) < 5:
         raise ValueError("Le corpus doit avoir au moins cinq lignes de deux caractères")
     indices = list(range(len(lines)))
     random.Random(seed).shuffle(indices)
-    valid_count = max(1, round(len(lines) * validation_ratio))
+    valid_count = min(len(lines)-1, max(1, round(len(lines) * validation_ratio)))
     valid = set(indices[:valid_count])
     train_lines = [line for i, line in enumerate(lines) if i not in valid]
     val_lines = [line for i, line in enumerate(lines) if i in valid]
@@ -51,7 +53,7 @@ def cross_entropy(matrix: list[list[float]], examples: list[tuple[int, int]]) ->
 def train(examples: list[tuple[int, int]], vocabulary_size: int, epochs: int = 200,
           learning_rate: float = 2.0, seed: int = 7):
     """Full-batch optimization of a trainable logit matrix (one-hot linear layer)."""
-    if vocabulary_size < 2 or epochs <= 0 or learning_rate <= 0:
+    if vocabulary_size < 2 or epochs <= 0 or not math.isfinite(learning_rate) or learning_rate <= 0 or not examples:
         raise ValueError("Invalid training settings")
     randomizer = random.Random(seed)
     matrix = [[randomizer.uniform(-0.01, 0.01) for _ in range(vocabulary_size)]
@@ -66,10 +68,10 @@ def train(examples: list[tuple[int, int]], vocabulary_size: int, epochs: int = 2
             if not totals[a]:
                 continue
             probabilities = softmax(matrix[a])
-            # Gradient exact de la perte moyenne par ligne :
-            # dL/dW[a][b] = p(b|a) - frequence_empirique(b|a)
+            # Gradient exact de la perte moyenne globale :
+            # dL/dW[a][b] = (n_a * p(b|a) - n_ab) / N
             for b in range(vocabulary_size):
-                gradient = probabilities[b] - counts[a][b] / totals[a]
+                gradient = (totals[a] * probabilities[b] - counts[a][b]) / len(examples)
                 matrix[a][b] -= learning_rate * gradient
         if epoch == 0 or (epoch + 1) % max(1, epochs // 10) == 0 or epoch == epochs - 1:
             history.append({"epoch": epoch + 1, "train_nll": round(cross_entropy(matrix, examples), 6)})
