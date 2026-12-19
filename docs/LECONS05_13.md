@@ -35,3 +35,6 @@ Noter chaque réponse de 0 à 2 sur pertinence, fluidité, cohérence et style a
 
 ## État
 Scripts de référence et exemples pédagogiques ; pas de résultats d'entraînement certifiés. Vérifier les tests, puis augmenter corpus et capacité avant toute revendication de qualité Jade.
+
+## Bonnes pratiques après audit
+Les checkpoints sont versionnés et réservés aux fichiers locaux de confiance. La sauvegarde du préentraînement est atomique ; elle ne permet pas encore une reprise exacte de l’optimiseur. Le chat conserve des identifiants de tokens plutôt que de décoder puis réencoder une fenêtre UTF-8 potentiellement tronquée. L’évaluation fixe une graine par scénario. Le BPE et le chargement du corpus restent des implémentations en mémoire destinées à l’apprentissage, pas à un corpus industriel.
