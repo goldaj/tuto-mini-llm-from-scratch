@@ -57,3 +57,6 @@ Utilisateur : poursuivre sans validation intermédiaire. Assistant : multi-head 
 
 ## Suite audit — 2026-12-19
 Ajout de la reprise du préentraînement avec états RNG/optimiseur, empreinte et manifeste du corpus ; distinction des checkpoints d’affinage, historique des tokens générés sans réencodage, CI Windows/Linux avec reprise et chat. Exécution non confirmée.
+
+## Audit complémentaire des bases
+Leçons 02–03 : séparation sans doublons normalisés, ratio borné, gradient global exact, validation des cibles et BOS explicite. Empreinte du corpus calculée par blocs. Tests non confirmés.
