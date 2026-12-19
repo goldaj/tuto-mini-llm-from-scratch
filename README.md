@@ -1,6 +1,9 @@
 # Mini Language Model, from scratch
 
-Projet pédagogique Python/PyCharm pour construire progressivement un modèle de langage, **sans modèle préentraîné et sans dépendances**.
+Projet pédagogique Python/PyCharm pour construire progressivement un modèle de langage, **sans modèle préentraîné** (sans dépendances pour les leçons 01–04).
+
+## Installation
+[Guide PyCharm et environnement reproductible](docs/INSTALLATION.md). Profil CPU : Python 3.12.10 et `python -m pip install -r requirements-cpu.lock.txt`.
 
 ## Exécuter dans PyCharm
 
