@@ -32,3 +32,6 @@ Suite étape 2 : extraction batching, corpus, token_store, training et dialogue 
 
 ### Preuve de validation étape 2
 CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50522823968 (révision 79ac7df3432be075598be1cc125465da51d30497) : 32 tests réussis sur chaque OS, chaîne smoke complète réussie. Étape proposée à validation du propriétaire pour le périmètre de modularisation réalisé ; typage exhaustif non vérifié, aucune preuve GPU. Ne pas commencer étape 3 sans accord.
+
+## Étape 3 — environnement
+Étape 2 validée par le propriétaire. Profil CPU Python 3.12.10, versions directes et transitives fixées d'après les logs CI, environnement virtuel vierge et pip check dans la CI, guide PyCharm. Pas de hashes de roues ni de certification CUDA. Nouvelle CI à vérifier avant validation.
