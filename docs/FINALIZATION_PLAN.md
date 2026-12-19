@@ -57,3 +57,6 @@ Paramètres lot/taux d'apprentissage validés et associés au checkpoint; journa
 
 ## Étape 7 — performances
 Sélection CPU/CUDA explicite avec refus de CUDA indisponible, BF16 conditionné au support GPU, débit entraînement et pic d'allocation CUDA, benchmark JSON cache/non-cache avec échauffement et répétitions; exécution CPU ajoutée à CI. Guide PERFORMANCE.md. Local sans PyTorch : 41 tests découverts, 32 réussis, 9 ignorés. Mesures CPU à récupérer dans CI, GPU/BF16 à exécuter sur matériel compatible (pas de revendication d'accélération).
+
+## Étape 8 — conversation
+Affinage multi-tours compatible avec le format historique, supervision exclusive des réponses et tokens de fin, validation des rôles et longueurs, exemples originaux, session bornée par tours complets avec reset. Guide CONVERSATION.md. Tests du masque, historique et rejets ; local 44 découverts, 35 réussis, 9 ignorés faute de PyTorch. Qualité du style non démontrée par les démos.

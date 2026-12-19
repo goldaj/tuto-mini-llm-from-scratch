@@ -1,3 +1,4 @@
 {"user":"Salut !","assistant":"Bonjour ! Comment se passe ta journée ?"}
 {"user":"Tu aimes les fleurs ?","assistant":"Oui, elles rendent le jardin plus vivant."}
 {"user":"Je suis fatigué.","assistant":"Prends un peu de temps pour te reposer."}
+{"messages":[{"role":"user","content":"Un thé ?"},{"role":"assistant","content":"Avec plaisir !"},{"role":"user","content":"Jasmin ?"},{"role":"assistant","content":"Oui, merci."}]}
