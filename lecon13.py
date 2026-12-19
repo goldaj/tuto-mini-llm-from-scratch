@@ -24,12 +24,12 @@ def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8):
     for _ in range(max_tokens):
         x=torch.tensor([ids[-model.context:]], device=next(model.parameters()).device)
         logits=model(x)[0,-1]/temperature
+        logits[tok.user_token:tok.end_token] = float('-inf')
         token=torch.multinomial(logits.softmax(-1),1).item()
+        if token == tok.end_token:
+            break
         ids.append(token)
         output.append(token)
-        text=tok.decode(output)
-        if "\n" in text:
-            return text.split("\n",1)[0]
     return tok.decode(output)
 
 def main():
@@ -48,10 +48,10 @@ def main():
         if user=="/reset":
             history=[]
             continue
-        prompt=history+tok.encode("Utilisateur: "+user+"\nAssistant: ")
+        prompt=history+tok.prompt(user)
         answer=generate_ids(m,tok,prompt)
         print("Jade mini :",answer)
-        history=(prompt+tok.encode(answer+"\n"))[-m.context:]
+        history=(prompt+tok.encode(answer)+[tok.end_token])[-m.context:]
 
 if __name__ == "__main__":
     main()
