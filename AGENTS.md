@@ -35,3 +35,9 @@
 ## Socle commun des agents
 
 Lorsque le référentiel privé du propriétaire est accessible via un accès autorisé ou une installation locale, charger ses instructions et les skills pertinents à une révision approuvée. Les règles locales, autorisations, branches et validations restent prioritaires. Signaler les accès manquants et ne pas publier de contenu privé. Cette intégration ne constitue pas une autorisation de déploiement, d'opération financière ou d'expérimentation.
+
+
+## GOLD-R&D — cadre scientifique commun
+
+Utiliser research-protocol, benchmarking et statistical-analysis pour les futures campagnes autorisées ; conserver les séparations de corpus, témoins et objectifs pédagogiques.
+Les règles scientifiques locales priment ; signaler tout accès indisponible au référentiel privé. Cette intégration documentaire n'autorise aucune nouvelle expérience.
