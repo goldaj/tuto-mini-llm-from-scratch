@@ -7,6 +7,7 @@ permissions:
 jobs:
   smoke:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -26,6 +27,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python lecon10.py examples/corpus_demo.jsonl --context 128 --dim 16 --layers 1 --steps 2
       - run: python lecon10.py examples/corpus_demo.jsonl --context 128 --dim 16 --layers 1 --steps 3 --resume mini_llm.pt
+      - run: python lecon10.py examples/corpus_demo.jsonl --context 128 --dim 16 --layers 1 --steps 2 --token-store ci_tokens --output disk_model.pt
       - run: python lecon11.py mini_llm.pt examples/dialogues_demo.jsonl --epochs 1
       - run: python lecon12.py examples/prompts_demo.jsonl mini_llm.pt jade_mini.pt
       - run: printf 'Bonjour\n/reset\nSalut\n/quit\n' | python lecon13.py jade_mini.pt
