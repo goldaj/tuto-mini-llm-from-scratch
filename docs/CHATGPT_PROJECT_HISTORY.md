@@ -69,3 +69,6 @@ Implémentation par couche, génération incrémentale, reconstruction après sa
 
 ## Stockage tokenisé
 Ajout de token_store.py, tests de frontières et option --token-store pour les lots sur disque. Préparation BPE toujours en mémoire ; exécution CI non confirmée.
+
+## Régression leçon 01
+CI 50521674386 : deux tests historiques lisaient directement transitions avant son initialisation différée. Correction des tests pour utiliser obtenir_transitions(). Ajout du smoke stockage disque et désactivation du fail-fast entre OS. Nouvelle CI à vérifier.
