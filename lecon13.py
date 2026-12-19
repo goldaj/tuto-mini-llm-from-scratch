@@ -13,7 +13,7 @@ def generate(model,tok,prompt,max_tokens=64,temperature=0.8):
     return generate_ids(model, tok, ids, max_tokens, temperature)
 
 @torch.no_grad()
-def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8):
+def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8, return_tokens=False):
     if not math.isfinite(temperature) or temperature <= 0 or max_tokens <= 0:
         raise ValueError("Paramètres de génération invalides")
     model.eval()
@@ -30,7 +30,7 @@ def generate_ids(model, tok, ids, max_tokens=64, temperature=0.8):
             break
         ids.append(token)
         output.append(token)
-    return tok.decode(output)
+    return output if return_tokens else tok.decode(output)
 
 def main():
     p=argparse.ArgumentParser()
@@ -49,9 +49,9 @@ def main():
             history=[]
             continue
         prompt=history+tok.prompt(user)
-        answer=generate_ids(m,tok,prompt)
-        print("Jade mini :",answer)
-        history=(prompt+tok.encode(answer)+[tok.end_token])[-m.context:]
+        output=generate_ids(m,tok,prompt,return_tokens=True)
+        print("Jade mini :",tok.decode(output))
+        history=(prompt+output+[tok.end_token])[-m.context:]
 
 if __name__ == "__main__":
     main()
