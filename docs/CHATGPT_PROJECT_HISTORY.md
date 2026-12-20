@@ -3,7 +3,7 @@
 **Initialisé le 2026-10-24. Couverture : partielle, sauf les sources originales référencées explicitement.** Codex doit lire ce fichier après `AGENTS.md` et avant toute reprise du projet. Une mémoire reconstruite n'est pas la totalité du chat.
 
 ## Projet confirmé par le dépôt
-- Dépôt : `goldaj/mini-llm-from-scratch`.
+- Dépôt : `goldaj/tuto-mini-llm-from-scratch`.
 - Objet : POC pédagogique de modèle de langage construit de zéro : leçon 01 bigramme de caractères, corpus français, transitions statistiques, génération et export JSON.
 - Contraintes : Travailler dans PyCharm et non VS Code. Procéder par étapes courtes et compréhensibles, répondre aux interruptions puis redonner la suite utile sous la réponse. Ne pas présenter le bigramme comme un Transformer ou un LLM avancé.
 - Validation : `python lecon01.py` (Python 3.10+, bibliothèque standard).
@@ -46,8 +46,8 @@ Assistant (résumé non verbatim) : progression des dépôts GitHub immédiateme
 - Codex doit reprendre l'analyse de robustesse multi-seeds et la leçon 04 sans transformer les résultats jouets en revendications de performance d'un LLM. Aucun modèle préentraîné et aucun corpus personnel ajouté.
 
 ## 2026-12-19 — Nouvelle cible pédagogique (18:41 Europe/Paris)
-Utilisateur (résumé non verbatim) : poursuivre le tutoriel depuis son niveau débutant jusqu'à un modèle autonome capable de répondre dans le style de Jade, sans viser ses capacités d'analyse.
-Assistant (résumé non verbatim) : branche `chatgpt/lesson04-jade-roadmap` depuis main, leçon 04 attention causale, cinq tests, documentation et parcours en 14 leçons. Tests non exécutés lors de cette intervention ; aucune fusion automatique. Aucun corpus privé publié.
+Utilisateur (résumé non verbatim) : poursuivre le tutoriel depuis son niveau débutant jusqu'à un modèle autonome capable de répondre avec une personnalité configurable, sans viser des capacités d’analyse avancées.
+Assistant (résumé non verbatim) : branche historique de la leçon 04 (PR #4) depuis main, leçon 04 attention causale, cinq tests, documentation et parcours en 14 leçons. Tests non exécutés lors de cette intervention ; aucune fusion automatique. Aucun corpus privé publié.
 
 ## 2026-12-19 — suite des leçons
 Utilisateur (résumé non verbatim) : avancer jusqu'à la leçon 13 et rechercher un résultat satisfaisant. Assistant : scripts 05–13, guide pratique, corpus jouet, dialogues et tests ajoutés à la PR #4. PyTorch introduit dès 05. Exécution et qualité restent à valider.
@@ -96,12 +96,15 @@ Les huit jalons de développement ont été commités séparément. Les stages 4
 - Utilisateur, verbatim : « parfait ça sera un qualité de proposition de contenu suffisante. Maintenant refait juste une passe d'audit pour être sûr que tout soit nickel »
 - Assistant, résumé reconstruit, non verbatim : dernière revue du tutoriel sans ajouter de leçon ; corrections ciblées, tests et rapport `AUDIT_FINAL_2026-12-20.md`. Conserver la PR #4 en brouillon.
 
-## 2026-12-20 — extension Jade
+## 2026-12-20 — extension modèles préentraînés
 Utilisateur, verbatim : « Ok je valide les 25 leçons. Commence à développer les leçons 14 à 25 une à une, en conservant les 13 premières (en adaptant ce qui doit l'être, s'il y a lieu de le faire). Comme avant, pense à tout tester, documenter et push sur git à chaque étape. »
-La deuxième partie adapte un modèle à poids ouverts, sans abandonner la première. Voir PARCOURS_JADE_14_25.md. Pas de fusion automatique, de téléchargement massif ni de dépense GPU implicitement autorisés.
+La deuxième partie adapte un modèle à poids ouverts, sans abandonner la première. Voir PARCOURS_MODELES_PREENTRAINES_14_25.md. Pas de fusion automatique, de téléchargement massif ni de dépense GPU implicitement autorisés.
 
-Extension 14–25 réalisée en douze commits séparés, avec recettes historiques et Jade validées CPU. Voir VALIDATION_JADE_14_25.md. Pas de téléchargement de plusieurs Go, de GPU loué ni de modification du dépôt de l'application Jade.
+Extension 14–25 réalisée en douze commits séparés, avec recettes historiques et modèles préentraînés validées CPU. Voir VALIDATION_14_25.md. Pas de téléchargement de plusieurs Go, de GPU loué ni de modification d’un dépôt applicatif externe.
 
 ## 2026-12-20 — autorisation d’intégration sur main
 Utilisateur, verbatim : « tu peux envoyer tout ça sur la branche principale. Et documente tout proprement pour le prochain agent »
 Cette autorisation concerne la PR #4 et les 25 leçons déjà réalisées. Elle remplace la consigne historique de maintien en brouillon pour cette seule PR. La passation de référence est désormais [PASSATION_MAIN.md](PASSATION_MAIN.md). Vérifier sur GitHub la fusion effective, son SHA et les contrôles du dernier commit sur main ; les prochaines PR restent soumises à autorisation.
+
+## 2026-12-20 — neutralité du tutoriel
+Utilisateur (résumé non verbatim, anonymisé sur demande) : retirer toutes les références à un projet applicatif particulier ; le tutoriel doit rester générique et peut illustrer un harness ou un AI VTuber. Autorisation explicite de fusion sur main après validation des tests. Les noms et les références historiques spécifiques ont été neutralisés dans ce document, sans réécriture de l’historique Git. Voir [RENOMMAGE_GENERIQUE.md](RENOMMAGE_GENERIQUE.md).

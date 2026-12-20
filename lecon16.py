@@ -16,11 +16,11 @@ def main():
     p.add_argument("--model",help="Checkpoint local vérifié ; sinon modèle miniature aléatoire")
     a=p.parse_args()
     import torch
-    from jade_llm.qwen_reference import compare
+    from pretrained_llm.qwen_reference import compare
     if a.model:
-        from jade_llm.hf_backend import load_local
+        from pretrained_llm.hf_backend import load_local
         model,tok=load_local(a.model)
-        ids=tok("Bonjour Jade",return_tensors="pt")["input_ids"]
+        ids=tok("Bonjour Assistant",return_tensors="pt")["input_ids"]
     else:
         model=tiny_model()
         ids=torch.tensor([[1,2,3,4]])

@@ -31,7 +31,7 @@ def attention(queries, keys, values):
 
 
 def main():
-    tokens = ["Jade", "aime", "les", "fleurs"]
+    tokens = ["Camille", "aime", "les", "fleurs"]
     vectors = [[1., 0.], [0., 1.], [0.5, 0.5], [1., 0.]]
     outputs, weights = attention(vectors, vectors, vectors)
     print("Colonnes :", tokens)

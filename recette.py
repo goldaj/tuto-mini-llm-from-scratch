@@ -39,11 +39,11 @@ def acceptance(basic=False):
         run("10 resume",common+["--steps","3","--resume","mini_llm.pt","--metrics","resume.jsonl"],work)
         run("10 disk",common+["--steps","2","--token-store","disk","--output","disk.pt"],work)
         run("11",[ROOT/"lecon11.py","mini_llm.pt",ROOT/"examples/dialogues_demo.jsonl","--epochs","1"],work)
-        run("12",[ROOT/"lecon12.py",ROOT/"examples/evaluation_scenarios.jsonl","mini_llm.pt","jade_mini.pt",
+        run("12",[ROOT/"lecon12.py",ROOT/"examples/evaluation_scenarios.jsonl","mini_llm.pt","adapted_mini.pt",
                   "--max-tokens","4","--output","evaluation.jsonl"],work)
-        run("13",[ROOT/"lecon13.py","jade_mini.pt"],work,stdin="Bonjour\n/reset\nSalut\n/quit\n")
-        run("benchmark",[ROOT/"benchmark_inference.py","jade_mini.pt","--tokens","8","--repeats","2"],work)
-        for name in ("mini_llm.pt","disk.pt","jade_mini.pt"):
+        run("13",[ROOT/"lecon13.py","adapted_mini.pt"],work,stdin="Bonjour\n/reset\nSalut\n/quit\n")
+        run("benchmark",[ROOT/"benchmark_inference.py","adapted_mini.pt","--tokens","8","--repeats","2"],work)
+        for name in ("mini_llm.pt","disk.pt","adapted_mini.pt"):
             if not (work/name).stat().st_size: raise RuntimeError(f"Checkpoint vide : {name}")
         rows=[json.loads(line) for line in (work/"evaluation.jsonl").read_text(encoding="utf-8").splitlines()]
         key=json.loads((work/"evaluation.jsonl.key.json").read_text(encoding="utf-8"))

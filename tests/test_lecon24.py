@@ -2,7 +2,7 @@ import json
 import unittest
 from http.server import BaseHTTPRequestHandler,HTTPServer
 import threading
-from jade_llm.gguf import commands,LocalServerBackend
+from pretrained_llm.gguf import commands,LocalServerBackend
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
 
 class GGUFTests(unittest.TestCase):
     def test_plan_and_local_client(self):
-        plan=commands("model","convert.py","quantize","f16.gguf","jade.gguf")
+        plan=commands("model","convert.py","quantize","f16.gguf","model.gguf")
         self.assertEqual(plan[1][-1],"Q4_K_M")
         with self.assertRaises(ValueError): LocalServerBackend("http://example.org:8080")
         with HTTPServer(("127.0.0.1",0),Handler) as server:

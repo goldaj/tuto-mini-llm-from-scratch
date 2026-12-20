@@ -9,7 +9,7 @@ Périmètre : contenu pédagogique des treize leçons, scripts, tests, recettes,
 | 09 | Exercice de déduplication clarifié (copie du corpus, même famille ; conflit entre familles refusé). |
 | 10 | Refuser checkpoint/journal dans le magasin de tokens et journal existant avant préparation ; contrôler les fenêtres train/validation avant le premier pas. Numéro de pas console aligné sur le journal. Nouveau test de reprise CPU exacte sur disque. |
 | 12 | Refuser les copies strictement identiques d'un checkpoint et enregistrer les SHA-256 ; valider structure de clé et égalité de prompt/historique/famille des candidats appariés. Test du CLI de notation avec un fixture fictif (pas de notes de qualité). |
-| Guides | Commandes de reprise explicites, exercice d'évaluation, exceptions de dépendances, lien historique réparé et précision de la feuille de route (intégration Jade hors des 13 leçons). |
+| Guides | Commandes de reprise explicites, exercice d'évaluation, exceptions de dépendances, lien historique réparé et précision de la feuille de route (intégration applicative hors des 13 leçons). |
 
 ## Vérifications
 

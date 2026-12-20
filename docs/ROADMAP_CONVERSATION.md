@@ -1,6 +1,6 @@
 # Du premier bigramme au mini cerveau conversationnel
 
-Objectif : apprendre depuis zéro dans PyCharm et entraîner un modèle français à poids initialisés aléatoirement, capable de conversations courtes cohérentes et d'un style inspiré de Jade. Pas de promesse d'équivalence avec un grand modèle généraliste.
+Objectif : apprendre depuis zéro dans PyCharm et entraîner un modèle français à poids initialisés aléatoirement, capable de conversations courtes cohérentes et d'un style configurable. Pas de promesse d'équivalence avec un grand modèle généraliste.
 
 | Leçon | Sujet | Résultat observable |
 |---|---|---|
@@ -15,7 +15,7 @@ Objectif : apprendre depuis zéro dans PyCharm et entraîner un modèle françai
 | 11 | Dialogues et personnalité | Format utilisateur/assistant, perte sur réponses |
 | 12 | Évaluation conversationnelle | Cohérence, style, pertinence, fluidité et diagnostics |
 | 13 | Chat local | Historique borné en mémoire et échantillonnage |
-| 14–25 | Extension poids ouverts et personnalisation | [Parcours Jade](PARCOURS_JADE_14_25.md) : import, LoRA, mémoire, quantification et interface interchangeable |
+| 14–25 | Extension poids ouverts et personnalisation | [Parcours modèles préentraînés](PARCOURS_MODELES_PREENTRAINES_14_25.md) : import, LoRA, mémoire, quantification et interface interchangeable |
 
 Chaque leçon : prérequis, explication intuitive, calcul manuel, script exécutable, exercice, tests et limites. Les premières leçons restent sans dépendances ; PyTorch est introduit explicitement lorsque les calculs deviennent trop coûteux.
 
@@ -25,4 +25,4 @@ Commencer par 1–5 millions de paramètres pour valider la chaîne ; essayer en
 ## Critères de réussite
 Préparer au moins 100 dialogues de test inédits, séparés par familles de scénarios : salutations, reformulations, questions simples, continuité sur plusieurs tours, réactions émotionnelles ordinaires et refus d'inventer. Noter à l'aveugle de 0 à 2 la pertinence, la fluidité, la cohérence et le style. Comparer à une référence statistique puis aux checkpoints précédents. Définir les seuils avec le propriétaire avant de consulter le test final. Ne pas publier de conversations personnelles ni de données sans droits.
 
-Le corpus de personnalité sera distinct du corpus général. Les réponses synthétiques autorisées et originales peuvent servir d'exemples, mais doivent être relues et leur provenance documentée. Aucun modèle préentraîné n'est requis. La mémoire et les outils externes sont des extensions facultatives, non des preuves de qualité intrinsèque.
+Le corpus de personnalité sera distinct du corpus général. Les réponses synthétiques autorisées et originales peuvent servir d'exemples, mais doivent être relues et leur provenance documentée. Aucun modèle préentraîné n’est requis pour les leçons 01–13 ; les leçons 14–25 expliquent leur réutilisation volontaire. La mémoire et les outils externes sont des extensions facultatives, non des preuves de qualité intrinsèque.

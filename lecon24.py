@@ -2,7 +2,7 @@
 import argparse
 import json
 import time
-from jade_llm.gguf import commands,convert,LocalServerBackend
+from pretrained_llm.gguf import commands,convert,LocalServerBackend
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -20,7 +20,7 @@ def main():
     merge.add_argument("output")
     probe=sub.add_parser("probe")
     probe.add_argument("--url",default="http://127.0.0.1:8080")
-    probe.add_argument("--model",default="jade")
+    probe.add_argument("--model",default="local-llm")
     probe.add_argument("--message",default="Bonjour !")
     probe.add_argument("--max-tokens",type=int,default=32)
     a=p.parse_args()
@@ -29,7 +29,7 @@ def main():
     elif a.action=="convert":
         result=convert(a.model,a.converter,a.quantizer,a.output,a.kind)
     elif a.action=="merge":
-        from jade_llm.adaptation import merge_export
+        from pretrained_llm.adaptation import merge_export
         result=merge_export(a.base,a.adapter,a.output)
     else:
         backend=LocalServerBackend(a.url,a.model)

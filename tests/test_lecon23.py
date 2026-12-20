@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from jade_llm.memory import Memory,add_context
-from jade_llm.persona import conversation,load_profile
+from pretrained_llm.memory import Memory,add_context
+from pretrained_llm.persona import conversation,load_profile
 
 class MemoryTests(unittest.TestCase):
     def test_explicit_memory_retrieval_and_delete(self):

@@ -1,7 +1,7 @@
 """Ajouter et consulter des faits locaux sans toucher aux poids."""
 import argparse
 import json
-from jade_llm.memory import Memory
+from pretrained_llm.memory import Memory
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

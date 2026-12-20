@@ -4,6 +4,10 @@
 
 **Commencer par [la passation](docs/PASSATION_MAIN.md)**. Les deux parcours (01–13 et 14–25) sont développés et validés sur CPU ; le propriétaire a explicitement autorisé la fusion de la PR #4 sur `main`. Pour toute nouvelle intervention, partir de `main` après vérification de la fusion et de sa CI. Les mentions historiques de branches empilées, de brouillon ou de jalons en attente plus bas ne décrivent pas l’état courant. Toute nouvelle fusion nécessite une autorisation distincte.
 
+## Périmètre et neutralité du tutoriel
+- Le dépôt est un tutoriel générique. Aucun nom de projet applicatif privé dans le code, les chemins, les exemples, les tests, les workflows ou la documentation. Un assistant, un harness (couche d’orchestration) ou un AI VTuber peut illustrer une intégration sans dépendance à un produit particulier.
+- Voir [la note de migration](docs/RENOMMAGE_GENERIQUE.md) pour les noms de fichiers et artefacts.
+
 ## Avant de travailler
 1. Lire `README.md` et les documents techniques pertinents, puis **`docs/CHATGPT_PROJECT_HISTORY.md`** pour les demandes, décisions et lacunes du contexte.
 2. POC pédagogique de modèle de langage construit de zéro : leçon 01 bigramme de caractères, corpus français, transitions statistiques, génération et export JSON.
@@ -16,7 +20,7 @@
 
 ## Passation à Codex et archivage permanent
 - **Document de référence de la conversation :** `docs/CHATGPT_PROJECT_HISTORY.md` ; il peut être incomplet et le dit explicitement.
-- Après chaque intervention, mettre à jour ce document si une décision, une contrainte, une étape ou un nouveau contexte pertinent change. Référencer les nouveaux messages de l'utilisateur et de l'assistant lorsque leur texte exact est accessible.
+- Après chaque intervention, mettre à jour ce document si une décision, une contrainte, une étape ou un nouveau contexte pertinent change. Référencer les nouveaux messages de l'utilisateur et de l'assistant lorsque leur texte exact est accessible et compatible avec la neutralité du tutoriel ; sinon indiquer explicitement résumé non verbatim / anonymisé.
 - Format : date ISO et fuseau si connus, rôle `Utilisateur` ou `Assistant`, mention `verbatim` seulement pour un texte exact. Sinon `résumé reconstruit, non verbatim`. Ne pas inventer d'heure ni de citation.
 - Si l'historique intégral n'est pas disponible, le signaler et demander un export réel plutôt que fabriquer une transcription. Préserver les exports existants sans les réécrire.
 - Exclure secrets, identifiants, données personnelles et contenus non destinés à la publication. Le niveau de visibilité de ce dépôt s'applique aussi aux documents ajoutés.
@@ -47,20 +51,20 @@ Utiliser research-protocol, benchmarking et statistical-analysis pour les future
 Les règles scientifiques locales priment ; signaler tout accès indisponible au référentiel privé. Cette intégration documentaire n'autorise aucune nouvelle expérience.
 
 ## Objectif conversationnel (2026-12-19)
-Lire `docs/ROADMAP_JADE.md` et `docs/LECON04.md`. Conserver les étapes débutant PyCharm et les poids initialisés de zéro. Leçon 04 : attention causale démonstrative, sans entraînement ; tests dans `tests/test_lecon04.py`. Ne pas promettre une qualité conversationnelle avant évaluation. Ne pas publier de dialogues privés.
+Lire `docs/ROADMAP_CONVERSATION.md` et `docs/LECON04.md`. Conserver les étapes débutant PyCharm et les poids initialisés de zéro. Leçon 04 : attention causale démonstrative, sans entraînement ; tests dans `tests/test_lecon04.py`. Ne pas promettre une qualité conversationnelle avant évaluation. Ne pas publier de dialogues privés.
 
 ## Reprise du plan de finalisation
 Le propriétaire a validé l'étape 3 et autorisé les étapes 4 à 11 en chaîne, une à une, sans approbation intermédiaire. Lire `docs/FINALIZATION_PLAN.md` et les preuves de validation ; tester, corriger, documenter et pousser chaque étape sur la PR #4. Ne pas fusionner automatiquement. GPU et qualité conversationnelle doivent rester explicitement non validés tant que les preuves manquent.
 
-**État de reprise :** les 11 étapes de développement sont traitées et la recette CPU consolidée est verte (run 50546742733, commit 38f2ce4cf5f80bd004f6e24454ce445c85305a2f). Pour un prochain agent : partir de FINALIZATION_PLAN.md et ACCEPTANCE.md, ne pas refaire les jalons déjà validés ; avant une vraie campagne Jade, définir un corpus licite et indépendant, évaluer les sorties avec une grille humaine et tester CUDA/BF16 sur matériel cible. La PR reste en brouillon.
+**État de reprise :** les 11 étapes de développement sont traitées et la recette CPU consolidée est verte (run 50546742733, commit 38f2ce4cf5f80bd004f6e24454ce445c85305a2f). Pour un prochain agent : partir de FINALIZATION_PLAN.md et ACCEPTANCE.md, ne pas refaire les jalons déjà validés ; avant une vraie campagne d’adaptation, définir un corpus licite et indépendant, évaluer les sorties avec une grille humaine et tester CUDA/BF16 sur matériel cible. La PR reste en brouillon.
 
 ## Audit transversal du tutoriel (2026-12-19)
 Lire `docs/AUDIT_TUTORIEL_2026-12-19.md` pour les défauts, corrections, changements de compatibilité et contrôles. Les nouvelles clés d'évaluation contiennent une empreinte par réponse ; les scénarios multitours sont explicitement encodés. Les anciens checkpoints RAM peuvent nécessiter un nouveau préentraînement pour la reprise. Vérifier la CI du dernier commit, jamais seulement les anciens runs.
 
 ## Dernière passe de contrôle (2026-12-20)
-Le propriétaire a validé le niveau de proposition de contenu des 13 leçons. Lire `docs/AUDIT_FINAL_2026-12-20.md` et les preuves CI de la PR #4. Préserver la progression, les données synthétiques, les protections de fichiers et les tests de reprise CPU RAM/disque. Les nouvelles fonctionnalités de Jade sont hors du périmètre de cet audit.
+Le propriétaire a validé le niveau de proposition de contenu des 13 leçons. Lire `docs/AUDIT_FINAL_2026-12-20.md` et les preuves CI de la PR #4. Préserver la progression, les données synthétiques, les protections de fichiers et les tests de reprise CPU RAM/disque. L’extension 14–25 est hors du périmètre de cet audit historique.
 
-## Extension Jade (14–25)
-Le propriétaire a validé les 25 leçons. Préserver 01–13 et développer 14–25 en commits séparés, tester et pousser chaque leçon. Lire `docs/PARCOURS_JADE_14_25.md`. Distinguer tests légers et tests à poids réels ; ne jamais versionner poids ou dialogues privés. PR #4 reste brouillon.
+## Extension modèles préentraînés (14–25)
+Le propriétaire a validé les 25 leçons. Préserver 01–13 et développer 14–25 en commits séparés, tester et pousser chaque leçon. Lire `docs/PARCOURS_MODELES_PREENTRAINES_14_25.md`. Distinguer tests légers et tests à poids réels ; ne jamais versionner poids ou dialogues privés. PR #4 reste brouillon.
 
-Les 12 leçons supplémentaires sont développées et validées sur fixtures CPU. Consulter `docs/VALIDATION_JADE_14_25.md` pour les commits, preuves CI, limites et ordre de reprise ; le vrai modèle et le dépôt applicatif Jade ne sont pas encore validés ou modifiés respectivement.
+Les 12 leçons supplémentaires sont développées et validées sur fixtures CPU. Consulter `docs/VALIDATION_14_25.md` pour les commits, preuves CI, limites et ordre de reprise ; les vrais poids et l’intégration à une application externe ne sont pas encore validés.

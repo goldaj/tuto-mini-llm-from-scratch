@@ -1,6 +1,6 @@
 import unittest
-from jade_llm.persona import load_profile
-from jade_llm.teacher import propose,compile_reviewed,separate
+from pretrained_llm.persona import load_profile
+from pretrained_llm.teacher import propose,compile_reviewed,separate
 
 class Teacher:
     def reply(self,messages,max_tokens): return "Réponse fictive."

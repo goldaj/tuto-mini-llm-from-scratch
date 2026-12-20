@@ -2,9 +2,9 @@
 import argparse
 from pathlib import Path
 from mini_llm.evaluation import jsonl
-from jade_llm.teacher import propose,compile_reviewed,write_jsonl
-from jade_llm.persona import DEFAULT_PROFILE,load_profile
-from jade_llm.artifacts import MANIFEST,sha256
+from pretrained_llm.teacher import propose,compile_reviewed,write_jsonl
+from pretrained_llm.persona import DEFAULT_PROFILE,load_profile
+from pretrained_llm.artifacts import MANIFEST,sha256
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -22,7 +22,7 @@ def main():
     a=p.parse_args()
     heldout=jsonl(a.heldout)
     if a.action=="propose":
-        from jade_llm.hf_backend import HFBackend
+        from pretrained_llm.hf_backend import HFBackend
         rows=propose(jsonl(a.prompts),heldout,HFBackend(a.teacher),load_profile(a.profile),
                      sha256(Path(a.teacher)/MANIFEST),a.max_tokens)
     else:

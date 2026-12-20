@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from jade_llm.artifacts import verify, write_manifest
+from pretrained_llm.artifacts import verify, write_manifest
 
 class ArtifactTests(unittest.TestCase):
     def test_digest_and_tampering(self):

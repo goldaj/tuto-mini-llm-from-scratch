@@ -1,6 +1,6 @@
 # Validation et passation : leçons 14–25
 
-12 commits pédagogiques séparés, chacun contrôlé localement puis par CI. Sur le commit `ccb3851f5a70d48eb462cfd90ed6a71c5eaac832`, profil Jade CPU Python 3.12.10 : 75/75 tests sur Ubuntu 24.04 et Windows Server 2025, pip check sans conflit, parité Qwen3, entraînement et rechargement PEFT miniature, fusion réelle, recette 14–25. Profil historique : 72/75 tests réussis, trois tests du profil Jade ignorés faute de Transformers/PEFT, recette 01–13 avec 100 scénarios/200 réponses non notées réussie sur les deux OS.
+12 commits pédagogiques séparés, chacun contrôlé localement puis par CI. Sur le commit `ccb3851f5a70d48eb462cfd90ed6a71c5eaac832`, profil modèles préentraînés CPU Python 3.12.10 : 75/75 tests sur Ubuntu 24.04 et Windows Server 2025, pip check sans conflit, parité Qwen3, entraînement et rechargement PEFT miniature, fusion réelle, recette 14–25. Profil historique : 72/75 tests réussis, trois tests du profil modèles préentraînés ignorés faute de Transformers/PEFT, recette 01–13 avec 100 scénarios/200 réponses non notées réussie sur les deux OS.
 
 | Leçon | Commit | CI push | Résultat |
 | --- | --- | --- | --- |
@@ -18,10 +18,10 @@
 | 25 | `ccb3851` | [50607250220](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50607250220) / [50607250101](https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50607250101) | Vert |
 
 ## Reprise par un autre agent
-- Lire README.md, PARCOURS_JADE_14_25.md et AGENTS.md. Conserver les deux profils et recettes ; les tests doivent rester hors ligne (seul un serveur HTTP de test loopback est utilisé).
-- Installer le profil CPU puis les dépendances Jade ; le lock CPU historique ne change pas. Les dépendances Jade directes sont fixées mais leurs transitives ne sont pas un lock complet.
+- Lire README.md, PARCOURS_MODELES_PREENTRAINES_14_25.md et AGENTS.md. Conserver les deux profils et recettes ; les tests doivent rester hors ligne (seul un serveur HTTP de test loopback est utilisé).
+- Installer le profil CPU puis les dépendances du profil modèles préentraînés ; le lock CPU historique ne change pas. Les dépendances du profil modèles préentraînés directes sont fixées mais leurs transitives ne sont pas un lock complet.
 - Premier essai réel volontaire : mesurer matériel, choisir les candidats, télécharger des poids réels via 15, comparer les modèles, personnaliser d'abord avec le profil système. N'affiner que si le protocole et le matériel le justifient.
-- Les tests des leçons 14–25 ont réellement utilisé une fixture Qwen3 miniature initialisée de zéro, pas les poids publics des grands modèles. Le téléchargement réel, la conversion GGUF avec les binaires externes, CUDA/QLoRA, les performances du PC et la notation humaine restent à effectuer. Le corpus professeur doit être relu ; aucune conversation privée versionnée. La leçon 25 fournit l'interface d'intégration, pas une modification du dépôt applicatif Jade. Ne pas fusionner automatiquement.
+- Les tests des leçons 14–25 ont réellement utilisé une fixture Qwen3 miniature initialisée de zéro, pas les poids publics des grands modèles. Le téléchargement réel, la conversion GGUF avec les binaires externes, CUDA/QLoRA, les performances du PC et la notation humaine restent à effectuer. Le corpus professeur doit être relu ; aucune conversation privée versionnée. La leçon 25 fournit l'interface d'intégration, pas une modification d’un dépôt applicatif externe. Ne pas fusionner automatiquement.
 
 ## Intégration autorisée (2026-12-20)
 Les six workflows push/PR du commit `a304b33adf7acdb1285876d078beedb1f5751594` sont verts. L’autorisation explicite de fusion de la PR #4 est consignée dans [l’historique](CHATGPT_PROJECT_HISTORY.md) ; elle ne vaut pas pour les futures PR. Voir la [passation courante](PASSATION_MAIN.md) pour les vérifications sur main et les suites.

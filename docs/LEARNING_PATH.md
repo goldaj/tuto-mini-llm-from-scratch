@@ -50,13 +50,13 @@ Exercice : reprends jusqu'à 20 pas avec `python lecon10.py examples/corpus_demo
 Exercice : trace le masque de deux petits tours, puis crée un exemple synthétique inédit (sans données privées). [Guide conversation](CONVERSATION.md).
 
 ## Leçon 12 — mesurer plutôt que supposer
-`python lecon12.py examples/prompts_demo.jsonl mini_llm.pt jade_mini.pt`. Les réponses anonymisées sont à noter avant ouverture de la clé. Un bon score sur un exemple ne suffit pas.
+`python lecon12.py examples/prompts_demo.jsonl mini_llm.pt adapted_mini.pt`. Les réponses anonymisées sont à noter avant ouverture de la clé. Un bon score sur un exemple ne suffit pas.
 Exercice : note la pertinence, la fluidité, la cohérence et le style de 0 à 2, puis lance `python score_evaluation.py evaluation.jsonl evaluation.jsonl.key.json` pour comparer les checkpoints. Le seuil de qualité n'est pas applicable à un seul scénario. [Protocole](EVALUATION.md). Le corpus de 100 scénarios n'est destiné qu'à l'évaluation.
 
 ## Leçon 13 — discuter
-`python lecon13.py jade_mini.pt`. Le modèle échantillonne des tokens jusqu'à un token de fin ou un maximum. Les tours complets anciens sont évincés de la fenêtre.
+`python lecon13.py adapted_mini.pt`. Le modèle échantillonne des tokens jusqu'à un token de fin ou un maximum. Les tours complets anciens sont évincés de la fenêtre.
 Exercice : dis « Bonjour », pose une question, puis /reset et /quit. Les réponses du modèle jouet sont souvent incohérentes : le mécanisme fonctionne, pas nécessairement la langue ou le style.
 
 ## Suite
-[Parcours approuvé, leçons 14–25 : poids ouverts, adaptation et intégration Jade](PARCOURS_JADE_14_25.md).
-Une fois les 13 leçons comprises, choisir un corpus français licite et des dialogues originaux, définir budget et critères, mesurer CPU/GPU et lancer des campagnes progressives. [Feuille de route Jade](ROADMAP_JADE.md). Le tutoriel ne fournit pas un modèle conversationnel déjà satisfaisant.
+[Parcours approuvé, leçons 14–25 : poids ouverts, adaptation et intégration applicative](PARCOURS_MODELES_PREENTRAINES_14_25.md).
+Une fois les 13 leçons comprises, choisir un corpus français licite et des dialogues originaux, définir budget et critères, mesurer CPU/GPU et lancer des campagnes progressives. [Feuille de route conversationnelle](ROADMAP_CONVERSATION.md). Le tutoriel ne fournit pas un modèle conversationnel déjà satisfaisant.

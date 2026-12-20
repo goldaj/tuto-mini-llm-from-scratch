@@ -35,7 +35,7 @@ def main():
         # Affichage uniquement : neutraliser les caractères de contrôle du terminal.
         text = tok.decode(output)
         display = "".join(c if c in ("\n", "\t") or unicodedata.category(c) != "Cc" else repr(c)[1:-1] for c in text)
-        print("Jade mini :",display)
+        print("Mini LLM :",display)
         session.remember(user,output)
 
 if __name__ == "__main__":

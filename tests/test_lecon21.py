@@ -11,15 +11,15 @@ except ImportError:
 @unittest.skipIf(torch is None,"Profil PEFT non installé")
 class AdapterTests(unittest.TestCase):
     def test_cpu_adapter_fixture_roundtrip(self):
-        from jade_llm.demo import tiny_fixture
-        from jade_llm.adaptation import train_adapter,load_adapted,supervised_example
-        from jade_llm.hf_backend import load_local,HFBackend
+        from pretrained_llm.demo import tiny_fixture
+        from pretrained_llm.adaptation import train_adapter,load_adapted,supervised_example
+        from pretrained_llm.hf_backend import load_local,HFBackend
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
             base=root/"base"
             tiny_fixture(base)
             _,tok=load_local(base)
-            row={"user":"Bonjour","assistant":"Salut Jade !","source":"synthetic-demo"}
+            row={"user":"Bonjour","assistant":"Salut Assistant !","source":"synthetic-demo"}
             ids,labels=supervised_example(tok,row,32)
             self.assertEqual(len(ids),len(labels))
             self.assertIn(-100,labels)

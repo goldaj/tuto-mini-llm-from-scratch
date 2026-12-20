@@ -24,7 +24,7 @@ def dialogue_example(tok: BPE, row: dict, context: int) -> tuple[torch.Tensor, t
     ids, labels = supervised_tokens(tok,row,context)
     return torch.tensor([ids]),torch.tensor([labels])
 
-def fine_tune(checkpoint: str, dialogues: str, epochs: int = 3, output: str = "jade_mini.pt", seed: int = 7) -> None:
+def fine_tune(checkpoint: str, dialogues: str, epochs: int = 3, output: str = "adapted_mini.pt", seed: int = 7) -> None:
     if Path(checkpoint).resolve() == Path(output).resolve() or Path(dialogues).resolve() == Path(output).resolve():
         raise ValueError("La sortie doit différer des entrées")
     if Path(output).exists():
