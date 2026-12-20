@@ -1,7 +1,7 @@
 """Télécharger explicitement des poids et vérifier un modèle local."""
 import argparse
 import json
-from jade_llm.artifacts import download, verify
+from pretrained_llm.artifacts import download, verify
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

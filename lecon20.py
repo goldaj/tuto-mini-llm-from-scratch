@@ -7,7 +7,7 @@ def main():
     p.add_argument("--steps",type=int,default=100)
     p.add_argument("--seed",type=int,default=7)
     a=p.parse_args()
-    from jade_llm.lora_manual import experiment
+    from pretrained_llm.lora_manual import experiment
     print(json.dumps(experiment(a.steps,a.seed),indent=2))
 
 if __name__=="__main__":

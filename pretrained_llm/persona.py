@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-DEFAULT_PROFILE=Path(__file__).resolve().parents[1]/"examples"/"jade_personality.json"
+DEFAULT_PROFILE=Path(__file__).resolve().parents[1]/"examples"/"personality_demo.json"
 
 def load_profile(path=DEFAULT_PROFILE):
     data=json.loads(Path(path).read_text(encoding="utf-8"))

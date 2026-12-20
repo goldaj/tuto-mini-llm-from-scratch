@@ -1,4 +1,4 @@
-"""Contrat conversationnel portable, indépendant de l'application Jade."""
+"""Contrat conversationnel portable, indépendant de toute application externe."""
 from .persona import conversation
 from .memory import add_context
 

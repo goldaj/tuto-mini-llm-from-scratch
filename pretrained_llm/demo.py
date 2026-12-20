@@ -7,7 +7,7 @@ def tiny_fixture(path,seed=7):
     from lecon16 import tiny_model
     from .artifacts import write_manifest
     vocab={"[UNK]":0,"[PAD]":1,"[EOS]":2,"user":3,"assistant":4,"system":5,
-           "Bonjour":6,"Salut":7,"Jade":8,"!":9,":":10,".":11}
+           "Bonjour":6,"Salut":7,"Assistant":8,"!":9,":":10,".":11}
     raw=Tokenizer(WordLevel(vocab,unk_token="[UNK]"))
     raw.pre_tokenizer=Whitespace()
     tokenizer=PreTrainedTokenizerFast(tokenizer_object=raw,unk_token="[UNK]",pad_token="[PAD]",eos_token="[EOS]")

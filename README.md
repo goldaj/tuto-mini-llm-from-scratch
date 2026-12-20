@@ -3,13 +3,13 @@
 Projet pédagogique Python/PyCharm pour construire progressivement un modèle de langage, **sans modèle préentraîné pour les leçons 01–13**, puis avec une extension facultative de personnalisation de poids ouverts (14–25). Les leçons 01–04 restent sans dépendances.
 
 ## Reprendre le projet
-[Passation et état courant pour le prochain agent](docs/PASSATION_MAIN.md) · [Instructions AGENTS.md](AGENTS.md) · [Résultats de validation 14–25](docs/VALIDATION_JADE_14_25.md).
+[Passation et état courant pour le prochain agent](docs/PASSATION_MAIN.md) · [Instructions AGENTS.md](AGENTS.md) · [Résultats de validation 14–25](docs/VALIDATION_14_25.md).
 
 ## Installation
 [Guide PyCharm et environnement reproductible](docs/INSTALLATION.md). Profil CPU : Python 3.12.10 et `python -m pip install -r requirements-cpu.lock.txt`.
 
 ## Parcours complet
-[Première partie : les 13 leçons de zéro](docs/LEARNING_PATH.md). Commencer ici, puis ouvrir les scripts dans PyCharm. [Deuxième partie : leçons 14–25 — Jade](docs/PARCOURS_JADE_14_25.md). Chaque partie a sa propre recette.
+[Première partie : les 13 leçons de zéro](docs/LEARNING_PATH.md). Commencer ici, puis ouvrir les scripts dans PyCharm. [Deuxième partie : leçons 14–25 — adaptation de modèles préentraînés](docs/PARCOURS_MODELES_PREENTRAINES_14_25.md). Chaque partie a sa propre suite de validation. Le tutoriel reste indépendant de toute application : la leçon 25 illustre une interface générique pour un assistant, un harness ou un AI VTuber.
 
 ## Exécuter dans PyCharm
 
@@ -34,7 +34,7 @@ Leçon détaillée : [docs/LECON02.md](docs/LECON02.md). Les sorties de modèles
 Les leçons 04–13 sont présentes. Leçon 03 est un MLP à contexte fixe, pas de l'attention.
 
 ## Leçon 04 et objectif conversationnel
-Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](docs/LECON04.md). [Parcours complet vers un mini cerveau conversationnel](docs/ROADMAP_JADE.md). L'attention de cette leçon est démonstrative, non entraînée.
+Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](docs/LECON04.md). [Parcours complet vers un mini cerveau conversationnel](docs/ROADMAP_CONVERSATION.md). L'attention de cette leçon est démonstrative, non entraînée.
 
 ## Leçons 05–13
 [Guide pratique complet](docs/LECONS05_13.md) : attention entraînable, Transformer, BPE, corpus, préentraînement, personnalité, évaluation et chat local. PyTorch dès la leçon 05. Exemples synthétiques dans `examples/`. Aucun résultat de qualité conversationnelle certifié.
@@ -43,4 +43,4 @@ Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](doc
 `python recette.py --basic` pour 01–04 ; `python recette.py` après installation CPU pour les 13 leçons. [Guide de recette](docs/ACCEPTANCE.md).
 
 ## Leçons 14–25 : personnaliser un modèle à poids ouverts
-Installer le profil CPU puis `python -m pip install -r requirements-jade.txt`. Voir le [parcours Jade](docs/PARCOURS_JADE_14_25.md). `python recette_jade.py` vérifie les fixtures hors ligne ; les téléchargements et le modèle réel sont des étapes volontaires.
+Installer le profil CPU puis `python -m pip install -r requirements-pretrained.txt`. Voir le [parcours modèles préentraînés](docs/PARCOURS_MODELES_PREENTRAINES_14_25.md). `python recette_pretrained.py` vérifie les fixtures hors ligne ; les téléchargements et le modèle réel sont des étapes volontaires.

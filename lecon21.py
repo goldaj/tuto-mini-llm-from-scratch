@@ -1,8 +1,8 @@
 """Appliquer LoRA au modèle choisi ; QLoRA optionnelle sur GPU."""
 import argparse
 import json
-from jade_llm.persona import DEFAULT_PROFILE,load_profile
-from jade_llm.adaptation import train_adapter
+from pretrained_llm.persona import DEFAULT_PROFILE,load_profile
+from pretrained_llm.adaptation import train_adapter
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

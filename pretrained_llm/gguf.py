@@ -39,7 +39,7 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 
 class LocalServerBackend:
-    def __init__(self,url="http://127.0.0.1:8080",model="jade"):
+    def __init__(self,url="http://127.0.0.1:8080",model="local-llm"):
         parsed=urlparse(url)
         if (parsed.scheme!="http" or parsed.hostname not in ("127.0.0.1","::1")
                 or parsed.username or parsed.password or parsed.path not in ("","/")

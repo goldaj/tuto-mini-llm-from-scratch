@@ -8,7 +8,7 @@ def main():
     p.add_argument("checkpoint")
     p.add_argument("dialogues")
     p.add_argument("--epochs",type=int,default=3)
-    p.add_argument("--output",default="jade_mini.pt")
+    p.add_argument("--output",default="adapted_mini.pt")
     p.add_argument("--seed",type=int,default=7)
     a=p.parse_args()
     try:

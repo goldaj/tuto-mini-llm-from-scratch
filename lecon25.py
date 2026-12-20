@@ -1,10 +1,10 @@
-"""Jade local : terminal ou interface JSONL pour l'application."""
+"""LLM local : terminal ou interface JSONL pour une application."""
 import argparse
 import json
 import sys
-from jade_llm.persona import DEFAULT_PROFILE,load_profile
-from jade_llm.chat import ChatEngine,MiniBackend
-from jade_llm.memory import Memory
+from pretrained_llm.persona import DEFAULT_PROFILE,load_profile
+from pretrained_llm.chat import ChatEngine,MiniBackend
+from pretrained_llm.memory import Memory
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -24,14 +24,14 @@ def main():
         backend=MiniBackend(a.model)
         print("Le modèle mini ignore la persona système et les faits.",file=sys.stderr)
     elif a.backend=="hf":
-        from jade_llm.hf_backend import HFBackend
+        from pretrained_llm.hf_backend import HFBackend
         if a.adapter:
-            from jade_llm.adaptation import load_adapted
+            from pretrained_llm.adaptation import load_adapted
             model,tok=load_adapted(a.model,a.adapter)
             backend=HFBackend(model=model,tokenizer=tok)
         else: backend=HFBackend(a.model)
     else:
-        from jade_llm.gguf import LocalServerBackend
+        from pretrained_llm.gguf import LocalServerBackend
         backend=LocalServerBackend(a.url,a.model)
     engine=ChatEngine(backend,load_profile(a.profile),Memory(a.memory) if a.memory else None,a.max_turns,a.max_tokens)
     if a.jsonl:
@@ -45,7 +45,7 @@ def main():
             except (EOFError,KeyboardInterrupt): break
             if user=="/quit": break
             if user=="/reset": engine.reset(); continue
-            try: print("Jade :",json.dumps(engine.reply(user),ensure_ascii=False)[1:-1])
+            try: print("Assistant :",json.dumps(engine.reply(user),ensure_ascii=False)[1:-1])
             except (ValueError,OSError) as exc: print("Erreur :",exc)
 
 if __name__=="__main__":

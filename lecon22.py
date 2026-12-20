@@ -2,10 +2,10 @@
 import argparse
 import json
 from pathlib import Path
-from jade_llm.comparison import evaluate,write_evaluation
-from jade_llm.persona import DEFAULT_PROFILE,load_profile,system_prompt
-from jade_llm.assessment import paired_report
-from jade_llm.artifacts import MANIFEST,sha256
+from pretrained_llm.comparison import evaluate,write_evaluation
+from pretrained_llm.persona import DEFAULT_PROFILE,load_profile,system_prompt
+from pretrained_llm.assessment import paired_report
+from pretrained_llm.artifacts import MANIFEST,sha256
 from mini_llm.evaluation import jsonl
 
 def main():
@@ -26,8 +26,8 @@ def main():
         report=paired_report(jsonl(a.ratings),json.loads(Path(a.key).read_text(encoding="utf-8")),"base","adapted")
         print(json.dumps(report,ensure_ascii=False,indent=2))
     else:
-        from jade_llm.hf_backend import HFBackend
-        from jade_llm.adaptation import load_adapted,ADAPTER_MANIFEST
+        from pretrained_llm.hf_backend import HFBackend
+        from pretrained_llm.adaptation import load_adapted,ADAPTER_MANIFEST
         def candidates():
             yield "base",sha256(Path(a.base)/MANIFEST),HFBackend(a.base)
             model,tok=load_adapted(a.base,a.adapter)

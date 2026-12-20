@@ -1,8 +1,8 @@
 """Comparer en aveugle au moins deux modèles locaux."""
 import argparse
 from pathlib import Path
-from jade_llm.artifacts import MANIFEST, sha256
-from jade_llm.comparison import evaluate, write_evaluation
+from pretrained_llm.artifacts import MANIFEST, sha256
+from pretrained_llm.comparison import evaluate, write_evaluation
 from mini_llm.evaluation import jsonl
 
 def main():
@@ -16,7 +16,7 @@ def main():
     if len(pairs)<2 or any(len(x)!=2 or not all(x) for x in pairs):
         p.error("Au moins deux candidats nom=dossier")
     def candidates():
-        from jade_llm.hf_backend import HFBackend
+        from pretrained_llm.hf_backend import HFBackend
         for name,path in pairs:
             yield name,sha256(Path(path)/MANIFEST),HFBackend(path)
     try:

@@ -6,7 +6,7 @@ import re
 import tempfile
 from .catalog import CANDIDATES
 
-MANIFEST = "jade-manifest.json"
+MANIFEST = "model-manifest.json"
 
 def sha256(path):
     digest = hashlib.sha256()

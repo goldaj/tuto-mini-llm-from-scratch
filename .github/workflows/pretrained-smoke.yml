@@ -1,11 +1,11 @@
-name: Jade extension smoke
+name: Pretrained LLM smoke
 on:
   push:
   pull_request:
 permissions:
   contents: read
 jobs:
-  jade:
+  pretrained:
     strategy:
       fail-fast: false
       matrix:
@@ -24,8 +24,8 @@ jobs:
         with:
           python-version: '3.12.10'
       - run: python -m pip install -r requirements-cpu.lock.txt
-      - run: python -m pip install -r requirements-jade.txt
+      - run: python -m pip install -r requirements-pretrained.txt
       - run: python -m pip check
       - run: python -m unittest discover -s tests -v
       - run: python lecon16.py
-      - run: python recette_jade.py
+      - run: python recette_pretrained.py

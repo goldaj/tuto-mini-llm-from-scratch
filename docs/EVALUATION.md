@@ -3,7 +3,7 @@
 Protocole avant notation : 100 scénarios originaux répartis en 10 familles, `examples/evaluation_scenarios.jsonl`. Relecture humaine indispensable : indépendance vis-à-vis du futur corpus réel non démontrée, certaines familles sont corrélées, la catégorie continuité comporte dix scénarios avec un tour précédent fixé. Séparer ces familles d'évaluation des futures données d'entraînement ; chercher les recouvrements avant tout test final. Ne pas entraîner sur ce fichier.
 
 ```
-python lecon12.py examples/evaluation_scenarios.jsonl mini_llm.pt jade_mini.pt --output evaluation.jsonl --seed 7 --max-tokens 64
+python lecon12.py examples/evaluation_scenarios.jsonl mini_llm.pt adapted_mini.pt --output evaluation.jsonl --seed 7 --max-tokens 64
 python score_evaluation.py evaluation.jsonl evaluation.jsonl.key.json
 ```
 

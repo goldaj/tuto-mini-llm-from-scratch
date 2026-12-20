@@ -1,7 +1,7 @@
 """Comprendre les poids ouverts et estimer leur taille théorique."""
 import argparse
 import json
-from jade_llm.catalog import estimates
+from pretrained_llm.catalog import estimates
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

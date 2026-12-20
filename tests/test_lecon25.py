@@ -1,6 +1,6 @@
 import unittest
-from jade_llm.chat import ChatEngine
-from jade_llm.persona import load_profile
+from pretrained_llm.chat import ChatEngine
+from pretrained_llm.persona import load_profile
 
 class Fake:
     def reply(self,messages,max_tokens):

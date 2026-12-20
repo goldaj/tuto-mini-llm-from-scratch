@@ -1,5 +1,5 @@
 import unittest
-from jade_llm.catalog import estimates
+from pretrained_llm.catalog import estimates
 
 class CatalogTests(unittest.TestCase):
     def test_sizes_and_licenses(self):

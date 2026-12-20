@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from jade_llm.comparison import evaluate,write_evaluation
+from pretrained_llm.comparison import evaluate,write_evaluation
 from mini_llm.evaluation import score,CRITERIA
 
 class Fake:
@@ -30,11 +30,11 @@ try:
 except ImportError:
     torch=None
 
-@unittest.skipIf(torch is None,"Profil Jade non installé")
+@unittest.skipIf(torch is None,"Profil modèles préentraînés non installé")
 class LocalBackendTests(unittest.TestCase):
     def test_tiny_local_generation(self):
-        from jade_llm.demo import tiny_fixture
-        from jade_llm.hf_backend import HFBackend
+        from pretrained_llm.demo import tiny_fixture
+        from pretrained_llm.hf_backend import HFBackend
         with tempfile.TemporaryDirectory() as d:
             tiny_fixture(d)
             result=HFBackend(d).reply([{"role":"user","content":"Bonjour"}],2)

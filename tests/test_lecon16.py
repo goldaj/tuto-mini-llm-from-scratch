@@ -5,11 +5,11 @@ try:
 except ImportError:
     torch=None
 
-@unittest.skipIf(torch is None,"Profil Jade non installé")
+@unittest.skipIf(torch is None,"Profil modèles préentraînés non installé")
 class ReferenceTests(unittest.TestCase):
     def test_reference_parity_and_causality(self):
         from lecon16 import tiny_model
-        from jade_llm.qwen_reference import compare, reference_logits
+        from pretrained_llm.qwen_reference import compare, reference_logits
         model=tiny_model()
         ids=torch.tensor([[1,2,3,4],[4,3,2,1]])
         with torch.no_grad():

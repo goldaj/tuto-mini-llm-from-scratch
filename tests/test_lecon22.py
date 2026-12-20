@@ -1,6 +1,6 @@
 import unittest
 from mini_llm.evaluation import CRITERIA,response_digest
-from jade_llm.assessment import paired_report
+from pretrained_llm.assessment import paired_report
 
 class AssessmentTests(unittest.TestCase):
     def test_paired_gate_and_regression(self):
