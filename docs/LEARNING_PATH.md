@@ -58,4 +58,5 @@ Exercice : note la pertinence, la fluidité, la cohérence et le style de 0 à 2
 Exercice : dis « Bonjour », pose une question, puis /reset et /quit. Les réponses du modèle jouet sont souvent incohérentes : le mécanisme fonctionne, pas nécessairement la langue ou le style.
 
 ## Suite
+[Parcours approuvé, leçons 14–25 : poids ouverts, adaptation et intégration Jade](PARCOURS_JADE_14_25.md).
 Une fois les 13 leçons comprises, choisir un corpus français licite et des dialogues originaux, définir budget et critères, mesurer CPU/GPU et lancer des campagnes progressives. [Feuille de route Jade](ROADMAP_JADE.md). Le tutoriel ne fournit pas un modèle conversationnel déjà satisfaisant.

@@ -15,7 +15,7 @@ Objectif : apprendre depuis zéro dans PyCharm et entraîner un modèle françai
 | 11 | Dialogues et personnalité | Format utilisateur/assistant, perte sur réponses |
 | 12 | Évaluation conversationnelle | Cohérence, style, pertinence, fluidité et diagnostics |
 | 13 | Chat local | Historique borné en mémoire et échantillonnage |
-| Extension future (hors des 13 leçons) | Intégration Jade | Interface interchangeable, latence et mémoire mesurées |
+| 14–25 | Extension poids ouverts et personnalisation | [Parcours Jade](PARCOURS_JADE_14_25.md) : import, LoRA, mémoire, quantification et interface interchangeable |
 
 Chaque leçon : prérequis, explication intuitive, calcul manuel, script exécutable, exercice, tests et limites. Les premières leçons restent sans dépendances ; PyTorch est introduit explicitement lorsque les calculs deviennent trop coûteux.
 

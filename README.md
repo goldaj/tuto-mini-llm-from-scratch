@@ -1,12 +1,12 @@
 # Mini Language Model, from scratch
 
-Projet pédagogique Python/PyCharm pour construire progressivement un modèle de langage, **sans modèle préentraîné** (sans dépendances pour les leçons 01–04).
+Projet pédagogique Python/PyCharm pour construire progressivement un modèle de langage, **sans modèle préentraîné pour les leçons 01–13**, puis avec une extension facultative de personnalisation de poids ouverts (14–25). Les leçons 01–04 restent sans dépendances.
 
 ## Installation
 [Guide PyCharm et environnement reproductible](docs/INSTALLATION.md). Profil CPU : Python 3.12.10 et `python -m pip install -r requirements-cpu.lock.txt`.
 
 ## Parcours complet
-[Les 13 leçons, exercices et résultats attendus](docs/LEARNING_PATH.md). Commencer ici, puis ouvrir les scripts dans PyCharm.
+[Première partie : les 13 leçons de zéro](docs/LEARNING_PATH.md). Commencer ici, puis ouvrir les scripts dans PyCharm. [Deuxième partie : leçons 14–25 — Jade](docs/PARCOURS_JADE_14_25.md). Chaque partie a sa propre recette.
 
 ## Exécuter dans PyCharm
 
@@ -38,3 +38,6 @@ Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](doc
 
 ## Recette
 `python recette.py --basic` pour 01–04 ; `python recette.py` après installation CPU pour les 13 leçons. [Guide de recette](docs/ACCEPTANCE.md).
+
+## Leçons 14–25 : personnaliser un modèle à poids ouverts
+Installer le profil CPU puis `python -m pip install -r requirements-jade.txt`. Voir le [parcours Jade](docs/PARCOURS_JADE_14_25.md). `python recette_jade.py` vérifie les fixtures hors ligne ; les téléchargements et le modèle réel sont des étapes volontaires.
