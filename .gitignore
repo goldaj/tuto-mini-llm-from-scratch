@@ -18,3 +18,9 @@ modele_softmax.json
 /run01.jsonl
 /run02.jsonl
 /bench.jsonl
+
+# Extension Jade : sorties locales non publiées
+/jade-artifacts/
+/jade-runs/
+*.safetensors
+*.gguf

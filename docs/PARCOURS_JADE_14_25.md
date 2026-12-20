@@ -1,0 +1,11 @@
+# Deuxième partie : du modèle jouet à Jade
+
+Les leçons 01–13 restent le parcours de construction de zéro, autonome. Les leçons 14–25 forment une extension distincte : poids ouverts, architecture compatible, personnalisation, évaluation et déploiement local. Le modèle mini n'est pas écrasé par le modèle importé. Aucun téléchargement massif, GPU loué ou corpus personnel sans décision explicite. Les tests de démonstration ne certifient pas la qualité conversationnelle.
+
+## Leçon 14 — comprendre les modèles préentraînés
+Lancer `python lecon14.py --bits 4`, puis avec `--bits 16`. À l'issue de la leçon 13, nous possédons un modèle initialisé et entraîné nous-mêmes. Un checkpoint tiers est lié à son architecture, à ses dimensions, à son tokenizer et à son vocabulaire : on ne transpose pas ses poids arbitrairement. Un fichier de 1,7 milliard de paramètres à quatre bits représente 0,85 Go bruts ; RAM réelle, cache KV et vitesse restent à mesurer.
+Exercice : calculer la taille brute du modèle 3B en 16 et 4 bits. Comparer les résultats (6 et 1,5 Go).
+Sources : [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B), [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507). Les licences des modèles sélectionnés sont Apache-2.0 ; vérifier celles de chaque artefact importé et les conditions du corpus avant redistribution. Qwen3 sera le premier candidat d'architecture enseignée, non un vainqueur présumé de l'évaluation.
+
+## Progression
+14 catalogue et estimation ; 15 import ; 16 parité d'architecture ; 17 comparaison ; 18 personnalité ; 19 corpus professeur ; 20 LoRA manuel ; 21 affinage PEFT ; 22 évaluation ; 23 mémoire ; 24 compression ; 25 intégration.

@@ -95,3 +95,7 @@ Les huit jalons de développement ont été commités séparément. Les stages 4
 ## 2026-12-20 — dernière passe
 - Utilisateur, verbatim : « parfait ça sera un qualité de proposition de contenu suffisante. Maintenant refait juste une passe d'audit pour être sûr que tout soit nickel »
 - Assistant, résumé reconstruit, non verbatim : dernière revue du tutoriel sans ajouter de leçon ; corrections ciblées, tests et rapport `AUDIT_FINAL_2026-12-20.md`. Conserver la PR #4 en brouillon.
+
+## 2026-12-20 — extension Jade
+Utilisateur, verbatim : « Ok je valide les 25 leçons. Commence à développer les leçons 14 à 25 une à une, en conservant les 13 premières (en adaptant ce qui doit l'être, s'il y a lieu de le faire). Comme avant, pense à tout tester, documenter et push sur git à chaque étape. »
+La deuxième partie adapte un modèle à poids ouverts, sans abandonner la première. Voir PARCOURS_JADE_14_25.md. Pas de fusion automatique, de téléchargement massif ni de dépense GPU implicitement autorisés.
