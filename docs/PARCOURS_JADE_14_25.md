@@ -60,3 +60,5 @@ Exercice : discuter, essayer /reset puis /quit. Avec --jsonl, l'application peut
 
 ## Recette et limites
 `python recette.py` conserve la recette 01–13. Après ajout des dépendances Jade, `python recette_jade.py` couvre les leçons 14–25 avec petits modèles initialisés de zéro, réellement entraînés et testés localement en CPU dans la CI ; pas de téléchargement de poids massifs, d'appel à un professeur distant, de location GPU ni de notes humaines inventées. Les vrais modèles ne sont pas certifiés sur le PC de Jason ; mesurer RAM/latence, effectuer la revue du corpus, valider CUDA/QLoRA si retenu et comparer en aveugle avant de choisir.
+
+Preuves de CI par leçon et consignes de reprise : [VALIDATION_JADE_14_25.md](VALIDATION_JADE_14_25.md).

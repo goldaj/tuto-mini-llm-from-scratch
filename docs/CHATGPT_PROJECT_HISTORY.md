@@ -99,3 +99,5 @@ Les huit jalons de développement ont été commités séparément. Les stages 4
 ## 2026-12-20 — extension Jade
 Utilisateur, verbatim : « Ok je valide les 25 leçons. Commence à développer les leçons 14 à 25 une à une, en conservant les 13 premières (en adaptant ce qui doit l'être, s'il y a lieu de le faire). Comme avant, pense à tout tester, documenter et push sur git à chaque étape. »
 La deuxième partie adapte un modèle à poids ouverts, sans abandonner la première. Voir PARCOURS_JADE_14_25.md. Pas de fusion automatique, de téléchargement massif ni de dépense GPU implicitement autorisés.
+
+Extension 14–25 réalisée en douze commits séparés, avec recettes historiques et Jade validées CPU. Voir VALIDATION_JADE_14_25.md. Pas de téléchargement de plusieurs Go, de GPU loué ni de modification du dépôt de l'application Jade.

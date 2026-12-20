@@ -58,3 +58,5 @@ Le propriétaire a validé le niveau de proposition de contenu des 13 leçons. L
 
 ## Extension Jade (14–25)
 Le propriétaire a validé les 25 leçons. Préserver 01–13 et développer 14–25 en commits séparés, tester et pousser chaque leçon. Lire `docs/PARCOURS_JADE_14_25.md`. Distinguer tests légers et tests à poids réels ; ne jamais versionner poids ou dialogues privés. PR #4 reste brouillon.
+
+Les 12 leçons supplémentaires sont développées et validées sur fixtures CPU. Consulter `docs/VALIDATION_JADE_14_25.md` pour les commits, preuves CI, limites et ordre de reprise ; le vrai modèle et le dépôt applicatif Jade ne sont pas encore validés ou modifiés respectivement.
