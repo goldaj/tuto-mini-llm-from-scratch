@@ -106,3 +106,23 @@ def load_adapted(base,adapter):
         raise ValueError("Adaptateur incompatible ou altéré")
     model,tok=load_local(base)
     return PeftModel.from_pretrained(model,root,is_trainable=False,local_files_only=True).eval(),tok
+
+def merge_export(base,adapter,output):
+    """Fusion en précision non quantifiée avant export GGUF ; coût RAM explicite."""
+    from .artifacts import write_manifest
+    output=Path(output)
+    if output.exists(): raise ValueError("Nouvelle destination requise")
+    source=verify(base)
+    model,tok=load_adapted(base,adapter)
+    merged=model.merge_and_unload()
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        staged=Path(tmp)/"merged"
+        merged.save_pretrained(staged,safe_serialization=True)
+        tok.save_pretrained(staged)
+        derivation={"base_manifest_sha256":sha256(Path(base)/MANIFEST),
+                    "adapter_manifest_sha256":sha256(Path(adapter)/ADAPTER_MANIFEST)}
+        (staged/"derivation.json").write_text(json.dumps(derivation,indent=2),encoding="utf-8")
+        manifest=write_manifest(staged,"local-merge:"+source["repo"],source["revision"],source["license"])
+        if output.exists(): raise ValueError("Nouvelle destination requise")
+        staged.rename(output)
+    return manifest
