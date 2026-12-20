@@ -2,6 +2,9 @@
 
 Projet pédagogique Python/PyCharm pour construire progressivement un modèle de langage, **sans modèle préentraîné pour les leçons 01–13**, puis avec une extension facultative de personnalisation de poids ouverts (14–25). Les leçons 01–04 restent sans dépendances.
 
+## Reprendre le projet
+[Passation et état courant pour le prochain agent](docs/PASSATION_MAIN.md) · [Instructions AGENTS.md](AGENTS.md) · [Résultats de validation 14–25](docs/VALIDATION_JADE_14_25.md).
+
 ## Installation
 [Guide PyCharm et environnement reproductible](docs/INSTALLATION.md). Profil CPU : Python 3.12.10 et `python -m pip install -r requirements-cpu.lock.txt`.
 

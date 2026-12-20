@@ -22,3 +22,6 @@
 - Installer le profil CPU puis les dépendances Jade ; le lock CPU historique ne change pas. Les dépendances Jade directes sont fixées mais leurs transitives ne sont pas un lock complet.
 - Premier essai réel volontaire : mesurer matériel, choisir les candidats, télécharger des poids réels via 15, comparer les modèles, personnaliser d'abord avec le profil système. N'affiner que si le protocole et le matériel le justifient.
 - Les tests des leçons 14–25 ont réellement utilisé une fixture Qwen3 miniature initialisée de zéro, pas les poids publics des grands modèles. Le téléchargement réel, la conversion GGUF avec les binaires externes, CUDA/QLoRA, les performances du PC et la notation humaine restent à effectuer. Le corpus professeur doit être relu ; aucune conversation privée versionnée. La leçon 25 fournit l'interface d'intégration, pas une modification du dépôt applicatif Jade. Ne pas fusionner automatiquement.
+
+## Intégration autorisée (2026-12-20)
+Les six workflows push/PR du commit `a304b33adf7acdb1285876d078beedb1f5751594` sont verts. L’autorisation explicite de fusion de la PR #4 est consignée dans [l’historique](CHATGPT_PROJECT_HISTORY.md) ; elle ne vaut pas pour les futures PR. Voir la [passation courante](PASSATION_MAIN.md) pour les vérifications sur main et les suites.

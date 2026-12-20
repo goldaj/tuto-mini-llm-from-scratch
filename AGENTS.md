@@ -1,5 +1,9 @@
 # AGENTS.md — Mini LLM from Scratch
 
+## État courant — intégration des 25 leçons (2026-12-20)
+
+**Commencer par [la passation](docs/PASSATION_MAIN.md)**. Les deux parcours (01–13 et 14–25) sont développés et validés sur CPU ; le propriétaire a explicitement autorisé la fusion de la PR #4 sur `main`. Pour toute nouvelle intervention, partir de `main` après vérification de la fusion et de sa CI. Les mentions historiques de branches empilées, de brouillon ou de jalons en attente plus bas ne décrivent pas l’état courant. Toute nouvelle fusion nécessite une autorisation distincte.
+
 ## Avant de travailler
 1. Lire `README.md` et les documents techniques pertinents, puis **`docs/CHATGPT_PROJECT_HISTORY.md`** pour les demandes, décisions et lacunes du contexte.
 2. POC pédagogique de modèle de langage construit de zéro : leçon 01 bigramme de caractères, corpus français, transitions statistiques, génération et export JSON.

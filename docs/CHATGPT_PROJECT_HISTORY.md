@@ -101,3 +101,7 @@ Utilisateur, verbatim : « Ok je valide les 25 leçons. Commence à développer 
 La deuxième partie adapte un modèle à poids ouverts, sans abandonner la première. Voir PARCOURS_JADE_14_25.md. Pas de fusion automatique, de téléchargement massif ni de dépense GPU implicitement autorisés.
 
 Extension 14–25 réalisée en douze commits séparés, avec recettes historiques et Jade validées CPU. Voir VALIDATION_JADE_14_25.md. Pas de téléchargement de plusieurs Go, de GPU loué ni de modification du dépôt de l'application Jade.
+
+## 2026-12-20 — autorisation d’intégration sur main
+Utilisateur, verbatim : « tu peux envoyer tout ça sur la branche principale. Et documente tout proprement pour le prochain agent »
+Cette autorisation concerne la PR #4 et les 25 leçons déjà réalisées. Elle remplace la consigne historique de maintien en brouillon pour cette seule PR. La passation de référence est désormais [PASSATION_MAIN.md](PASSATION_MAIN.md). Vérifier sur GitHub la fusion effective, son SHA et les contrôles du dernier commit sur main ; les prochaines PR restent soumises à autorisation.
