@@ -24,3 +24,7 @@ Référence : [Qwen3 dans Transformers 4.53.3](https://huggingface.co/docs/trans
 ## Leçon 17 — comparer plutôt que supposer
 `python lecon17.py examples/evaluation_scenarios.jsonl qwen=jade-artifacts/qwen17 smol=jade-artifacts/smol3 --output jade-runs/comparaison.jsonl` (créer jade-runs, télécharger les deux candidats via 15). Le backend HF charge exclusivement les fichiers locaux vérifiés. Un candidat est traité après l'autre pour limiter la RAM ; génération gloutonne, mode non-raisonnement demandé et budget de tokens commun. Pas de décision sur des diagnostics automatiques : les réponses mélangées restent à noter.
 Exercice : noter à l'aveugle puis utiliser `python score_evaluation.py jade-runs/comparaison.jsonl jade-runs/comparaison.jsonl.key.json` ; comparer selon pertinence, style, fluidité et cohérence. Le mode glouton est un protocole de comparaison, pas le seul mode de conversation.
+
+## Leçon 18 — personnalité explicite
+`python lecon18.py --message "Bonjour Jade !"` affiche les messages système et utilisateur. Le profil de démonstration `examples/jade_personality.json` est une proposition modifiable, pas une transcription privée ni une validation du style final.
+Exercice : créer une copie du profil, changer uniquement le niveau de concision, puis comparer les messages. Si un modèle est disponible, `python lecon18.py --model jade-artifacts/qwen17 --message "J'ai envie de discuter"`. Comparer au même modèle sans persona (17). Ne pas entraîner tant que les instructions suffisent. Les poids restent inchangés.
