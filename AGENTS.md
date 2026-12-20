@@ -1,5 +1,9 @@
 # AGENTS.md — Mini LLM from Scratch
 
+## État courant — intégration des 25 leçons (2026-12-20)
+
+**Commencer par [la passation](docs/PASSATION_MAIN.md)**. Les deux parcours (01–13 et 14–25) sont développés et validés sur CPU ; le propriétaire a explicitement autorisé la fusion de la PR #4 sur `main`. Pour toute nouvelle intervention, partir de `main` après vérification de la fusion et de sa CI. Les mentions historiques de branches empilées, de brouillon ou de jalons en attente plus bas ne décrivent pas l’état courant. Toute nouvelle fusion nécessite une autorisation distincte.
+
 ## Avant de travailler
 1. Lire `README.md` et les documents techniques pertinents, puis **`docs/CHATGPT_PROJECT_HISTORY.md`** pour les demandes, décisions et lacunes du contexte.
 2. POC pédagogique de modèle de langage construit de zéro : leçon 01 bigramme de caractères, corpus français, transitions statistiques, génération et export JSON.
@@ -41,3 +45,22 @@ Lorsque le référentiel privé du propriétaire est accessible via un accès au
 
 Utiliser research-protocol, benchmarking et statistical-analysis pour les futures campagnes autorisées ; conserver les séparations de corpus, témoins et objectifs pédagogiques.
 Les règles scientifiques locales priment ; signaler tout accès indisponible au référentiel privé. Cette intégration documentaire n'autorise aucune nouvelle expérience.
+
+## Objectif conversationnel (2026-12-19)
+Lire `docs/ROADMAP_JADE.md` et `docs/LECON04.md`. Conserver les étapes débutant PyCharm et les poids initialisés de zéro. Leçon 04 : attention causale démonstrative, sans entraînement ; tests dans `tests/test_lecon04.py`. Ne pas promettre une qualité conversationnelle avant évaluation. Ne pas publier de dialogues privés.
+
+## Reprise du plan de finalisation
+Le propriétaire a validé l'étape 3 et autorisé les étapes 4 à 11 en chaîne, une à une, sans approbation intermédiaire. Lire `docs/FINALIZATION_PLAN.md` et les preuves de validation ; tester, corriger, documenter et pousser chaque étape sur la PR #4. Ne pas fusionner automatiquement. GPU et qualité conversationnelle doivent rester explicitement non validés tant que les preuves manquent.
+
+**État de reprise :** les 11 étapes de développement sont traitées et la recette CPU consolidée est verte (run 50546742733, commit 38f2ce4cf5f80bd004f6e24454ce445c85305a2f). Pour un prochain agent : partir de FINALIZATION_PLAN.md et ACCEPTANCE.md, ne pas refaire les jalons déjà validés ; avant une vraie campagne Jade, définir un corpus licite et indépendant, évaluer les sorties avec une grille humaine et tester CUDA/BF16 sur matériel cible. La PR reste en brouillon.
+
+## Audit transversal du tutoriel (2026-12-19)
+Lire `docs/AUDIT_TUTORIEL_2026-12-19.md` pour les défauts, corrections, changements de compatibilité et contrôles. Les nouvelles clés d'évaluation contiennent une empreinte par réponse ; les scénarios multitours sont explicitement encodés. Les anciens checkpoints RAM peuvent nécessiter un nouveau préentraînement pour la reprise. Vérifier la CI du dernier commit, jamais seulement les anciens runs.
+
+## Dernière passe de contrôle (2026-12-20)
+Le propriétaire a validé le niveau de proposition de contenu des 13 leçons. Lire `docs/AUDIT_FINAL_2026-12-20.md` et les preuves CI de la PR #4. Préserver la progression, les données synthétiques, les protections de fichiers et les tests de reprise CPU RAM/disque. Les nouvelles fonctionnalités de Jade sont hors du périmètre de cet audit.
+
+## Extension Jade (14–25)
+Le propriétaire a validé les 25 leçons. Préserver 01–13 et développer 14–25 en commits séparés, tester et pousser chaque leçon. Lire `docs/PARCOURS_JADE_14_25.md`. Distinguer tests légers et tests à poids réels ; ne jamais versionner poids ou dialogues privés. PR #4 reste brouillon.
+
+Les 12 leçons supplémentaires sont développées et validées sur fixtures CPU. Consulter `docs/VALIDATION_JADE_14_25.md` pour les commits, preuves CI, limites et ordre de reprise ; le vrai modèle et le dépôt applicatif Jade ne sont pas encore validés ou modifiés respectivement.

@@ -12,12 +12,14 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from lecon02 import split_corpus
+from lecon02 import split_corpus, softmax, negative_log_likelihood
 
 BOS, EOS = "<BOS>", "<EOS>"
 
 
 def examples_for_lines(lines: list[str], index: dict[str, int], context: int):
+    if not 1 <= context <= 5:
+        raise ValueError("Contexte de 1 à 5 requis")
     examples = []
     attempted = 0
     for line in lines:
@@ -53,7 +55,7 @@ class CharMLP:
                    matrix(context * dim, hidden), [0.0] * hidden,
                    matrix(hidden, len(vocab)), [0.0] * len(vocab))
 
-    def forward(self, sequence: tuple[int, ...]):
+    def _forward_logits(self, sequence: tuple[int, ...]):
         if len(sequence) != self.context or any(not 0 <= token < len(self.vocab) for token in sequence):
             raise ValueError("Invalid context window")
         x = [value for token in sequence for value in self.embedding[token]]
@@ -61,16 +63,21 @@ class CharMLP:
                          for i in range(len(x)))) for j in range(self.hidden)]
         logits = [self.b2[k] + sum(hidden_values[j] * self.w2[j][k]
                   for j in range(self.hidden)) for k in range(len(self.vocab))]
-        peak = max(logits)
-        exp_values = [math.exp(v - peak) for v in logits]
-        total = sum(exp_values)
-        return x, hidden_values, [v / total for v in exp_values]
+        return x, hidden_values, logits
+
+    def forward(self, sequence: tuple[int, ...]):
+        x, hidden_values, logits = self._forward_logits(sequence)
+        return x, hidden_values, softmax(logits)
 
     def loss(self, sequence: tuple[int, ...], target: int) -> float:
-        return -math.log(max(1e-300, self.forward(sequence)[2][target]))
+        if not 0 <= target < len(self.vocab):
+            raise ValueError("Cible hors vocabulaire")
+        return negative_log_likelihood(self._forward_logits(sequence)[2], target)
 
     def gradients(self, sequence: tuple[int, ...], target: int):
         """Exact chain rule: dL/dlogits = softmax - one_hot(target)."""
+        if not 0 <= target < len(self.vocab):
+            raise ValueError("Cible hors vocabulaire")
         x, h, prob = self.forward(sequence)
         delta_out = prob.copy()
         delta_out[target] -= 1.0
@@ -138,11 +145,11 @@ def generate(model: CharMLP, length: int, seed: int) -> str:
     if not 0 <= length <= 10000:
         raise ValueError("Invalid generation length")
     rnd = random.Random(seed)
-    context = [0] * model.context  # BOS index 0, reserved by experiment()
+    context = [model.vocab.index(BOS)] * model.context  # BOS index 0, reserved by experiment()
     output = []
     for _ in range(length):
         probabilities = model.forward(tuple(context))[2]
-        probabilities[0] = 0.0  # Never generate BOS (context-only marker).
+        probabilities[model.vocab.index(BOS)] = 0.0  # Never generate BOS (context-only marker).
         selected = rnd.choices(range(len(model.vocab)), weights=probabilities, k=1)[0]
         if model.vocab[selected] == EOS:
             break
@@ -208,6 +215,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not 0 <= args.length <= 10000:
         parser.error("length must be in [0, 10000]")
+    if args.output.resolve() == args.corpus.resolve() or (args.output.exists() and args.output.samefile(args.corpus)):
+        parser.error("Le fichier de sortie doit différer du corpus")
     report, model = experiment(args.corpus.read_text(encoding="utf-8"), context=args.context,
                                dim=args.dim, hidden=args.hidden, epochs=args.epochs,
                                learning_rate=args.learning_rate, seed=args.seed, length=args.length)

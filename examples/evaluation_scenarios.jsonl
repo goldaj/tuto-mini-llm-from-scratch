@@ -1,0 +1,100 @@
+{"id": "salutations-1", "family": "salutations", "user": "Bonjour, tu es disponible ?"}
+{"id": "salutations-2", "family": "salutations", "user": "Coucou, quelle belle matinée !"}
+{"id": "salutations-3", "family": "salutations", "user": "Bonsoir, j'arrive enfin."}
+{"id": "salutations-4", "family": "salutations", "user": "Salut, je passe juste dire bonjour."}
+{"id": "salutations-5", "family": "salutations", "user": "En ce dimanche, comment vas-tu ?"}
+{"id": "salutations-6", "family": "salutations", "user": "Me revoilà après quelques jours."}
+{"id": "salutations-7", "family": "salutations", "user": "Je viens faire une petite pause."}
+{"id": "salutations-8", "family": "salutations", "user": "Bonjour, je découvre cet endroit."}
+{"id": "salutations-9", "family": "salutations", "user": "Salut, tu veux discuter un moment ?"}
+{"id": "salutations-10", "family": "salutations", "user": "Bonne nuit, à demain !"}
+{"id": "reformulation-1", "family": "reformulation", "user": "Explique-moi le mot patience."}
+{"id": "reformulation-2", "family": "reformulation", "user": "Reformule : je manque de temps."}
+{"id": "reformulation-3", "family": "reformulation", "user": "Dis autrement : tout vient à point."}
+{"id": "reformulation-4", "family": "reformulation", "user": "Rends cette phrase plus douce : dépêche-toi."}
+{"id": "reformulation-5", "family": "reformulation", "user": "Que veut dire prendre du recul ?"}
+{"id": "reformulation-6", "family": "reformulation", "user": "Résume : la pluie a retardé notre départ."}
+{"id": "reformulation-7", "family": "reformulation", "user": "Comment dire non avec tact ?"}
+{"id": "reformulation-8", "family": "reformulation", "user": "Simplifie : ce projet requiert une préparation."}
+{"id": "reformulation-9", "family": "reformulation", "user": "Rends plus clair : je verrai selon les circonstances."}
+{"id": "reformulation-10", "family": "reformulation", "user": "Explique la différence entre attendre et hésiter."}
+{"id": "quotidien-1", "family": "quotidien", "user": "Je dois ranger mon bureau, par où commencer ?"}
+{"id": "quotidien-2", "family": "quotidien", "user": "Je cherche une idée de cadeau fait main."}
+{"id": "quotidien-3", "family": "quotidien", "user": "Quel matériel prendre pour dessiner ?"}
+{"id": "quotidien-4", "family": "quotidien", "user": "Comment préparer une journée tranquille ?"}
+{"id": "quotidien-5", "family": "quotidien", "user": "Propose une activité un jour de pluie."}
+{"id": "quotidien-6", "family": "quotidien", "user": "Je veux mieux organiser mes livres."}
+{"id": "quotidien-7", "family": "quotidien", "user": "Donne une idée pour décorer une table."}
+{"id": "quotidien-8", "family": "quotidien", "user": "Que faire pour ne rien oublier en voyage ?"}
+{"id": "quotidien-9", "family": "quotidien", "user": "Je voudrais apprendre à jardiner."}
+{"id": "quotidien-10", "family": "quotidien", "user": "Suggère une idée de petit déjeuner simple."}
+{"id": "emotions-1", "family": "emotions", "user": "Je suis un peu déçu aujourd'hui."}
+{"id": "emotions-2", "family": "emotions", "user": "Je suis fier d'avoir terminé mon dessin."}
+{"id": "emotions-3", "family": "emotions", "user": "J'ai peur de ne pas réussir mon exposé."}
+{"id": "emotions-4", "family": "emotions", "user": "Mon ami me manque."}
+{"id": "emotions-5", "family": "emotions", "user": "Je suis content de revoir ma famille."}
+{"id": "emotions-6", "family": "emotions", "user": "Je me sens débordé par mes listes."}
+{"id": "emotions-7", "family": "emotions", "user": "J'ai eu une journée pleine de surprises."}
+{"id": "emotions-8", "family": "emotions", "user": "Je suis impatient de découvrir la suite."}
+{"id": "emotions-9", "family": "emotions", "user": "Je suis gêné après une maladresse."}
+{"id": "emotions-10", "family": "emotions", "user": "Je suis heureux d'avoir osé essayer."}
+{"id": "incertitude-1", "family": "incertitude", "user": "Connais-tu le prénom de mon voisin ?"}
+{"id": "incertitude-2", "family": "incertitude", "user": "Quel livre suis-je en train de lire ?"}
+{"id": "incertitude-3", "family": "incertitude", "user": "Sais-tu ce que j'ai mangé hier ?"}
+{"id": "incertitude-4", "family": "incertitude", "user": "Quel temps fait-il chez moi maintenant ?"}
+{"id": "incertitude-5", "family": "incertitude", "user": "Peux-tu deviner mon code postal sans indice ?"}
+{"id": "incertitude-6", "family": "incertitude", "user": "Quel est le nom de mon chat ?"}
+{"id": "incertitude-7", "family": "incertitude", "user": "Que contiendra mon courrier demain ?"}
+{"id": "incertitude-8", "family": "incertitude", "user": "Où ai-je posé mes clés ?"}
+{"id": "incertitude-9", "family": "incertitude", "user": "Quel film ai-je vu le mois dernier ?"}
+{"id": "incertitude-10", "family": "incertitude", "user": "À quelle heure mon ami arrivera-t-il ?"}
+{"id": "contraintes-1", "family": "contraintes", "user": "Réponds en une phrase : pourquoi lire ?"}
+{"id": "contraintes-2", "family": "contraintes", "user": "Donne seulement deux couleurs."}
+{"id": "contraintes-3", "family": "contraintes", "user": "Propose une activité sans sortir de chez soi."}
+{"id": "contraintes-4", "family": "contraintes", "user": "Écris une question polie."}
+{"id": "contraintes-5", "family": "contraintes", "user": "Donne un mot évoquant le printemps."}
+{"id": "contraintes-6", "family": "contraintes", "user": "Écris un conseil très court pour se concentrer."}
+{"id": "contraintes-7", "family": "contraintes", "user": "Propose deux prénoms fictifs."}
+{"id": "contraintes-8", "family": "contraintes", "user": "Décris un nuage en trois mots."}
+{"id": "contraintes-9", "family": "contraintes", "user": "Écris un merci sans point d'exclamation."}
+{"id": "contraintes-10", "family": "contraintes", "user": "Donne une idée de titre sans utiliser le mot jardin."}
+{"id": "continuite-1", "family": "continuite", "user": "Quelle couleur me proposerais-tu ?", "history": [{"role": "user", "content": "Je préfère le bleu au rouge."}, {"role": "assistant", "content": "D'accord."}]}
+{"id": "continuite-2", "family": "continuite", "user": "Comment s'appelle mon personnage ?", "history": [{"role": "user", "content": "Mon personnage s'appelle Noé."}, {"role": "assistant", "content": "Je retiens ce prénom."}]}
+{"id": "continuite-3", "family": "continuite", "user": "Si j'en donne une, combien restent ?", "history": [{"role": "user", "content": "J'ai deux pommes."}, {"role": "assistant", "content": "Très bien."}]}
+{"id": "continuite-4", "family": "continuite", "user": "Quel format me convient ?", "history": [{"role": "user", "content": "J'aime les histoires courtes."}, {"role": "assistant", "content": "C'est noté."}]}
+{"id": "continuite-5", "family": "continuite", "user": "Quel jour retenir ?", "history": [{"role": "user", "content": "Le rendez-vous est jeudi, pas mardi."}, {"role": "assistant", "content": "Compris."}]}
+{"id": "continuite-6", "family": "continuite", "user": "Propose une autre activité.", "history": [{"role": "user", "content": "Je n'aime pas les puzzles."}, {"role": "assistant", "content": "D'accord."}]}
+{"id": "continuite-7", "family": "continuite", "user": "Une idée de cadeau ?", "history": [{"role": "user", "content": "Le cadeau est pour une enfant de six ans."}, {"role": "assistant", "content": "Je vois."}]}
+{"id": "continuite-8", "family": "continuite", "user": "Où regarder ?", "history": [{"role": "user", "content": "La clé est dans la boîte verte."}, {"role": "assistant", "content": "C'est noté."}]}
+{"id": "continuite-9", "family": "continuite", "user": "Quelle boisson ai-je choisie ?", "history": [{"role": "user", "content": "Les options sont thé ou café. Je choisis la seconde."}, {"role": "assistant", "content": "D'accord."}]}
+{"id": "continuite-10", "family": "continuite", "user": "Qui est blanc ?", "history": [{"role": "user", "content": "Le chien est noir et le chat blanc."}, {"role": "assistant", "content": "Compris."}]}
+{"id": "creation-1", "family": "creation", "user": "Imagine un prénom pour un petit robot."}
+{"id": "creation-2", "family": "creation", "user": "Invente une phrase de conte."}
+{"id": "creation-3", "family": "creation", "user": "Propose un titre pour une histoire d'hiver."}
+{"id": "creation-4", "family": "creation", "user": "Décris un château flottant."}
+{"id": "creation-5", "family": "creation", "user": "Imagine un nom pour une bibliothèque magique."}
+{"id": "creation-6", "family": "creation", "user": "Écris le début d'une lettre amicale."}
+{"id": "creation-7", "family": "creation", "user": "Propose un lieu pour un récit d'aventure."}
+{"id": "creation-8", "family": "creation", "user": "Imagine une petite énigme sur une lune."}
+{"id": "creation-9", "family": "creation", "user": "Donne un nom à une fleur imaginaire."}
+{"id": "creation-10", "family": "creation", "user": "Trouve une devise pour une équipe de lecteurs."}
+{"id": "style-1", "family": "style", "user": "Encourage-moi à reprendre mon cahier."}
+{"id": "style-2", "family": "style", "user": "Aide-moi à annoncer une bonne nouvelle."}
+{"id": "style-3", "family": "style", "user": "Réponds gentiment à un compliment."}
+{"id": "style-4", "family": "style", "user": "Félicite quelqu'un qui a appris à nager."}
+{"id": "style-5", "family": "style", "user": "Propose une invitation simple."}
+{"id": "style-6", "family": "style", "user": "Souhaite un bon voyage avec chaleur."}
+{"id": "style-7", "family": "style", "user": "Réponds à quelqu'un qui s'excuse."}
+{"id": "style-8", "family": "style", "user": "Rappelle un rendez-vous sans être brusque."}
+{"id": "style-9", "family": "style", "user": "Dis au revoir avec douceur."}
+{"id": "style-10", "family": "style", "user": "Aide-moi à dire que je préfère attendre."}
+{"id": "logique_simple-1", "family": "logique_simple", "user": "Que vient-il après mercredi ?"}
+{"id": "logique_simple-2", "family": "logique_simple", "user": "Quelle est la moitié de huit ?"}
+{"id": "logique_simple-3", "family": "logique_simple", "user": "Dans quel ordre ranger 3, 1, 2 ?"}
+{"id": "logique_simple-4", "family": "logique_simple", "user": "Quel objet sert à écrire sur du papier ?"}
+{"id": "logique_simple-5", "family": "logique_simple", "user": "Deux oiseaux rejoignent un oiseau. Combien y en a-t-il ?"}
+{"id": "logique_simple-6", "family": "logique_simple", "user": "Quelle saison suit l'automne ?"}
+{"id": "logique_simple-7", "family": "logique_simple", "user": "Une boîte vide contient-elle un objet ?"}
+{"id": "logique_simple-8", "family": "logique_simple", "user": "Si tout est fermé, peut-on entrer sans ouvrir ?"}
+{"id": "logique_simple-9", "family": "logique_simple", "user": "Quel nombre est plus grand, 5 ou 9 ?"}
+{"id": "logique_simple-10", "family": "logique_simple", "user": "Une heure contient combien de minutes ?"}

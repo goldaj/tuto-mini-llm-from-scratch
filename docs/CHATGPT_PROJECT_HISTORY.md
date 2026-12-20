@@ -44,3 +44,64 @@ Assistant (résumé non verbatim) : progression des dépôts GitHub immédiateme
 - Implémentation sur `feat/lesson03-context-embeddings-20261029` : `lecon03.py` (MLP d'embeddings, contexte causal 3, tanh, descente de gradient), 5 tests scientifiques et fonctionnels, CI étendue, documentation pédagogique.
 - Validation **non encore certifiée** : les tests sont présents mais l'exécution de la suite complète et les métriques réelles de la leçon 03 doivent être contrôlées via GitHub Actions ou Python/PyCharm. Aucun nombre de performance n'a été établi comme résultat de cette intervention. Corpus jouet très court, aucun résultat généralisable.
 - Codex doit reprendre l'analyse de robustesse multi-seeds et la leçon 04 sans transformer les résultats jouets en revendications de performance d'un LLM. Aucun modèle préentraîné et aucun corpus personnel ajouté.
+
+## 2026-12-19 — Nouvelle cible pédagogique (18:41 Europe/Paris)
+Utilisateur (résumé non verbatim) : poursuivre le tutoriel depuis son niveau débutant jusqu'à un modèle autonome capable de répondre dans le style de Jade, sans viser ses capacités d'analyse.
+Assistant (résumé non verbatim) : branche `chatgpt/lesson04-jade-roadmap` depuis main, leçon 04 attention causale, cinq tests, documentation et parcours en 14 leçons. Tests non exécutés lors de cette intervention ; aucune fusion automatique. Aucun corpus privé publié.
+
+## 2026-12-19 — suite des leçons
+Utilisateur (résumé non verbatim) : avancer jusqu'à la leçon 13 et rechercher un résultat satisfaisant. Assistant : scripts 05–13, guide pratique, corpus jouet, dialogues et tests ajoutés à la PR #4. PyTorch introduit dès 05. Exécution et qualité restent à valider.
+
+## Audit complémentaire — 2026-12-19
+Utilisateur : poursuivre sans validation intermédiaire. Assistant : multi-head SDPA, contrôles de configuration, tokens de rôle et de fin, échantillonnage pondéré, sauvegarde atomique et corrections du chat. Tests et CI non vérifiés.
+
+## Suite audit — 2026-12-19
+Ajout de la reprise du préentraînement avec états RNG/optimiseur, empreinte et manifeste du corpus ; distinction des checkpoints d’affinage, historique des tokens générés sans réencodage, CI Windows/Linux avec reprise et chat. Exécution non confirmée.
+
+## Audit complémentaire des bases
+Leçons 02–03 : séparation sans doublons normalisés, ratio borné, gradient global exact, validation des cibles et BOS explicite. Empreinte du corpus calculée par blocs. Tests non confirmés.
+
+## Validation CI
+Run 50520952911 : Linux succès complet ; Windows échec uniquement au chat (UnicodeEncodeError cp1252). Correction : mode UTF-8 CI et gestion des caractères non représentables dans stdout. Version directe PyTorch fixée à 2.6.0 pour reproductibilité ; dépendances transitives non verrouillées. Nouvelle CI à vérifier.
+
+## Cache KV
+Implémentation par couche, génération incrémentale, reconstruction après saturation du contexte absolu, test de parité des logits. Documentation ajoutée. Pas de benchmark ni de validation CI de cette révision.
+
+## Stockage tokenisé
+Ajout de token_store.py, tests de frontières et option --token-store pour les lots sur disque. Préparation BPE toujours en mémoire ; exécution CI non confirmée.
+
+## Régression leçon 01
+CI 50521674386 : deux tests historiques lisaient directement transitions avant son initialisation différée. Correction des tests pour utiliser obtenir_transitions(). Ajout du smoke stockage disque et désactivation du fail-fast entre OS. Nouvelle CI à vérifier.
+
+## Étape 3 — environnement reproductible
+Étape 2 validée par le propriétaire. Profil CPU verrouillé, Python 3.12.10, venv vierge, pip check, guide PyCharm. CI 50523518789 : échec de setup-python sur Ubuntu 26.04 ; runners fixés à Ubuntu 24.04 et Windows 2025. Vérifier la CI du commit b4799c5e748feea77f9eb36d6f67ac9f978380cb ou d'une révision ultérieure. Le propriétaire demande de pousser et documenter toutes les modifications. Ne pas passer à l'étape 4 sans validation explicite.
+
+## Étape 3 — validation technique (2026-12-19)
+Utilisateur (verbatim) : « reprends et continue » ; demande précédente de pousser proprement et documenter pour le prochain agent.
+Assistant (résumé non verbatim) : CI https://github.com/goldaj/tuto-mini-llm-from-scratch/actions/runs/50525193924 (révision 7cc3cf8f55c7b271a4a2275ad258e87ac4aa81d1) : succès sur Ubuntu 24.04 et Windows Server 2025, Python 3.12.10, installation neuve des dix paquets verrouillés, pip check sans conflit, compilation des 13 leçons, 32/32 tests sur chaque OS, préentraînement, reprise, stockage disque, affinage, évaluation et chat réussis.
+Étape 3 soumise à validation du propriétaire ; prochaine étape corpus massifs, uniquement après accord. Voir FINALIZATION_PLAN.md pour les limites et la reprise.
+
+## 2026-12-19 — finalisation complète
+Utilisateur (verbatim) : « Ok vas-y, commence maintenant et ne t'arrête pas avant d'avoir terminé les 11 étapes. Pense bien à tester, documenter et push à chaque étape. »
+Étapes 4 à 11 autorisées, chacune avec tests, documentation et commit. Étape 4 : nouveau mode de corpus disque borné (voir FINALIZATION_PLAN.md).
+
+### Preuves de finalisation et passation
+Les huit jalons de développement ont été commités séparément. Les stages 4–8 ont chacun une CI verte Windows/Linux. Le .gitignore excluait le corpus de scénarios des stages 9–11 : correction dédiée, CI consolidée 50546742733 verte sur les deux OS, révision 38f2ce4cf5f80bd004f6e24454ce445c85305a2f, 48 tests/OS et 13 leçons exécutées. L'utilisateur a demandé de ne pas s'arrêter entre les étapes. Voir les liens de preuve dans FINALIZATION_PLAN.md, les guides LEARNING_PATH.md et ACCEPTANCE.md. Les limites GPU et qualité humaine restent ouvertes. Pas de fusion automatique.
+
+## 2026-12-19 — audit transversal
+- Utilisateur, verbatim : « Fait un audit de tout le tuto, liste moi ce qui doit être corrigé. Puis corrige directement »
+- Assistant, résumé reconstruit, non verbatim : audit des treize leçons, correction directe des défauts de calcul, données, évaluation, checkpoints, apprentissage et documentation sur la PR #4 ; rapport `AUDIT_TUTORIEL_2026-12-19.md`. Aucun entraînement de qualité ni fusion autorisés.
+
+## 2026-12-20 — dernière passe
+- Utilisateur, verbatim : « parfait ça sera un qualité de proposition de contenu suffisante. Maintenant refait juste une passe d'audit pour être sûr que tout soit nickel »
+- Assistant, résumé reconstruit, non verbatim : dernière revue du tutoriel sans ajouter de leçon ; corrections ciblées, tests et rapport `AUDIT_FINAL_2026-12-20.md`. Conserver la PR #4 en brouillon.
+
+## 2026-12-20 — extension Jade
+Utilisateur, verbatim : « Ok je valide les 25 leçons. Commence à développer les leçons 14 à 25 une à une, en conservant les 13 premières (en adaptant ce qui doit l'être, s'il y a lieu de le faire). Comme avant, pense à tout tester, documenter et push sur git à chaque étape. »
+La deuxième partie adapte un modèle à poids ouverts, sans abandonner la première. Voir PARCOURS_JADE_14_25.md. Pas de fusion automatique, de téléchargement massif ni de dépense GPU implicitement autorisés.
+
+Extension 14–25 réalisée en douze commits séparés, avec recettes historiques et Jade validées CPU. Voir VALIDATION_JADE_14_25.md. Pas de téléchargement de plusieurs Go, de GPU loué ni de modification du dépôt de l'application Jade.
+
+## 2026-12-20 — autorisation d’intégration sur main
+Utilisateur, verbatim : « tu peux envoyer tout ça sur la branche principale. Et documente tout proprement pour le prochain agent »
+Cette autorisation concerne la PR #4 et les 25 leçons déjà réalisées. Elle remplace la consigne historique de maintien en brouillon pour cette seule PR. La passation de référence est désormais [PASSATION_MAIN.md](PASSATION_MAIN.md). Vérifier sur GitHub la fusion effective, son SHA et les contrôles du dernier commit sur main ; les prochaines PR restent soumises à autorisation.

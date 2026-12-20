@@ -10,17 +10,21 @@ import argparse
 import json
 import math
 import random
+import unicodedata
 from pathlib import Path
 
 
 def split_corpus(text: str, validation_ratio: float = 0.2, seed: int = 7):
     """Découpe par lignes avant de construire les paires pour limiter la fuite."""
-    lines = [line.rstrip("\r") for line in text.lower().splitlines() if len(line.strip()) >= 2]
+    if not 0 < validation_ratio < 1:
+        raise ValueError("Ratio de validation entre 0 et 1 requis")
+    lines = [" ".join(unicodedata.normalize("NFC", line).lower().split()) for line in text.splitlines()]
+    lines = list(dict.fromkeys(line for line in lines if len(line) >= 2))
     if len(lines) < 5:
         raise ValueError("Le corpus doit avoir au moins cinq lignes de deux caractères")
     indices = list(range(len(lines)))
     random.Random(seed).shuffle(indices)
-    valid_count = max(1, round(len(lines) * validation_ratio))
+    valid_count = min(len(lines)-1, max(1, round(len(lines) * validation_ratio)))
     valid = set(indices[:valid_count])
     train_lines = [line for i, line in enumerate(lines) if i not in valid]
     val_lines = [line for i, line in enumerate(lines) if i in valid]
@@ -32,10 +36,20 @@ def pairs(lines: list[str], index: dict[str, int]):
 
 
 def softmax(logits: list[float]) -> list[float]:
+    if not logits or not all(math.isfinite(x) for x in logits):
+        raise ValueError("Logits finis et non vides requis")
     peak = max(logits)
     weights = [math.exp(logit - peak) for logit in logits]
     total = sum(weights)
     return [w / total for w in weights]
+
+
+def negative_log_likelihood(logits, target):
+    """Calcul stable directement depuis les logits, sans écrêter la perte."""
+    if not logits or not all(math.isfinite(x) for x in logits) or not 0 <= target < len(logits):
+        raise ValueError("Logits ou cible invalides")
+    peak = max(logits)
+    return (peak - logits[target]) + math.log(sum(math.exp(x - peak) for x in logits))
 
 
 def cross_entropy(matrix: list[list[float]], examples: list[tuple[int, int]]) -> float:
@@ -43,21 +57,24 @@ def cross_entropy(matrix: list[list[float]], examples: list[tuple[int, int]]) ->
         raise ValueError("No character pairs to evaluate")
     loss = 0.0
     for before, after in examples:
-        probabilities = softmax(matrix[before])
-        loss -= math.log(max(1e-15, probabilities[after]))
+        if not 0 <= before < len(matrix):
+            raise ValueError("Contexte hors vocabulaire")
+        loss += negative_log_likelihood(matrix[before], after)
     return loss / len(examples)
 
 
 def train(examples: list[tuple[int, int]], vocabulary_size: int, epochs: int = 200,
           learning_rate: float = 2.0, seed: int = 7):
     """Full-batch optimization of a trainable logit matrix (one-hot linear layer)."""
-    if vocabulary_size < 2 or epochs <= 0 or learning_rate <= 0:
+    if vocabulary_size < 2 or epochs <= 0 or not math.isfinite(learning_rate) or learning_rate <= 0 or not examples:
         raise ValueError("Invalid training settings")
     randomizer = random.Random(seed)
     matrix = [[randomizer.uniform(-0.01, 0.01) for _ in range(vocabulary_size)]
               for _ in range(vocabulary_size)]
     counts = [[0] * vocabulary_size for _ in range(vocabulary_size)]
     for a, b in examples:
+        if not 0 <= a < vocabulary_size or not 0 <= b < vocabulary_size:
+            raise ValueError("Index hors vocabulaire")
         counts[a][b] += 1
     totals = [sum(row) for row in counts]
     history = []
@@ -66,10 +83,10 @@ def train(examples: list[tuple[int, int]], vocabulary_size: int, epochs: int = 2
             if not totals[a]:
                 continue
             probabilities = softmax(matrix[a])
-            # Gradient exact de la perte moyenne par ligne :
-            # dL/dW[a][b] = p(b|a) - frequence_empirique(b|a)
+            # Gradient exact de la perte moyenne globale :
+            # dL/dW[a][b] = (n_a * p(b|a) - n_ab) / N
             for b in range(vocabulary_size):
-                gradient = probabilities[b] - counts[a][b] / totals[a]
+                gradient = (totals[a] * probabilities[b] - counts[a][b]) / len(examples)
                 matrix[a][b] -= learning_rate * gradient
         if epoch == 0 or (epoch + 1) % max(1, epochs // 10) == 0 or epoch == epochs - 1:
             history.append({"epoch": epoch + 1, "train_nll": round(cross_entropy(matrix, examples), 6)})
@@ -86,7 +103,8 @@ def generate(matrix: list[list[float]], characters: list[str], prefix: str,
     rng = random.Random(seed)
     output = prefix
     for _ in range(length):
-        probabilities = softmax([v / temperature for v in matrix[index[output[-1]]]])
+        row = matrix[index[output[-1]]]
+        probabilities = softmax([(v - max(row)) / temperature for v in row])
         char = rng.choices(characters, weights=probabilities, k=1)[0]
         output += char
     return output
@@ -142,6 +160,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.epochs < 1 or args.epochs > 10000 or not math.isfinite(args.learning_rate) or not 0 < args.learning_rate <= 5 or not 0 <= args.length <= 10000:
         parser.error("epochs (1..10000), learning rate (0..5] or length (0..10000) invalid")
+    if args.output.resolve() == args.corpus.resolve() or (args.output.exists() and args.output.samefile(args.corpus)):
+        parser.error("Le fichier de sortie doit différer du corpus")
     text = args.corpus.read_text(encoding="utf-8")
     report, model = experiment(text, args.epochs, args.learning_rate, args.seed, args.length)
     args.output.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
