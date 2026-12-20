@@ -9,3 +9,9 @@ Sources : [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [SmolLM3](https:
 
 ## Progression
 14 catalogue et estimation ; 15 import ; 16 parité d'architecture ; 17 comparaison ; 18 personnalité ; 19 corpus professeur ; 20 LoRA manuel ; 21 affinage PEFT ; 22 évaluation ; 23 mémoire ; 24 compression ; 25 intégration.
+
+## Leçon 15 — importer un checkpoint
+Installer les dépendances directes du second parcours après le profil CPU : `python -m pip install -r requirements-jade.txt`, puis `python -m pip check`. Le profil GPU est séparé. Aucun modèle réel n'est requis pour les tests.
+D'abord lire la fiche du candidat. Si le téléchargement de plusieurs Go est acceptable : `python lecon15.py download Qwen/Qwen3-1.7B jade-artifacts/qwen17`. Le programme résout la référence en révision immuable, contrôle la licence déclarée, conserve les fichiers nécessaires au modèle et génère un manifeste SHA-256. Pour reproduire exactement, repasser le hash avec `--revision`. Le chargement ultérieur est local, sans exécution de code distant ni pickle. Une empreinte détecte une modification ultérieure, pas l'authenticité d'un éditeur.
+Exercice : `python lecon15.py verify jade-artifacts/qwen17`. Lire les tailles, le tokenizer et config.json ; ne pas éditer les originaux. Les tests emploient des fichiers factices et vérifient la détection d'altération sans réseau.
+Référence : [téléchargement Hub](https://huggingface.co/docs/huggingface_hub/v0.33.4/en/guides/download).
