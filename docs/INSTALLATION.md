@@ -1,7 +1,7 @@
 # Installation reproductible dans PyCharm
 
 ## Profil de référence CPU
-Python 3.12.10, 64 bits, Windows ou Linux. Les leçons 01–04 utilisent uniquement la bibliothèque standard. Les leçons 05–13 nécessitent PyTorch.
+Python 3.12.10, 64 bits, Windows ou Linux. Les leçons 01–04 utilisent uniquement la bibliothèque standard. Les leçons 05–06, 08 et 10–13 nécessitent PyTorch. Les leçons 07 et 09 ainsi que le calcul des scores sont autonomes.
 
 1. Installer Python 3.12.10 depuis python.org.
 2. Ouvrir le dossier du dépôt dans PyCharm.

@@ -1,6 +1,6 @@
 # Parcours guidé — 13 leçons dans PyCharm
 
-Crée l'environnement du [guide d'installation](INSTALLATION.md). Pour une leçon sans arguments : clic droit sur le fichier dans PyCharm, Run. Pour les autres, Run > Edit Configurations > Parameters (les arguments après le nom du fichier) ; Working directory : racine du dépôt. Le terminal PyCharm est une alternative. Leçons 01 à 04 : bibliothèque standard uniquement. PyTorch arrive en 05 ; la leçon 07 est également autonome. Ne passe à la suivante que lorsque tu sais expliquer le résultat. Tu peux reprendre les exercices sans lancer un gros entraînement.
+Crée l'environnement du [guide d'installation](INSTALLATION.md). Pour une leçon sans arguments : clic droit sur le fichier dans PyCharm, Run. Pour les autres, Run > Edit Configurations > Parameters (les arguments après le nom du fichier) ; Working directory : racine du dépôt. Le terminal PyCharm est une alternative. Leçons 01 à 04 : bibliothèque standard uniquement. PyTorch arrive en 05 ; la leçon 07 est également autonome. Pour répéter les leçons 01 à 03, leurs fichiers de modèles JSON sont remplacés ; utilise `--output` avec un nouveau nom pour garder chaque résultat. Pour les leçons 10 à 12, les sorties existantes sont refusées sauf reprise explicite. Ne passe à la suivante que lorsque tu sais expliquer le résultat. Tu peux reprendre les exercices sans lancer un gros entraînement.
 
 ## Leçon 01 — compter
 Prérequis : variables, dictionnaires et boucles. Lance `python lecon01.py` ; teste aussi `--prefix "un chat" --seed 7 --length 75`.
@@ -34,16 +34,16 @@ Exercice : lance `python lecon07.py --merges 0 --text Été` puis avec 64 fusion
 
 ## Leçon 08 — lots et accélération
 `python lecon08.py`. Si x=[1,2,3], y=[2,3,4], chaque position prédit le token suivant. La taille de lot multiplie le nombre de fenêtres.
-Exercice : change 2 fenêtres en 4 et constate les formes x/y et la perte. Vérifie le périphérique affiché ; ne déduis aucun gain GPU sans mesure.
+Exercice : compare `python lecon08.py --batch-size 2 --target cpu --seed 7` puis la même commande avec `--batch-size 4` ; constate les formes x/y et la perte. Vérifie le périphérique affiché ; ne déduis aucun gain GPU sans mesure.
 
 ## Leçon 09 — préparer les données
 `python lecon09.py examples/corpus_demo.jsonl`. Chaque document a une provenance, une licence déclarée et une famille. Les familles ne chevauchent pas les partitions.
-Exercice : duplique un texte avec un nouvel identifiant ; le compte dédupliqué ne change pas. Duplique l'identifiant ; l'import doit refuser. [Politique](DATA_POLICY.md).
+Exercice : sur une copie du corpus, duplique un texte avec un nouvel identifiant dans la même famille ; le compte dédupliqué ne change pas. Change de famille pour ce doublon, puis essaie un identifiant répété : chaque cas doit être refusé. [Politique](DATA_POLICY.md).
 
 ## Leçon 10 — entraîner et reprendre
 `python lecon10.py examples/corpus_demo.jsonl --context 128 --dim 16 --layers 1 --steps 10 --metrics run01.jsonl`.
 La perte sur un lot fixe donne un signal de validation ; le checkpoint permet de reprendre. Le mode disque borne l'ingestion et l'index.
-Exercice : reprends jusqu'à 20 pas via --resume mini_llm.pt --steps 20 --metrics run02.jsonl. Compare pertes, pas totaux et empreinte. [Guide](TRAINING.md).
+Exercice : reprends jusqu'à 20 pas avec `python lecon10.py examples/corpus_demo.jsonl --context 128 --dim 16 --layers 1 --steps 20 --resume mini_llm.pt --metrics run02.jsonl`. Compare pertes, pas totaux et empreinte. [Guide](TRAINING.md).
 
 ## Leçon 11 — apprendre le style
 `python lecon11.py mini_llm.pt examples/dialogues_demo.jsonl --epochs 1`. Les tokens de réponse et de fin sont les cibles ; les mots utilisateur sont masqués.
@@ -51,7 +51,7 @@ Exercice : trace le masque de deux petits tours, puis crée un exemple synthéti
 
 ## Leçon 12 — mesurer plutôt que supposer
 `python lecon12.py examples/prompts_demo.jsonl mini_llm.pt jade_mini.pt`. Les réponses anonymisées sont à noter avant ouverture de la clé. Un bon score sur un exemple ne suffit pas.
-Exercice : note la pertinence, la fluidité, la cohérence et le style de 0 à 2, puis compare les checkpoints avec la clé. [Protocole](EVALUATION.md). Le corpus de 100 scénarios n'est destiné qu'à l'évaluation.
+Exercice : note la pertinence, la fluidité, la cohérence et le style de 0 à 2, puis lance `python score_evaluation.py evaluation.jsonl evaluation.jsonl.key.json` pour comparer les checkpoints. Le seuil de qualité n'est pas applicable à un seul scénario. [Protocole](EVALUATION.md). Le corpus de 100 scénarios n'est destiné qu'à l'évaluation.
 
 ## Leçon 13 — discuter
 `python lecon13.py jade_mini.pt`. Le modèle échantillonne des tokens jusqu'à un token de fin ou un maximum. Les tours complets anciens sont évincés de la fenêtre.

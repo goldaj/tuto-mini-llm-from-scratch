@@ -52,3 +52,6 @@ Le propriétaire a validé l'étape 3 et autorisé les étapes 4 à 11 en chaîn
 
 ## Audit transversal du tutoriel (2026-12-19)
 Lire `docs/AUDIT_TUTORIEL_2026-12-19.md` pour les défauts, corrections, changements de compatibilité et contrôles. Les nouvelles clés d'évaluation contiennent une empreinte par réponse ; les scénarios multitours sont explicitement encodés. Les anciens checkpoints RAM peuvent nécessiter un nouveau préentraînement pour la reprise. Vérifier la CI du dernier commit, jamais seulement les anciens runs.
+
+## Dernière passe de contrôle (2026-12-20)
+Le propriétaire a validé le niveau de proposition de contenu des 13 leçons. Lire `docs/AUDIT_FINAL_2026-12-20.md` et les preuves CI de la PR #4. Préserver la progression, les données synthétiques, les protections de fichiers et les tests de reprise CPU RAM/disque. Les nouvelles fonctionnalités de Jade sont hors du périmètre de cet audit.

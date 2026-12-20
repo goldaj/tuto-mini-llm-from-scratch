@@ -68,8 +68,10 @@ def main(argv=None):
     parser.add_argument("--length", type=int, default=160)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args(argv)
-    if args.length < 0 or not args.prefix or args.output.resolve() == args.corpus.resolve():
+    if args.length < 0 or not args.prefix:
         parser.error("Amorce, longueur ou sortie invalide")
+    if args.output.resolve() == args.corpus.resolve() or (args.output.exists() and args.output.samefile(args.corpus)):
+        parser.error("Le fichier de sortie doit différer du corpus")
     texte = args.corpus.read_text(encoding="utf-8").lower()
     global transitions
     transitions = apprendre(texte)

@@ -215,6 +215,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not 0 <= args.length <= 10000:
         parser.error("length must be in [0, 10000]")
+    if args.output.resolve() == args.corpus.resolve() or (args.output.exists() and args.output.samefile(args.corpus)):
+        parser.error("Le fichier de sortie doit différer du corpus")
     report, model = experiment(args.corpus.read_text(encoding="utf-8"), context=args.context,
                                dim=args.dim, hidden=args.hidden, epochs=args.epochs,
                                learning_rate=args.learning_rate, seed=args.seed, length=args.length)

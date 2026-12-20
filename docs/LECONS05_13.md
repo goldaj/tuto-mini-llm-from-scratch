@@ -12,7 +12,7 @@ Lance lecon06.py. Un embedding associe un vecteur à chaque token ; un second en
 Lance lecon07.py. UTF-8 transforme le texte en octets. BPE fusionne les paires fréquentes en nouveaux tokens. Compare `python lecon07.py --merges 0 --text Été` et `--merges 64 --text Été` ; vérifie le décodage. Le vocabulaire est appris uniquement sur le train.
 
 ## 08 — Lots et GPU
-Lance lecon08.py. Une fenêtre de tokens est décalée d'un cran pour construire la cible. Un lot regroupe plusieurs fenêtres. La perte d'entropie croisée pénalise les prédictions incorrectes. Observe le périphérique détecté. Le CPU fonctionne aussi.
+Lance lecon08.py. Une fenêtre de tokens est décalée d'un cran pour construire la cible. Un lot regroupe plusieurs fenêtres. La perte d'entropie croisée pénalise les prédictions incorrectes. Observe le périphérique détecté. Compare `python lecon08.py --batch-size 2 --target cpu --seed 7` et le lot 4 ; le modèle et les fenêtres ont une graine fixée. Le CPU fonctionne aussi.
 
 ## 09 — Corpus
 Lance `python lecon09.py examples/corpus_demo.jsonl`. Chaque ligne est un document JSON avec provenance, licence et famille. Les doublons exacts normalisés au sein d'une famille sont retirés ; un conflit entre familles est refusé. Les mêmes familles sont affectées aux mêmes partitions en RAM et sur disque. La licence déclarée doit être vérifiée humainement ; ce script ne détecte pas les paraphrases ni tous les doublons. Ne pas utiliser les données de test pour entraîner.

@@ -40,10 +40,21 @@ def train(a: TrainingConfig) -> None:
         raise ValueError("Les paramètres numériques doivent être positifs")
     if not math.isfinite(a.learning_rate) or a.learning_rate <= 0:
         raise ValueError("Taux d'apprentissage positif et fini requis")
-    if Path(a.output).resolve() == Path(a.corpus).resolve() or (a.metrics and Path(a.metrics).resolve() == Path(a.output).resolve()):
+    output = Path(a.output).resolve()
+    inputs = {Path(a.corpus).resolve()}
+    if a.resume:
+        inputs.add(Path(a.resume).resolve())
+    metrics = Path(a.metrics).resolve() if a.metrics else None
+    if output == Path(a.corpus).resolve() or (metrics and metrics in inputs | {output}):
         raise ValueError("Les fichiers d’entrée, de métriques et de sortie doivent être distincts")
-    if Path(a.output).exists() and (not a.resume or Path(a.output).resolve() != Path(a.resume).resolve()):
+    if output.exists() and (not a.resume or output != Path(a.resume).resolve()):
         raise ValueError("Checkpoint de sortie existant : choisir un autre nom ou reprendre ce checkpoint")
+    if metrics and metrics.exists():
+        raise ValueError("Journal de métriques existant : choisir un autre nom")
+    if a.token_store:
+        store = Path(a.token_store).resolve()
+        if output.is_relative_to(store) or (metrics and metrics.is_relative_to(store)):
+            raise ValueError("Les sorties doivent rester hors du dossier de stockage tokenisé")
     target = resolve_device(a.target)
     if a.precision == "bf16" and (target != "cuda" or not torch.cuda.is_bf16_supported()):
         raise ValueError("BF16 nécessite un GPU CUDA compatible")
@@ -66,6 +77,9 @@ def train(a: TrainingConfig) -> None:
         manifest = [[d["id"] for d in group] for group in (train,val,test)]
         tok = BPE().fit([d["text"] for d in train])
         tr,va = [[tok.encode(d["text"]) for d in ds] for ds in (train,val)]
+        for label, docs in (("train", tr), ("validation", va)):
+            if not any(len(doc) > a.context for doc in docs):
+                raise ValueError(f"Aucune fenêtre de {label} : réduire --context ou enrichir le corpus")
     cfg = dict(vocab=tok.model_vocab, context=a.context, dim=a.dim, layers=a.layers, heads=a.heads)
     m = Model(**cfg).to(target)
     opt = torch.optim.AdamW(m.parameters(), lr=a.learning_rate)
@@ -100,7 +114,7 @@ def train(a: TrainingConfig) -> None:
                    a.output)
 
     if a.metrics:
-        with a.metrics.open("x", encoding="utf-8") as log:
+        with metrics.open("x", encoding="utf-8") as log:
             log.write(json.dumps(dict(event="config", model=cfg, seed=a.seed,
                 batch_size=a.batch_size, learning_rate=a.learning_rate, fingerprint=fingerprint,
                 manifest=manifest, precision=a.precision, device=target, start=start))+"\n")
@@ -125,9 +139,9 @@ def train(a: TrainingConfig) -> None:
                 v = loss_for(m,*batch(va,a.context,a.batch_size,random.Random(42),target))
             if not torch.isfinite(v):
                 raise FloatingPointError("Validation non finie")
-            print(step, "train", loss.item(), "validation", v.item())
+            print(step+1, "train", loss.item(), "validation", v.item())
             if a.metrics:
-                with a.metrics.open("a", encoding="utf-8") as log:
+                with metrics.open("a", encoding="utf-8") as log:
                     log.write(json.dumps(dict(event="metrics", step=step+1, train_loss=loss.item(),
                         validation_loss=v.item(), validation_perplexity=math.exp(v.item()) if v.item() <= 700 else None,
                         tokens_seen=(step+1)*a.batch_size*a.context), allow_nan=False)+"\n")
@@ -141,5 +155,5 @@ def train(a: TrainingConfig) -> None:
                   cuda_peak_bytes=torch.cuda.max_memory_allocated() if target=="cuda" else None)
     print(json.dumps(result))
     if a.metrics:
-        with a.metrics.open("a", encoding="utf-8") as log:
+        with metrics.open("a", encoding="utf-8") as log:
             log.write(json.dumps(result)+"\n")

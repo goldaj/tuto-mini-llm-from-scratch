@@ -5,6 +5,7 @@ from pathlib import Path
 import random
 import torch
 from mini_llm.checkpoint import load_model
+from mini_llm.dialogue import file_digest
 from mini_llm.generation import generate_ids
 from mini_llm.evaluation import validate_prompts, jsonl, diagnostics, prompt_ids, response_digest
 
@@ -22,6 +23,9 @@ def main():
     output, key_path = Path(a.output), Path(a.output+".key.json")
     if output.exists() or key_path.exists():
         p.error("Choisir un nouveau fichier de sortie et une nouvelle clé")
+    hashes = [file_digest(path) for path in paths]
+    if len(set(hashes)) != len(hashes):
+        p.error("Les checkpoints doivent avoir des contenus distincts")
     models=[load_model(path)[:2] for path in paths]
     rng=random.Random(a.seed)
     prompts=validate_prompts(jsonl(a.prompts))
@@ -40,7 +44,7 @@ def main():
                           pertinence=None,fluidite=None,coherence=None,style=None)
             responses.append(response)
             key.append(dict(id=label,checkpoint=a.checkpoints[idx],scenario=row["id"],
-                            family=row["family"],digest=response_digest(response)))
+                            family=row["family"],checkpoint_sha256=hashes[idx],digest=response_digest(response)))
     with output.open("x",encoding="utf-8") as f:
         for response in responses:
             f.write(json.dumps(response,ensure_ascii=False)+"\n")

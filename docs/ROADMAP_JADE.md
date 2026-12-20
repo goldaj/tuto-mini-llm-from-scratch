@@ -6,16 +6,16 @@ Objectif : apprendre depuis zéro dans PyCharm et entraîner un modèle françai
 |---|---|---|
 | 01–03 | Bigramme, gradient, embeddings et MLP | Génération de caractères et mesure de perte |
 | 04 | Attention causale | Poids visibles et test anti-fuite |
-| 05 | Projections Q/K/V et positions | Attention entraînable et gradients vérifiés |
-| 06 | Transformer minimal | Bloc résiduel, normalisation, MLP, prédiction suivante |
+| 05 | Projections Q/K/V | Attention entraînable et gradients vérifiés |
+| 06 | Transformer minimal | Embeddings de position, bloc résiduel, normalisation, MLP, prédiction suivante |
 | 07 | Tokenisation BPE | Encoder/décoder le français sans perte |
-| 08 | PyTorch, lots et GPU | Même principe, entraînement accéléré |
-| 09 | Corpus français licite | Déduplication, splits par documents, manifeste des licences |
-| 10 | Préentraînement depuis zéro | Checkpoints, courbes et génération |
+| 08 | PyTorch, lots et GPU | Même principe, choix CPU/GPU (accélération à mesurer) |
+| 09 | Corpus français licite | Déduplication, splits par familles, manifeste des licences |
+| 10 | Préentraînement depuis zéro | Checkpoints, métriques JSONL et reprise |
 | 11 | Dialogues et personnalité | Format utilisateur/assistant, perte sur réponses |
-| 12 | Évaluation conversationnelle | Cohérence, style, répétition, hallucinations |
-| 13 | Chat local | Historique borné, échantillonnage, sauvegarde |
-| 14 | Intégration Jade | Interface interchangeable, latence et mémoire mesurées |
+| 12 | Évaluation conversationnelle | Cohérence, style, pertinence, fluidité et diagnostics |
+| 13 | Chat local | Historique borné en mémoire et échantillonnage |
+| Extension future (hors des 13 leçons) | Intégration Jade | Interface interchangeable, latence et mémoire mesurées |
 
 Chaque leçon : prérequis, explication intuitive, calcul manuel, script exécutable, exercice, tests et limites. Les premières leçons restent sans dépendances ; PyTorch est introduit explicitement lorsque les calculs deviennent trop coûteux.
 

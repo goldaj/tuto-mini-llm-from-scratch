@@ -66,24 +66,34 @@ def diagnostics(answer):
 def score(rows, key, min_scenarios=MIN_SCENARIOS):
     """Refuser notes manquantes, hors échelle, ou plan non apparié."""
     if min_scenarios<=0: raise ValueError("Minimum positif requis")
+    if not isinstance(key, list) or not all(isinstance(item, dict) and
+            all(isinstance(item.get(k), str) and item[k].strip()
+                for k in ("id", "checkpoint", "scenario", "family", "digest")) for item in key):
+        raise ValueError("Clé d’évaluation invalide")
     keymap={item["id"]:item for item in key}
     if len(keymap)!=len(key) or not key or len(rows)!=len(key):
         raise ValueError("Clé ou taille invalide")
     grouped=defaultdict(list)
     by_scenario=defaultdict(set)
     seen=set()
+    scenario_prompts = {}
     for row in rows:
+        digest = response_digest(row)
         ident=row["id"]
         if ident in seen or ident not in keymap: raise ValueError("Identifiant invalide")
         seen.add(ident)
         item=keymap[ident]
-        if item.get("digest") != response_digest(row):
+        if item["digest"] != digest:
             raise ValueError("Réponse ou prompt modifié depuis la génération")
         ratings=[row.get(c) for c in CRITERIA]
         if any(type(x) is not int or not 0<=x<=2 for x in ratings):
             raise ValueError("Toutes les notes doivent être des entiers 0–2")
         model=item["checkpoint"]
         scenario=item["scenario"]
+        prompt = (item["family"], row["user"], row.get("history", []))
+        if scenario in scenario_prompts and scenario_prompts[scenario] != prompt:
+            raise ValueError("Les candidats d’un même scénario doivent partager le même prompt et la même famille")
+        scenario_prompts[scenario] = prompt
         if model in by_scenario[scenario]: raise ValueError("Candidat dupliqué")
         by_scenario[scenario].add(model)
         grouped[model].append(ratings)

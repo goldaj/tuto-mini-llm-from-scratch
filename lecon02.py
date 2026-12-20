@@ -160,6 +160,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.epochs < 1 or args.epochs > 10000 or not math.isfinite(args.learning_rate) or not 0 < args.learning_rate <= 5 or not 0 <= args.length <= 10000:
         parser.error("epochs (1..10000), learning rate (0..5] or length (0..10000) invalid")
+    if args.output.resolve() == args.corpus.resolve() or (args.output.exists() and args.output.samefile(args.corpus)):
+        parser.error("Le fichier de sortie doit différer du corpus")
     text = args.corpus.read_text(encoding="utf-8")
     report, model = experiment(text, args.epochs, args.learning_rate, args.seed, args.length)
     args.output.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

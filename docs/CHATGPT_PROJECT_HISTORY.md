@@ -91,3 +91,7 @@ Les huit jalons de développement ont été commités séparément. Les stages 4
 ## 2026-12-19 — audit transversal
 - Utilisateur, verbatim : « Fait un audit de tout le tuto, liste moi ce qui doit être corrigé. Puis corrige directement »
 - Assistant, résumé reconstruit, non verbatim : audit des treize leçons, correction directe des défauts de calcul, données, évaluation, checkpoints, apprentissage et documentation sur la PR #4 ; rapport `AUDIT_TUTORIEL_2026-12-19.md`. Aucun entraînement de qualité ni fusion autorisés.
+
+## 2026-12-20 — dernière passe
+- Utilisateur, verbatim : « parfait ça sera un qualité de proposition de contenu suffisante. Maintenant refait juste une passe d'audit pour être sûr que tout soit nickel »
+- Assistant, résumé reconstruit, non verbatim : dernière revue du tutoriel sans ajouter de leçon ; corrections ciblées, tests et rapport `AUDIT_FINAL_2026-12-20.md`. Conserver la PR #4 en brouillon.
