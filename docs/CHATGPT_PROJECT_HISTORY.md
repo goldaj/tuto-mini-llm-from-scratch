@@ -108,3 +108,11 @@ Cette autorisation concerne la PR #4 et les 25 leçons déjà réalisées. Elle 
 
 ## 2026-12-20 — neutralité du tutoriel
 Utilisateur (résumé non verbatim, anonymisé sur demande) : retirer toutes les références à un projet applicatif particulier ; le tutoriel doit rester générique et peut illustrer un harness ou un AI VTuber. Autorisation explicite de fusion sur main après validation des tests. Les noms et les références historiques spécifiques ont été neutralisés dans ce document, sans réécriture de l’historique Git. Voir [RENOMMAGE_GENERIQUE.md](RENOMMAGE_GENERIQUE.md).
+
+## 2026-12-26 — Vérifier hors ligne la notation et les contrôles de corpus
+
+Date de séance, heures individuelles non disponibles. Résumés limités à ce dépôt, hors échanges privés, identifiants et sorties brutes.
+
+- **Utilisateur** (résumé) — Vérifier l’existant, avancer dépôt par dépôt, tester la parité et documenter la reprise. Étendre ensuite la passe et fusionner les intégrations contrôlées.
+- **Assistant** (résumé) — Neuf tests natifs et deux comparaisons sur trois fichiers de référence réussis, avec 19 cas de notation et 20 de corpus. Les leçons et workflows restent inchangés. [Protocole, limites et retour arrière](../PROJECT_TOOLKIT.md).
+- **Utilisateur** (résumé) — Autorise les tests automatiques CPU existants sur exemples synthétiques pour cette intégration. Aucune campagne, donnée réelle ou inférence distante.

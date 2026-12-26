@@ -68,3 +68,7 @@ Le propriétaire a validé le niveau de proposition de contenu des 13 leçons. L
 Le propriétaire a validé les 25 leçons. Préserver 01–13 et développer 14–25 en commits séparés, tester et pousser chaque leçon. Lire `docs/PARCOURS_MODELES_PREENTRAINES_14_25.md`. Distinguer tests légers et tests à poids réels ; ne jamais versionner poids ou dialogues privés. PR #4 reste brouillon.
 
 Les 12 leçons supplémentaires sont développées et validées sur fixtures CPU. Consulter `docs/VALIDATION_14_25.md` pour les commits, preuves CI, limites et ordre de reprise ; les vrais poids et l’intégration à une application externe ne sont pas encore validés.
+
+## Contrôle facultatif · Vérifier hors ligne la notation et les contrôles de corpus
+
+Lire [le journal](docs/CHATGPT_PROJECT_HISTORY.md) et [le guide de reproduction](PROJECT_TOOLKIT.md). Conserver le témoin local autonome et vérifier la parité avant de modifier la révision du toolkit.
