@@ -49,3 +49,7 @@ Le profil CPU historique est verrouillé ; le second profil fixe ses dépendance
 - Aucun modèle sélectionné n’est encore validé par une notation humaine réelle. Les tests de parité, d’entraînement et de fusion sur modèles miniatures ne prouvent pas la qualité conversationnelle d'un grand modèle. Ne pas publier de poids, de conversations privées ou de secrets. Aucune dépense GPU ni campagne distante n’est implicitement autorisée.
 
 La prochaine étape dépend donc de la machine cible, des données disponibles et de l’accord du propriétaire, pas d’une leçon manquante.
+
+## 2026-12-26 — QA indépendante des leçons
+
+Neuf tests natifs et deux comparaisons sur trois fichiers de référence réussis, avec 19 cas de notation et 20 de corpus. Les leçons et workflows restent inchangés. Voir le [guide](../PROJECT_TOOLKIT.md). La CI native conserve ses tests pédagogiques sur CPU. L’autorisation concerne cette intégration.
