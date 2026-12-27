@@ -44,3 +44,7 @@ Ouvrir `lecon04.py` dans PyCharm et cliquer Run. [Explications et exercices](doc
 
 ## Leçons 14–25 : personnaliser un modèle à poids ouverts
 Installer le profil CPU puis `python -m pip install -r requirements-pretrained.txt`. Voir le [parcours modèles préentraînés](docs/PARCOURS_MODELES_PREENTRAINES_14_25.md). `python recette_pretrained.py` vérifie les fixtures hors ligne ; les téléchargements et le modèle réel sont des étapes volontaires.
+
+## Licence
+
+Le code et les leçons créés par goldaj sont sous [licence MIT](LICENSE). Le [corpus de démonstration](examples/corpus_demo.jsonl) reste sous CC0-1.0, comme indiqué dans chaque exemple. Les modèles préentraînés et les jeux de données de tiers conservent leurs propres licences.
